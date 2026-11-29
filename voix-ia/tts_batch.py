@@ -15,8 +15,9 @@ EXAG = float(os.environ.get("EXAG", "0.55"))
 def norm(t):
     t = unicodedata.normalize("NFD", t.lower())
     t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    t = t.replace("%", " pour cent ").replace("€", " euros ")
     t = re.sub(r"[^a-z0-9 ]+", " ", t)
-    for a, b in [("love go by", "lovegobuy"), ("love go buy", "lovegobuy"), ("1688", "seize quatre vingt huit"),
+    for a, b in [("love go by", "lovegobuy"), ("tva", "te ve a"), ("t v a", "te ve a"), ("payes", "paies"), ("paye", "paie"), ("love go buy", "lovegobuy"), ("1688", "seize quatre vingt huit"),
                  ("16 88", "seize quatre vingt huit"), ("20", "vingt"), ("3", "trois"), ("2", "deux"),
                  ("5", "cinq"), ("15", "quinze"), ("1", "un")]:
         t = re.sub(rf"\b{a}\b", b, t)
