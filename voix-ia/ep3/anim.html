@@ -542,13 +542,27 @@ const SC = {
 function render(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, W, H);
-  background(t);
   let idx = TL.findIndex(l => t >= l.start && t < l.end);
   if (idx < 0) idx = t < TL[0].start ? 0 : TL.length - 1;
-  const line = TL[idx], lt = Math.max(0, t - line.start);
-  // punch zoom à chaque changement de scène
-  const z = 1 + 0.07 * (1 - easeOut(lt / 0.3));
-  ctx.save(); ctx.translate(W/2, 1000); ctx.scale(z, z); ctx.translate(-W/2, -1000);
+  const line = TL[idx], lt = Math.max(0, t - line.start), dur = line.end - line.start;
+  // ---- caméra : zoom d'entrée + poussée lente + coup de zoom sur chaque mot-clé ----
+  const entree = 0.38 * (1 - easeOut(lt / 0.42));
+  const poussee = 0.18 * easeIO(lt / Math.max(dur, 0.5));
+  let pulse = 0;
+  const keys = new Set((line.mots || []).map(w => w.toLowerCase()));
+  let acc = 0; const total = line.texte.length;
+  line.texte.split(' ').forEach(w => {
+    if (keys.has(w.toLowerCase())) {
+      const tk = (acc / total) * line.voixDur * 0.92;
+      if (lt > tk) pulse += 0.11 * Math.exp(-(lt - tk) * 8);
+    }
+    acc += w.length + 1;
+  });
+  const z = 1 + entree + poussee + pulse;
+  const rot = (idx % 2 ? 1 : -1) * 0.035 * (1 - easeOut(lt / 0.45));
+  const cy = 1000 + (idx % 3 - 1) * 60;  // centre du zoom qui varie d'une scène à l'autre
+  ctx.save(); ctx.translate(W/2, cy); ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-W/2, -cy);
+  background(t);
   (SC[line.scene] || (() => {}))(lt, t);
   ctx.restore();
   captionBox(line, lt);

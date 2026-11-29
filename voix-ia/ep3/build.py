@@ -10,6 +10,7 @@ SR = 48000
 TEMPO = float(os.environ.get("TEMPO", "1.08"))   # voix un peu accélérée = rythme TikTok
 GAP = float(os.environ.get("GAP", "0.16"))
 VOIX = os.environ.get("VOIX", "voix")
+BEAT = float(os.environ.get("BEAT", "0.22"))   # 0 = pas de musique de fond
 MIN_TOTAL = 61.5                                 # > 1 min pour le programme de rémunération
 
 
@@ -121,11 +122,11 @@ def audio():
         if l["scene"] in SFX_SCENE: add(fx, sfx(SFX_SCENE[l["scene"]]), l["start"] + 0.22)
         if l["scene"] == "cta":
             for c in range(5): add(fx, sfx("click"), l["start"] + 0.35 + c * 0.18)
-    bed = beat(n / SR)
+    bed = beat(n / SR) if BEAT > 0 else np.zeros(n)
     # ducking : la musique baisse quand la voix parle
     envv = np.convolve(np.abs(voix), np.ones(SR // 10) / (SR // 10), "same")
     duck = 1 - 0.55 * np.clip(envv / (envv.max() * 0.15 + 1e-9), 0, 1)
-    mix = voix * 1.0 + fx * 0.6 + bed * 0.22 * duck
+    mix = voix * 1.0 + fx * 0.6 + bed * BEAT * duck
     mix = mix[:int(total * SR)]
     mix = mix / np.abs(mix).max() * 0.89
     pcm = (np.stack([mix, mix], 1) * 32767).astype(np.int16)
