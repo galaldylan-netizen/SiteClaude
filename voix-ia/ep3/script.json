@@ -119,120 +119,76 @@
   ]
  },
  {
-  "scene": "pieges",
-  "texte": "Mais attention, il y a 3 pièges que personne ne te dit.",
-  "voix": "Mais attention, il y a trois pièges que personne ne te dit.",
+  "scene": "ddp",
+  "texte": "En plus, le transitaire te fait la livraison DDP.",
+  "voix": "En plus, le transitaire te fait la livraison D.D.P.",
   "mots": [
-   "3",
-   "pièges",
-   "personne"
+   "DDP."
   ]
  },
  {
-  "scene": "piege1",
-  "texte": "Piège n°1 : les taxes.",
-  "voix": "Piège numéro un : les taxes.",
+  "scene": "douane0",
+  "texte": "Ça veut dire : aucune taxe de douane à payer.",
+  "voix": "Ça veut dire : aucune taxe de douane à payer.",
   "mots": [
-   "n°1",
-   "taxes."
+   "aucune",
+   "taxe",
+   "douane"
   ]
  },
  {
-  "scene": "douane",
-  "texte": "Depuis juillet, la douane prend 3 € par type d'article dans ton colis.",
-  "voix": "Depuis juillet, la douane prend trois euros par type d'article dans ton colis.",
+  "scene": "qc",
+  "texte": "Il te fait aussi le QC : il t'envoie des photos si tu le demandes.",
+  "voix": "Il te fait aussi le Q.C. : il t'envoie des photos si tu le demandes.",
   "mots": [
-   "3",
-   "€",
-   "type"
+   "QC",
+   "photos"
   ]
  },
  {
-  "scene": "traitement",
-  "texte": "Depuis novembre, c'est 2 € de frais en plus.",
-  "voix": "Depuis novembre, c'est deux euros de frais en plus.",
+  "scene": "retour",
+  "texte": "Et si tu n'en veux plus, il renvoie la marchandise et te rembourse.",
+  "voix": "Et si tu n'en veux plus, il renvoie la marchandise et te rembourse.",
   "mots": [
-   "2",
-   "€",
-   "plus."
+   "renvoie",
+   "rembourse."
   ]
  },
  {
-  "scene": "tva",
-  "texte": "Et tu paies 20 % de TVA sur tout.",
-  "voix": "Et tu paies vingt pour cent de T.V.A. sur tout.",
+  "scene": "perte",
+  "texte": "Si ton colis est perdu, le transitaire te rembourse.",
+  "voix": "Si ton colis est perdu, le transitaire te rembourse.",
   "mots": [
-   "20",
-   "%",
-   "TVA"
+   "perdu,",
+   "rembourse."
   ]
  },
  {
-  "scene": "astuce",
-  "texte": "L'astuce : regroupe tout dans un seul colis.",
-  "voix": "L'astuce : regroupe tout dans un seul colis.",
+  "scene": "agentnon",
+  "texte": "Un agent, lui, ne te rembourse pas.",
+  "voix": "Un agent, lui, ne te rembourse pas.",
   "mots": [
-   "astuce",
-   "seul",
-   "colis."
+   "agent,",
+   "pas."
   ]
  },
  {
-  "scene": "compare",
-  "texte": "3 t-shirts dans un colis : 5 € de frais. Dans 3 colis : 15 €.",
-  "voix": "Trois t-shirts dans un colis : cinq euros de frais. Dans trois colis : quinze euros.",
+  "scene": "legal",
+  "texte": "C'est même écrit dans les mentions légales de LoveGoBuy.",
+  "voix": "C'est même écrit dans les mentions légales de Love Go Buy.",
   "mots": [
-   "5",
-   "15",
-   "€."
+   "mentions",
+   "légales",
+   "LoveGoBuy."
   ]
  },
  {
-  "scene": "piege2",
-  "texte": "Piège n°2 : le poids volumétrique.",
-  "voix": "Piège numéro deux : le poids volumétrique.",
+  "scene": "faute",
+  "texte": "Donc si tu le perds, c'est de ta faute.",
+  "voix": "Donc si tu le perds, c'est de ta faute.",
   "mots": [
-   "n°2",
-   "volumétrique."
-  ]
- },
- {
-  "scene": "volume",
-  "texte": "Un colis gros mais léger peut coûter plus cher qu'un colis lourd.",
-  "voix": "Un colis gros mais léger peut coûter plus cher qu'un colis lourd.",
-  "mots": [
-   "gros",
-   "léger",
-   "cher"
-  ]
- },
- {
-  "scene": "piege3",
-  "texte": "Piège n°3 : les contrefaçons.",
-  "voix": "Piège numéro trois : les contrefaçons.",
-  "mots": [
-   "n°3",
-   "contrefaçons."
-  ]
- },
- {
-  "scene": "amende",
-  "texte": "La douane peut te mettre une amende jusqu'à 2 fois le prix de l'original.",
-  "voix": "La douane peut te mettre une amende jusqu'à deux fois le prix de l'original.",
-  "mots": [
-   "amende",
-   "2",
-   "fois"
-  ]
- },
- {
-  "scene": "arnaque",
-  "texte": "Et méfie-toi des faux transitaires : vérifie toujours les avis.",
-  "voix": "Et méfie-toi des faux transitaires : vérifie toujours les avis.",
-  "mots": [
-   "faux",
-   "transitaires",
-   "avis."
+   "perds,",
+   "faute."
   ]
  },
  {

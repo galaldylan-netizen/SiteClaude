@@ -9,12 +9,13 @@ D = os.path.dirname(os.path.abspath(__file__))
 SR = 48000
 TEMPO = float(os.environ.get("TEMPO", "1.08"))   # voix un peu accélérée = rythme TikTok
 GAP = float(os.environ.get("GAP", "0.16"))
+VOIX = os.environ.get("VOIX", "voix")
 MIN_TOTAL = 61.5                                 # > 1 min pour le programme de rémunération
 
 
 def timeline():
     sc = json.load(open(f"{D}/script.json", encoding="utf-8"))
-    du = json.load(open(f"{D}/voix/durees.json"))
+    du = json.load(open(f"{D}/{VOIX}/durees.json"))
     gap = GAP
     while True:
         t, tl = 0.10, []
@@ -98,7 +99,9 @@ def beat(total):
 
 
 SFX_SCENE = {"faux": "buzz", "amende": "buzz", "douane": "cash", "traitement": "cash", "tva": "cash",
-             "compare": "ding", "transit": "ding", "pieges": "buzz", "astuce": "ding"}
+             "compare": "ding", "transit": "ding", "pieges": "buzz", "astuce": "ding",
+             "ddp": "ding", "douane0": "cash", "qc": "click", "retour": "cash", "perte": "cash",
+             "agentnon": "buzz", "legal": "pop", "faute": "buzz"}
 
 
 def audio():
@@ -112,7 +115,7 @@ def audio():
         if m > 0: buf[i:i + m] += g * sig[:m]
 
     for k, l in enumerate(tl, 1):
-        add(voix, read_wav(f"{D}/voix/l{k}.wav", TEMPO), l["start"] + 0.05, 1.0)
+        add(voix, read_wav(f"{D}/{VOIX}/l{k}.wav", TEMPO), l["start"] + 0.05, 1.0)
         if k > 1: add(fx, sfx("whoosh"), l["start"] - 0.12)
         add(fx, sfx("pop"), l["start"] + 0.18)
         if l["scene"] in SFX_SCENE: add(fx, sfx(SFX_SCENE[l["scene"]]), l["start"] + 0.22)
