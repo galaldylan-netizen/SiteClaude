@@ -104,13 +104,19 @@ function cube(x, y, s, color) {
     ctx.fillStyle = C.boxD; ctx.beginPath(); ctx.moveTo(70, -25); ctx.lineTo(0, 10); ctx.lineTo(0, 90); ctx.lineTo(70, 55); ctx.closePath(); ctx.fill();
   });
 }
+let NOW = 0; // temps global, pour les effets qui pulsent
 function bigText(txt, x, y, size, color, sc = 1, rot = 0) {
   if (sc <= 0) return;
-  withT(x, y, sc, rot, () => {
-    ctx.font = F(900, size); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.lineWidth = size * 0.16; ctx.strokeStyle = 'rgba(10,4,20,0.9)'; ctx.lineJoin = 'round';
-    ctx.strokeText(txt, 0, 0);
-    glow(color, 35); ctx.fillStyle = color; ctx.fillText(txt, 0, 0); noGlow();
+  size *= 1.18;                                  // texte central plus gros
+  const wob = 1 + 0.035 * Math.sin(NOW * 9 + x);  // respiration flashy
+  withT(x, y, sc * wob, rot, () => {
+    ctx.font = F(900, size); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.lineWidth = size * 0.2; ctx.strokeStyle = 'rgba(8,3,16,0.95)'; ctx.strokeText(txt, 0, 0);
+    const g = ctx.createLinearGradient(0, -size / 2, 0, size / 2);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, color); g.addColorStop(1, color);
+    glow(color, 45 + 20 * Math.sin(NOW * 7)); ctx.fillStyle = g; ctx.fillText(txt, 0, 0);
+    ctx.shadowBlur = 0; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.strokeText(txt, 0, 0);
+    noGlow();
   });
 }
 function smallText(txt, x, y, size, color, sc = 1, weight = 700) {
@@ -193,46 +199,53 @@ function phoneCard(x, y, s, lt) {
     });
   });
 }
-function captionBox(line, lt) {
-  // sous-titre du haut, révélé mot à mot au rythme de la voix
-  const words = line.texte.split(' ');
-  const keys = new Set((line.mots || []).map(w => w.toLowerCase()));
-  const size = 54, maxW = 860, lh = 70;
-  ctx.font = F(800, size);
-  const lines = []; let cur = [];
+// ---------- sous-titres : morceaux courts (2-4 mots), une ligne, gros ----------
+function chunks(line) {
+  if (line._chunks) return line._chunks;
+  const PETITS = new Set(['en','de','le','la','les','un','une','des','à','au','aux','et','tu','si','sur','ton','ta','tes','du','que','ce','il','te','ne','me','mais','donc','avec','dans','par','pour','lui,','qu\'un','ou','comme','chez']);
+  const words = line.texte.split(' '), out = []; let cur = [];
   words.forEach(w => {
     const test = [...cur, w].join(' ');
-    if (ctx.measureText(test).width > maxW && cur.length) { lines.push(cur); cur = [w]; } else cur.push(w);
+    const finit = /[,:.!?»]$/.test(w) && test.length <= 34;  // on garde le mot qui termine la phrase
+    if (cur.length && !finit && (test.length > 26 || cur.length >= 5)) { out.push(cur); cur = []; }
+    cur.push(w);
+    if (/[,:.!?»]$/.test(w) && cur.join(' ').length >= 8) { out.push(cur); cur = []; }
   });
-  if (cur.length) lines.push(cur);
-  const totalChars = line.texte.length;
-  const prog = clamp(lt / Math.max(line.voixDur * 0.92, 0.3));
-  let shownChars = prog * totalChars;
-  const bw = Math.min(maxW, Math.max(...lines.map(l => ctx.measureText(l.join(' ')).width))) + 70;
-  const bh = lines.length * lh + 46;
-  const y0 = 300, sIn = back(lt / 0.25);
-  withT(W/2, y0 + bh/2, 0.9 + 0.1 * sIn, 0, () => {
-    ctx.fillStyle = 'rgba(14,7,26,0.92)'; rr(-bw/2, -bh/2, bw, bh, 22); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 2; ctx.stroke();
-    let acc = 0;
-    lines.forEach((l, li) => {
-      const lw = ctx.measureText(l.join(' ')).width;
-      let x = -lw / 2; const y = -bh/2 + 23 + lh * li + lh / 2;
-      l.forEach(w => {
-        const ww = ctx.measureText(w).width, visible = acc < shownChars;
-        const k = keys.has(w.toLowerCase());
-        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-        ctx.fillStyle = !visible ? 'rgba(255,255,255,0.28)' : (k ? C.yellow : '#fff');
-        ctx.fillText(w, x, y);
-        if (visible && k) { ctx.fillStyle = C.green; ctx.fillRect(x, y + 30, ww, 6); }
-        x += ww + ctx.measureText(' ').width; acc += w.length + 1;
-      });
+  if (cur.length) out.push(cur);
+  // ne jamais finir un morceau sur un petit mot (« en », « de », « le »…) : il passe au morceau suivant
+  for (let i = 0; i < out.length - 1; i++)
+    while (out[i].length > 1 && PETITS.has(out[i][out[i].length - 1].toLowerCase())) out[i + 1].unshift(out[i].pop());
+  // un morceau trop long après ce déplacement est recoupé en deux
+  for (let i = 0; i < out.length; i++) if (out[i].join(' ').length > 30 && out[i].length > 2) {
+    const h = Math.ceil(out[i].length / 2); out.splice(i, 1, out[i].slice(0, h), out[i].slice(h));
+  }
+  // instant d'apparition de chaque morceau, au prorata des lettres
+  const total = line.texte.length; let acc = 0;
+  line._chunks = out.map(c => { const o = {words: c, t: (acc / total) * line.voixDur * 0.95}; acc += c.join(' ').length + 1; return o; });
+  return line._chunks;
+}
+function captionBox(line, lt) {
+  const cs = chunks(line);
+  let k = 0; cs.forEach((c, i) => { if (lt >= c.t) k = i; });
+  const c = cs[k], clt = lt - c.t;
+  const keys = new Set((line.mots || []).map(w => w.toLowerCase()));
+  let size = 76; ctx.font = F(900, size);
+  const sp = () => ctx.measureText(' ').width;
+  let wTot = c.words.reduce((a, w) => a + ctx.measureText(w).width, 0) + sp() * (c.words.length - 1);
+  if (wTot > 960) { size = Math.floor(size * 960 / wTot); ctx.font = F(900, size); wTot = 960; }
+  const s = 1 + 0.18 * (1 - back(clt / 0.22));   // petit « pop » à chaque morceau
+  withT(W/2, 330, s, 0, () => {
+    ctx.fillStyle = 'rgba(12,6,24,0.78)'; rr(-wTot/2 - 34, -size * 0.85, wTot + 68, size * 1.7, 20); ctx.fill();
+    let x = -wTot / 2;
+    c.words.forEach(w => {
+      const ww = ctx.measureText(w).width, kk = keys.has(w.toLowerCase());
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.lineJoin = 'round'; ctx.strokeText(w, x, 0);
+      ctx.fillStyle = kk ? C.yellow : '#fff'; ctx.fillText(w, x, 0);
+      if (kk) { ctx.fillStyle = C.green; ctx.fillRect(x, size * 0.48, ww, 7); }
+      x += ww + sp();
     });
   });
-}
-function badge() {
-  ctx.fillStyle = C.green; rr(60, 200, 120, 46, 12); ctx.fill();
-  ctx.fillStyle = '#0d1a14'; ctx.font = F(900, 28); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Ép. 3', 120, 224);
 }
 function piegeTitle(n, titre, lt, t) {
   tag(`PIÈGE N°${n}`, W/2, 760, C.red, pop(lt, 0, .3), 44);
@@ -273,7 +286,7 @@ const SC = {
   },
   faux(lt, t) {
     if (lt < .12) { ctx.fillStyle = `rgba(255,59,78,${0.5 * (1 - lt / .12)})`; ctx.fillRect(0, 0, W, H); }
-    bigText('FAUX !', W/2, 850, 230, C.red, pop(lt, 0, .25), -0.05);
+    bigText('FAUX !', W/2, 850, 185, C.red, pop(lt, 0, .25), -0.05);
     stick(W/2, 1320, 0.85 * (1 - 0.15 * easeOut(lt)), C.gray, 'sad', t, 'sad');
   },
   agent(lt, t) {
@@ -321,7 +334,7 @@ const SC = {
     stick(250, 1360, 0.85, C.green, 'idle', t, 'meh');
   },
   transit(lt, t) {
-    bigText('TRANSITAIRE', W/2, 800, 130, C.green, pop(lt, 0));
+    bigText('TRANSITAIRE', W/2, 800, 105, C.green, pop(lt, 0));
     const x = -300 + easeOut((lt - .2) / .7) * (W/2 + 300);
     truck(x, 1060, 1.3);
     check(W/2 + 280, 950, 1.1, C.green, clamp((lt - .9) / .4));
@@ -539,34 +552,89 @@ const SC = {
 };
 
 // ---------- rendu d'une image ----------
+// ---------- caméra : un mouvement choisi par scène (jamais le même tout le temps) ----------
+// m : 'in' zoom avant rapide puis fixe | 'out' dézoom | 'push' poussée lente | 'fixe' | 'beats' coups de zoom sur les mots-clés
+// tr : transition d'entrée : 'vague' (glitch de lignes), 'flash' (flash blanc + onde + confettis) ou rien
+// shake : tremblement ; cx, cy : centre du zoom
+const CAM = {
+  hook:{m:'out', beats:true}, pote:{m:'fixe'}, faux:{m:'in', tr:'flash', shake:1}, agent:{m:'push', tr:'vague'},
+  frais:{m:'beats'}, garantie:{m:'out'}, retard:{m:'in', cy:960}, mystere:{m:'push', cx:620},
+  transit:{m:'out', tr:'flash'}, applis:{m:'in', cx:650, cy:1020}, paiement:{m:'fixe'}, jours:{m:'out', tr:'vague'},
+  maison:{m:'push', cx:800, cy:1150}, ddp:{m:'in', tr:'vague', beats:true}, douane0:{m:'beats', tr:'flash'},
+  qc:{m:'fixe'}, retour:{m:'push'}, perte:{m:'out', tr:'vague', flashAt:0.9}, agentnon:{m:'in', shake:1},
+  legal:{m:'push', tr:'vague', flashAt:0.9}, faute:{m:'out', shake:1}, cta:{m:'fixe', tr:'vague'},
+};
+function camera(line, lt, dur) {
+  const c = CAM[line.scene] || {m:'fixe'};
+  let z = 1;
+  if (c.m === 'in') z = 1 + 0.28 * easeOut(lt / 0.35);
+  else if (c.m === 'out') z = 1 + 0.35 * (1 - easeOut(lt / 0.6));
+  else if (c.m === 'push') z = 1 + 0.16 * easeIO(lt / Math.max(dur, 0.5));
+  if (c.m === 'beats' || c.beats) {
+    const keys = new Set((line.mots || []).map(w => w.toLowerCase())); let acc = 0;
+    line.texte.split(' ').forEach(w => {
+      if (keys.has(w.toLowerCase())) { const tk = (acc / line.texte.length) * line.voixDur * 0.92; if (lt > tk) z += 0.10 * Math.exp(-(lt - tk) * 7); }
+      acc += w.length + 1;
+    });
+  }
+  if (c.flashAt && lt > c.flashAt) z += 0.12 * Math.exp(-(lt - c.flashAt) * 6);
+  let sx = 0, sy = 0;
+  if (c.shake && lt < 0.45) { const a = 18 * (1 - lt / 0.45); sx = Math.sin(lt * 90) * a; sy = Math.cos(lt * 70) * a; }
+  return {z, cx: c.cx || W/2, cy: c.cy || 1000, sx, sy, c};
+}
+const fx = document.createElement('canvas'); fx.width = W; fx.height = H; const fctx = fx.getContext('2d');
+function vague(p) {               // p : 0 → 1 → 0, intensité du glitch
+  fctx.clearRect(0, 0, W, H); fctx.drawImage(cv, 0, 0);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (let y = 0; y < H; y += 24) {        // tranches horizontales décalées
+    const off = Math.sin(y * 0.05 + NOW * 40) * 70 * p * (rand(y) > .5 ? 1 : -1);
+    ctx.drawImage(fx, 0, y, W, 24, off, y, W, 24);
+  }
+  const cols = [C.cyan, C.pink, C.green, '#ffffff'];
+  for (let i = 0; i < 46; i++) {           // lignes néon
+    const y = (rand(i * 7.3) * H + NOW * 900 * (i % 2 ? 1 : -1)) % H;
+    ctx.globalAlpha = 0.25 + 0.5 * p * rand(i);
+    ctx.fillStyle = cols[i % 4]; ctx.fillRect(0, y, W, 2 + (i % 3) * 2);
+  }
+  ctx.globalAlpha = 0.18 * p; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+function flash(lt0) {             // lt0 : temps depuis le déclenchement
+  if (lt0 < 0 || lt0 > 0.7) return;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (lt0 < 0.16) { ctx.fillStyle = `rgba(255,255,255,${0.85 * (1 - lt0 / 0.16)})`; ctx.fillRect(0, 0, W, H); }
+  const r = 80 + easeOut(lt0 / 0.6) * 900;
+  ctx.globalAlpha = 1 - lt0 / 0.7; ctx.strokeStyle = '#fff'; ctx.lineWidth = 26 * (1 - lt0 / 0.7) + 2; glow('#fff', 40);
+  ctx.beginPath(); ctx.arc(W/2, 1000, r, 0, 7); ctx.stroke(); noGlow();
+  const cols = [C.yellow, C.pink, C.green, C.cyan];
+  for (let i = 0; i < 40; i++) {
+    const a = rand(i) * Math.PI * 2, d = easeOut(lt0 / 0.7) * (300 + rand(i + 5) * 600);
+    ctx.fillStyle = cols[i % 4]; ctx.save(); ctx.translate(W/2 + Math.cos(a) * d, 1000 + Math.sin(a) * d + lt0 * lt0 * 400);
+    ctx.rotate(lt0 * 12 + i); ctx.fillRect(-9, -4, 18, 8); ctx.restore();
+  }
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+
+// ---------- rendu d'une image ----------
 function render(t) {
+  NOW = t;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, W, H);
   let idx = TL.findIndex(l => t >= l.start && t < l.end);
   if (idx < 0) idx = t < TL[0].start ? 0 : TL.length - 1;
   const line = TL[idx], lt = Math.max(0, t - line.start), dur = line.end - line.start;
-  // ---- caméra : zoom d'entrée + poussée lente + coup de zoom sur chaque mot-clé ----
-  const entree = 0.38 * (1 - easeOut(lt / 0.42));
-  const poussee = 0.18 * easeIO(lt / Math.max(dur, 0.5));
-  let pulse = 0;
-  const keys = new Set((line.mots || []).map(w => w.toLowerCase()));
-  let acc = 0; const total = line.texte.length;
-  line.texte.split(' ').forEach(w => {
-    if (keys.has(w.toLowerCase())) {
-      const tk = (acc / total) * line.voixDur * 0.92;
-      if (lt > tk) pulse += 0.11 * Math.exp(-(lt - tk) * 8);
-    }
-    acc += w.length + 1;
-  });
-  const z = 1 + entree + poussee + pulse;
-  const rot = (idx % 2 ? 1 : -1) * 0.035 * (1 - easeOut(lt / 0.45));
-  const cy = 1000 + (idx % 3 - 1) * 60;  // centre du zoom qui varie d'une scène à l'autre
-  ctx.save(); ctx.translate(W/2, cy); ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-W/2, -cy);
+  const cam = camera(line, lt, dur);
+  ctx.save(); ctx.translate(cam.cx + cam.sx, cam.cy + cam.sy); ctx.scale(cam.z, cam.z); ctx.translate(-cam.cx, -cam.cy);
   background(t);
   (SC[line.scene] || (() => {}))(lt, t);
   ctx.restore();
+  // transitions d'entrée
+  if (cam.c.tr === 'vague' && lt < 0.22) vague(Math.sin(Math.PI * lt / 0.22));
+  const nxt = TL[idx + 1];  // la vague commence un peu avant la scène suivante
+  if (nxt && (CAM[nxt.scene] || {}).tr === 'vague' && nxt.start - t < 0.08) vague(0.6);
+  if (cam.c.tr === 'flash') flash(lt);
+  if (cam.c.flashAt) flash(lt - cam.c.flashAt);
   captionBox(line, lt);
-  badge();
 }
 window.setTimeline = tl => { TL = tl; };
 window.frame = (t, q) => { render(t); return cv.toDataURL('image/jpeg', q || 0.9); };
