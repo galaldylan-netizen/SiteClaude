@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:PF;font-style:italic;font-weight:500;src:url(fonts/f1.ttf)}
+@font-face{font-family:PF;font-style:italic;font-weight:600;src:url(fonts/f2.ttf)}
+@font-face{font-family:PF;font-style:normal;font-weight:600;src:url(fonts/f3.ttf)}
+@font-face{font-family:PO;font-weight:400;src:url(fonts/f4.ttf)}
+@font-face{font-family:PO;font-weight:500;src:url(fonts/f5.ttf)}
+@font-face{font-family:PO;font-weight:600;src:url(fonts/f6.ttf)}
+html,body{margin:0;background:#000}
+canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<span style="font-family:PF;font-style:italic">a</span><span style="font-family:PF;font-style:italic;font-weight:600">a</span><span style="font-family:PF;font-weight:600">a</span><span style="font-family:PO">a</span><span style="font-family:PO;font-weight:500">a</span><span style="font-family:PO;font-weight:600">a</span>
+<script>
+const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const INK = '#2E211A', ACC = '#A0603E', SOFT = '#7A6556';
+const img = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; });
+let PIL, PHOTO;
+window.ready = (async () => { PIL = await img('oreiller.png'); PHOTO = await img('photo.webp'); await document.fonts.ready; })();
+
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const p = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+
+// Temps des scènes
+const T = { s1: 0, wave: 3.5, s3: 4.15, s4: 7.8, s5: 11.4, end: 16.5 };
+window.DUREE = T.end;
+
+function bg(t, tone = 0) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#F7EFE6'); g.addColorStop(.55, '#EEDFCF'); g.addColorStop(1, '#E3CDB6');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // halo doux qui respire
+  const r = ctx.createRadialGradient(W / 2, 820 + 40 * Math.sin(t * .8), 50, W / 2, 900, 900);
+  r.addColorStop(0, 'rgba(255,255,255,.75)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = r; ctx.fillRect(0, 0, W, H);
+  // poussières lumineuses
+  for (let i = 0; i < 26; i++) {
+    const x = (i * 397 % W) + 30 * Math.sin(t * .5 + i), y = (H - ((t * 28 + i * 211) % (H + 100)));
+    ctx.fillStyle = `rgba(255,255,255,${.25 + .25 * Math.sin(t * 2 + i)})`;
+    ctx.beginPath(); ctx.arc(x, y, 2.2 + (i % 3), 0, 7); ctx.fill();
+  }
+}
+
+// Texte qui monte en fondu, mot par mot
+function words(str, x, y, t0, t, font, color, opt = {}) {
+  ctx.font = font; ctx.textBaseline = 'alphabetic';
+  const ws = str.split(' '), sp = ctx.measureText(' ').width;
+  const widths = ws.map(w => ctx.measureText(w).width);
+  const total = widths.reduce((a, b) => a + b, 0) + sp * (ws.length - 1);
+  let cx = x - total / 2;
+  ws.forEach((w, i) => {
+    const k = eo(p(t, t0 + i * (opt.step || .12), t0 + i * (opt.step || .12) + .45));
+    ctx.globalAlpha = k * (opt.alpha ?? 1);
+    ctx.fillStyle = color;
+    ctx.save(); ctx.translate(cx, y + 26 * (1 - k));
+    if (opt.blur) ctx.filter = `blur(${(1 - k) * 8}px)`;
+    ctx.fillText(w, 0, 0); ctx.restore();
+    cx += widths[i] + sp;
+  });
+  ctx.globalAlpha = 1; ctx.filter = 'none';
+}
+
+function kicker(str, y, t0, t, color = SOFT) {
+  const k = eo(p(t, t0, t0 + .5));
+  ctx.font = '500 30px PO'; ctx.letterSpacing = '9px'; ctx.textAlign = 'center';
+  ctx.globalAlpha = k; ctx.fillStyle = color; ctx.fillText(str, W / 2 + 4, y + 10 * (1 - k));
+  ctx.letterSpacing = '0px'; ctx.globalAlpha = 1; ctx.textAlign = 'left';
+}
+
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+function toggle(x, y, on, k) { // interrupteur "Douleur"
+  ctx.globalAlpha = k;
+  ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(80,50,30,.18)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+  rrect(x - 170, y - 46, 340, 92, 46); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.font = '500 34px PO'; ctx.fillStyle = INK; ctx.fillText('Douleur', x - 130, y + 12);
+  const tx = x + 50, tw = 110;
+  ctx.fillStyle = on > .5 ? '#C8553D' : '#CFC6BD';
+  ctx.fillStyle = `rgb(${200 + (207 - 200) * (1 - on)},${85 + (198 - 85) * (1 - on)},${61 + (189 - 61) * (1 - on)})`;
+  rrect(tx, y - 28, tw, 56, 28); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(tx + 28 + (tw - 56) * on, y, 22, 0, 7); ctx.fill();
+  ctx.globalAlpha = 1;
+}
+
+function ripples(t, k) {
+  ctx.strokeStyle = `rgba(255,255,255,${.7 * k})`; ctx.lineWidth = 2.5;
+  for (let i = 0; i < 5; i++) {
+    const r = ((t * 120 + i * 110) % 560) + 40;
+    ctx.globalAlpha = k * (1 - r / 600);
+    ctx.beginPath(); ctx.arc(W / 2 + 60, 900, r, 0, 7); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function wave(level, t, color) { // vague liquide qui monte (level 0..1 = part de l'écran couverte)
+  const y0 = H * (1 - level);
+  ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, H);
+  for (let x = 0; x <= W; x += 20) ctx.lineTo(x, y0 + 38 * Math.sin(x / 140 + t * 7) + 22 * Math.sin(x / 61 - t * 5));
+  ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+  // bulles
+  for (let i = 0; i < 14; i++) {
+    const bx = (i * 173) % W, by = y0 + 120 + ((i * 97 + t * 400) % 900);
+    if (by > y0 + 60 && by < H) { ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(bx, by, 6 + i % 4 * 3, 0, 7); ctx.stroke(); }
+  }
+}
+
+function pillow(cx, cy, w, t, k, rot = 0) {
+  const h = w * PIL.height / PIL.width;
+  // ombre au sol
+  ctx.save(); ctx.globalAlpha = .28 * k; ctx.fillStyle = '#5A3E2B'; ctx.filter = 'blur(28px)';
+  ctx.beginPath(); ctx.ellipse(cx, cy + h * .52 + 40, w * .42, 34, 0, 0, 7); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.globalAlpha = k; ctx.translate(cx, cy); ctx.rotate(rot);
+  ctx.drawImage(PIL, -w / 2, -h / 2, w, h); ctx.restore(); ctx.globalAlpha = 1;
+}
+
+function orb(x, y, r, c1, c2, k, glyph) {
+  if (k <= 0) return;
+  const s = back(k);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.shadowColor = 'rgba(80,50,30,.25)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
+  const g = ctx.createRadialGradient(-r * .35, -r * .4, r * .1, 0, 0, r);
+  g.addColorStop(0, c1); g.addColorStop(1, c2);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(-r * .35, -r * .45, r * .32, r * .18, -.6, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  glyph(r); ctx.restore();
+}
+const neck = r => { // tête + nuque soutenue
+  ctx.beginPath(); ctx.arc(-r * .12, -r * .22, r * .22, 0, 7); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-r * .05, 0); ctx.quadraticCurveTo(r * .05, r * .22, r * .38, r * .26); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-r * .5, r * .42); ctx.quadraticCurveTo(0, r * .2, r * .5, r * .42); ctx.stroke();
+};
+const shoulders = r => { // épaules dans les ailes
+  ctx.beginPath(); ctx.arc(0, -r * .2, r * .2, 0, 7); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-r * .48, r * .38); ctx.quadraticCurveTo(-r * .4, r * .05, 0, r * .08); ctx.quadraticCurveTo(r * .4, r * .05, r * .48, r * .38); ctx.stroke();
+};
+
+function label(x, y, l1, k) {
+  if (k <= 0) return;
+  ctx.globalAlpha = eo(k);
+  ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.shadowColor = 'rgba(80,50,30,.12)'; ctx.shadowBlur = 20;
+  ctx.font = '600 32px PO'; const w = ctx.measureText(l1).width + 56;
+  rrect(x - w / 2, y + 16 * (1 - eo(k)), w, 70, 18); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText(l1, x, y + 46 + 16 * (1 - eo(k))); ctx.textAlign = 'left';
+  ctx.globalAlpha = 1;
+}
+
+function fadeAll(a) { if (a > 0) { ctx.fillStyle = `rgba(247,239,230,${a})`; ctx.fillRect(0, 0, W, H); } }
+
+window.frame = (t, q = .92) => {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.textAlign = 'left';
+  bg(t);
+  // ---------- Scène 1 : accroche ----------
+  if (t < T.s3) {
+    const out = 1 - p(t, T.wave - .1, T.wave + .3);
+    ripples(t, out * (1 - p(t, 1.2, 2.2) * .5));
+    ctx.globalAlpha = out;
+    words('Tu te réveilles avec', W / 2, 760, .15, t, '400 56px PO', INK, { step: .14 });
+    words('la nuque', W / 2, 910, .9, t, 'italic 600 140px PF', ACC, { step: .2, blur: true });
+    words('raide ?', W / 2, 1050, 1.25, t, 'italic 600 140px PF', ACC, { step: .2, blur: true });
+    words('même après une nuit complète', W / 2, 1160, 1.75, t, '400 44px PO', SOFT, { step: .08 });
+    const tk = eo(p(t, 2.1, 2.5)), on = 1 - eio(p(t, 2.85, 3.15));
+    toggle(W / 2, 1310, on, tk * out);
+    ctx.globalAlpha = 1;
+    // vague
+    const lv = eio(p(t, T.wave - .15, T.wave + .35)) - eio(p(t, T.s3 - .1, T.s3 + .5));
+    if (lv > 0) wave(lv * 1.15, t, '#3B2A21');
+  }
+  // ---------- Scène 3 : révélation produit ----------
+  if (t >= T.s3 - .1 && t < T.s4 + .4) {
+    const lt = t - T.s3, k = eo(p(lt, .05, .9)), out = 1 - p(t, T.s4 - .2, T.s4 + .3);
+    ctx.globalAlpha = out;
+    kicker('L’OREILLER ERGONOMIQUE', 470, T.s3 + .9, t);
+    // titre lettre par lettre
+    ctx.font = 'italic 600 180px PF'; ctx.textAlign = 'left';
+    const title = 'Nuvely', tw = ctx.measureText(title).width; let x = W / 2 - tw / 2;
+    for (let i = 0; i < title.length; i++) {
+      const kk = eo(p(t, T.s3 + .4 + i * .08, T.s3 + .9 + i * .08));
+      ctx.globalAlpha = kk * out; ctx.fillStyle = INK;
+      ctx.save(); ctx.translate(x, 680 + 40 * (1 - kk)); ctx.filter = `blur(${(1 - kk) * 10}px)`; ctx.fillText(title[i], 0, 0); ctx.restore();
+      x += ctx.measureText(title[i]).width;
+    }
+    ctx.filter = 'none'; ctx.globalAlpha = out;
+    const sc = .86 + .14 * k, bob = 14 * Math.sin(lt * 2.2);
+    pillow(W / 2, 1140 + bob + 160 * (1 - k), 960 * sc, t, k * out, -.03 + .02 * Math.sin(lt * 1.6));
+    words('Mémoire de forme', W / 2, 1560, T.s3 + 1.5, t, 'italic 500 64px PF', ACC, { step: .14, alpha: out });
+    ctx.globalAlpha = 1;
+  }
+  // ---------- Scène 4 : double soutien ----------
+  if (t >= T.s4 - .05 && t < T.s5 + .4) {
+    const lt = t - T.s4, out = 1 - p(t, T.s5 - .2, T.s5 + .3);
+    ctx.globalAlpha = out;
+    kicker('LA FORME QUI CHANGE TOUT', 450, T.s4 + .3, t);
+    words('Double', W / 2, 620, T.s4 + .45, t, 'italic 600 140px PF', INK, { blur: true });
+    words('soutien', W / 2, 760, T.s4 + .7, t, 'italic 600 140px PF', ACC, { blur: true });
+    // les deux orbes arrivent ensemble puis se séparent (comme une capsule qui s'ouvre)
+    const split = eio(p(lt, 1.2, 1.8)), ap = p(lt, .7, 1.25);
+    const dx = 50 + 190 * split;
+    orb(W / 2 - dx, 1080, 150, '#FFFFFF', '#C9A07C', ap * out, neck);
+    orb(W / 2 + dx, 1080, 150, '#F6E2C8', '#A0603E', ap * out, shoulders);
+    label(W / 2 - 240, 1270, 'Nuque soutenue', p(lt, 1.7, 2.2) * out);
+    label(W / 2 + 240, 1270, 'Épaules calées', p(lt, 1.9, 2.4) * out);
+    words('Tu te réveilles sans tension', W / 2, 1500, T.s4 + 2.4, t, '400 44px PO', SOFT, { step: .08, alpha: out });
+    ctx.globalAlpha = 1;
+  }
+  // ---------- Scène 5 : offre + bouton ----------
+  if (t >= T.s5 - .05) {
+    const lt = t - T.s5;
+    words('Le confort', W / 2, 500, T.s5 + .15, t, 'italic 600 112px PF', INK, { blur: true, step: .14 });
+    words('qui change tout', W / 2, 625, T.s5 + .4, t, 'italic 600 112px PF', ACC, { blur: true, step: .12 });
+    // carte photo
+    const ck = eo(p(lt, .35, 1.0)), cw = 860, chh = cw * PHOTO.height / PHOTO.width;
+    const cx = W / 2, cy = 1010 + 60 * (1 - ck);
+    ctx.save(); ctx.globalAlpha = ck; ctx.translate(cx, cy); ctx.scale(.92 + .08 * ck, .92 + .08 * ck);
+    ctx.shadowColor = 'rgba(70,45,30,.30)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 26;
+    ctx.fillStyle = '#fff'; rrect(-cw / 2 - 16, -chh / 2 - 16, cw + 32, chh + 32, 40); ctx.fill(); ctx.shadowColor = 'transparent';
+    rrect(-cw / 2, -chh / 2, cw, chh, 28); ctx.clip();
+    const z = 1.04 + .05 * p(lt, 0, 5);
+    ctx.drawImage(PHOTO, -cw * z / 2, -chh * z / 2, cw * z, chh * z);
+    ctx.restore();
+    // pastille prix
+    const pk = p(lt, 1.15, 1.6);
+    if (pk > 0) {
+      const s = back(pk);
+      ctx.save(); ctx.translate(cx + 330, cy + chh / 2 - 30); ctx.rotate(-.18 + .05 * Math.sin(t * 3)); ctx.scale(s, s);
+      ctx.shadowColor = 'rgba(70,30,20,.35)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+      ctx.fillStyle = '#A0603E'; ctx.beginPath(); ctx.arc(0, 0, 118, 0, 7); ctx.fill(); ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 104, 0, 7); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+      ctx.font = '600 21px PO'; ctx.letterSpacing = '4px'; ctx.fillText('SEULEMENT', 2, -34); ctx.letterSpacing = '0px';
+      ctx.font = '600 58px PO'; ctx.fillText('29.90', 0, 24);
+      ctx.font = '600 26px PO'; ctx.fillText('CHF', 0, 58);
+      ctx.restore(); ctx.textAlign = 'left';
+    }
+    // bouton
+    const bk = eo(p(lt, 1.7, 2.2)), tap = p(lt, 2.9, 3.25);
+    if (bk > 0) {
+      const press = 1 - .06 * Math.sin(Math.PI * tap);
+      ctx.save(); ctx.globalAlpha = bk; ctx.translate(W / 2, 1490 + 50 * (1 - bk)); ctx.scale(press, press);
+      ctx.shadowColor = 'rgba(40,25,15,.35)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 14;
+      ctx.fillStyle = '#2E211A'; rrect(-380, -64, 760, 128, 64); ctx.fill(); ctx.shadowColor = 'transparent';
+      ctx.fillStyle = '#fff'; ctx.font = '600 42px PO'; ctx.textAlign = 'center'; ctx.fillText('Commande-le maintenant', -30, 15);
+      // flèche
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const ax = 290 + 6 * Math.sin(t * 6);
+      ctx.beginPath(); ctx.moveTo(ax - 18, 0); ctx.lineTo(ax + 14, 0); ctx.moveTo(ax, -14); ctx.lineTo(ax + 14, 0); ctx.lineTo(ax, 14); ctx.stroke();
+      ctx.restore();
+      // étincelles au clic
+      if (tap > 0 && tap < 1) {
+        for (let i = 0; i < 12; i++) {
+          const a = i / 12 * 6.283, d = 60 + 160 * eo(tap);
+          ctx.globalAlpha = 1 - tap; ctx.fillStyle = i % 2 ? '#E8B931' : '#fff';
+          ctx.beginPath(); ctx.arc(W / 2 - 40 + Math.cos(a) * d, 1490 + Math.sin(a) * d * .6, 7, 0, 7); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      ctx.globalAlpha = eo(p(lt, 2.3, 2.7)); ctx.fillStyle = SOFT; ctx.font = '500 32px PO'; ctx.textAlign = 'center';
+      ctx.fillText('Lien en bio  ·  nuvely.net', W / 2, 1640); ctx.globalAlpha = 1; ctx.textAlign = 'left';
+    }
+  }
+  // flash doux aux changements de scène
+  [T.s4, T.s5].forEach(s => fadeAll(.85 * (1 - Math.abs(t - s) / .3) * (Math.abs(t - s) < .3)));
+  return cv.toDataURL('image/jpeg', q);
+};
+</script></body></html>
