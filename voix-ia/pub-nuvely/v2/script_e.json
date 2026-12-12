@@ -5,5 +5,5 @@
  {"type":"a","visuel":"pillow3d","measure":"12 cm","kicker":"LA BONNE HAUTEUR","texte":"*12 cm* : ta tête reste|*dans l'axe* de ton dos.","voix":"Douze centimètres. C'est la hauteur de Nuvéli : ta tête reste dans l'axe de ton dos."},
  {"type":"q","texte":"Et s'il *s'aplatit*|au bout d'un mois ?","voix":"Et s'il s'aplatit au bout d'un mois ?"},
  {"type":"a","visuel":"orbs","orbs":["Mémoire de forme","Housse lavable"],"kicker":"IL TIENT LE COUP","texte":"Il reprend sa forme|*chaque matin*.","voix":"Sa mousse à mémoire de forme reprend sa forme, chaque matin. Et son revêtement passe en machine."},
- {"type":"price","texte":"Aujourd'hui","voix":"Aujourd'hui, trente-neuf francs nonante au lieu de cinquante-neuf. Livraison offerte. Le lien est en bio !"}
+ {"type":"price","texte":"Aujourd'hui","voix":"Aujourd'hui, trente-neuf nonante au lieu de cinquante-neuf. Livraison offerte. Le lien est en bio !"}
 ]
