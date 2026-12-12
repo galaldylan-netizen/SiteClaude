@@ -1,0 +1,54 @@
+[
+ {
+  "voix": "Ma grand-mère m'a toujours donné trois conseils.",
+  "cap": "Ma grand-mère m'a toujours donné *3 conseils*",
+  "img": "h1.jpg",
+  "q": "grandmother portrait smiling"
+ },
+ {
+  "voix": "Un : ne sors jamais avec les cheveux mouillés.",
+  "cap": "1. Ne sors jamais les *cheveux mouillés*",
+  "img": "h2.jpg",
+  "q": "woman wet hair towel"
+ },
+ {
+  "voix": "Deux : finis ta soupe, même si tu n'aimes pas ça.",
+  "cap": "2. Finis ta *soupe*",
+  "img": "h3.jpg",
+  "q": "bowl of soup"
+ },
+ {
+  "voix": "Et trois… ne dors jamais sur n'importe quel oreiller.",
+  "cap": "3. Ne dors jamais sur *n'importe quel oreiller*",
+  "img": "h4.jpg",
+  "q": "old pillow bed"
+ },
+ {
+  "voix": "Le troisième, je l'ai ignoré… et je me réveillais avec la nuque raide.",
+  "cap": "Je l'ai ignoré… *nuque raide* au réveil",
+  "img": "h5.jpg",
+  "q": "woman neck pain bed"
+ },
+ {
+  "voix": "Alors j'ai fini par l'écouter. J'ai pris Nuvéli.",
+  "cap": "Alors j'ai pris *Nuvely*",
+  "img": "p:nuvely-11.png"
+ },
+ {
+  "voix": "Un creux pour la tête, des ailes pour les bras, et une mousse qui reprend sa forme chaque matin.",
+  "cap": "Un *creux* pour la tête, des *ailes* pour les bras",
+  "img": "p:nuvely-05.png",
+  "crop": [
+   0.09,
+   0.2,
+   0.82,
+   0.46
+  ]
+ },
+ {
+  "voix": "Mamie avait raison. Trente-neuf quatre-vingt-dix au lieu de cinquante-neuf, livraison offerte. Le lien est en bio !",
+  "cap": "Mamie avait *raison*",
+  "img": "p:Oreiller_ergonomique_matelasse_gris_et_blanc.png",
+  "prix": true
+ }
+]

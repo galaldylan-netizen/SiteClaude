@@ -1,0 +1,61 @@
+[
+ {
+  "voix": "J'ai tout essayé pour mieux dormir.",
+  "cap": "J'ai *tout essayé* pour mieux dormir",
+  "img": "i1.jpg",
+  "q": "woman awake in bed at night"
+ },
+ {
+  "voix": "La tisane.",
+  "cap": "La *tisane*",
+  "img": "i2.jpg",
+  "q": "herbal tea cup"
+ },
+ {
+  "voix": "Le masque pour les yeux.",
+  "cap": "Le *masque*",
+  "img": "i3.jpg",
+  "q": "sleep mask"
+ },
+ {
+  "voix": "Les sons de pluie.",
+  "cap": "Les sons de *pluie*",
+  "img": "i4.jpg",
+  "q": "rain on window"
+ },
+ {
+  "voix": "J'ai même rangé mon téléphone à vingt et une heures.",
+  "cap": "Même le téléphone rangé à *21 h*",
+  "img": "i5.jpg",
+  "q": "phone in bed dark"
+ },
+ {
+  "voix": "Et chaque nuit, je cherchais encore la bonne position.",
+  "cap": "Et je cherchais encore *la bonne position*",
+  "img": "i6.jpg",
+  "q": "person can't sleep bed"
+ },
+ {
+  "voix": "Le problème, c'était mon oreiller.",
+  "cap": "Le problème : *mon oreiller*",
+  "img": "i7.jpg",
+  "q": "flat pillow"
+ },
+ {
+  "voix": "Avec Nuvéli, ma tête est calée dans le creux, et mes bras ont enfin de la place.",
+  "cap": "Tête *calée*, bras *libres*",
+  "img": "p:nuvely-05.png",
+  "crop": [
+   0.09,
+   0.2,
+   0.82,
+   0.46
+  ]
+ },
+ {
+  "voix": "Trente-neuf quatre-vingt-dix au lieu de cinquante-neuf, livraison offerte. Le lien est en bio !",
+  "cap": "*Nuvely*",
+  "img": "p:nuvely-10.png",
+  "prix": true
+ }
+]

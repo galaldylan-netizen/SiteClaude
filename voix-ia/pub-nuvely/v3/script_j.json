@@ -1,0 +1,54 @@
+[
+ {
+  "voix": "Les chats dorment jusqu'à seize heures par jour.",
+  "cap": "Les chats dorment jusqu'à *16 h* par jour",
+  "img": "j1.jpg",
+  "q": "cat sleeping"
+ },
+ {
+  "voix": "Et tu sais pourquoi ils ont l'air si bien ?",
+  "cap": "Tu sais *pourquoi* ?",
+  "img": "j2.jpg",
+  "q": "cat curled up sleeping"
+ },
+ {
+  "voix": "Ils trouvent toujours la position parfaite.",
+  "cap": "Ils trouvent toujours *la position parfaite*",
+  "img": "j3.jpg",
+  "q": "cat stretching sleeping"
+ },
+ {
+  "voix": "Nous, on passe la nuit à retourner notre oreiller.",
+  "cap": "Nous, on *retourne* l'oreiller toute la nuit",
+  "img": "j4.jpg",
+  "q": "man can't sleep night"
+ },
+ {
+  "voix": "Pour trouver le côté frais… ou la bonne hauteur.",
+  "cap": "Le côté *frais*… la bonne *hauteur*",
+  "img": "j5.jpg",
+  "q": "pillow bed white"
+ },
+ {
+  "voix": "Nuvéli, c'est douze centimètres pile, un creux pour la tête, et des ailes pour tes bras.",
+  "cap": "*12 cm* pile, un creux, des ailes",
+  "img": "p:nuvely-10.png"
+ },
+ {
+  "voix": "Sur le dos comme sur le côté, tu restes bien installé.",
+  "cap": "Sur le *dos* comme sur le *côté*",
+  "img": "p:nuvely-05.png",
+  "crop": [
+   0.09,
+   0.2,
+   0.82,
+   0.46
+  ]
+ },
+ {
+  "voix": "Dors comme un chat. Trente-neuf quatre-vingt-dix au lieu de cinquante-neuf. Le lien est en bio !",
+  "cap": "Dors comme un *chat*",
+  "img": "p:Oreiller_ergonomique_matelasse_gris_et_blanc.png",
+  "prix": true
+ }
+]
