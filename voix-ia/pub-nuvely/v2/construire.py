@@ -25,6 +25,24 @@ THEMES = {
         wave="#6A55B5", flash="#FFFFFF", card="#FFFFFF", cardSoft="#8B86A3", cardInk="#6A55B5", price="#241E3A",
         btn="#241E3A", btnInk="#FFFFFF", orb=[["#FFFFFF", "#A897E0"], ["#F3E6FF", "#6A55B5"]],
         pillow="oreiller_noir_neutre.png"),
+    "d": dict(  # anthracite + corail
+        bg=["#141416", "#2A2A31"], glow="rgba(255,122,89,.22)", dust="#FFD3C4", ink="#F5F2EF", acc="#FF7A59",
+        soft="#B9B3AE", chip="rgba(255,255,255,.10)", ring="rgba(255,255,255,.16)", shadow="rgba(0,0,0,.6)",
+        wave="#FF7A59", flash="#FFFFFF", card="#FFFFFF", cardSoft="#8C8580", cardInk="#FF7A59", price="#141416",
+        btn="#FF7A59", btnInk="#141416", orb=[["#FFC2AE", "#E0583A"], ["#C9CBD6", "#4A4D5C"]],
+        pillow="oreiller_noir_neutre.png"),
+    "e": dict(  # bleu ciel
+        bg=["#F1F7FC", "#C6DCF0"], glow="rgba(255,255,255,.8)", dust="#FFFFFF", ink="#16283B", acc="#2B6CB0",
+        soft="#5B6E82", chip="rgba(255,255,255,.85)", ring="rgba(43,108,176,.22)", shadow="rgba(20,50,90,.35)",
+        wave="#2B6CB0", flash="#FFFFFF", card="#FFFFFF", cardSoft="#7D8A97", cardInk="#2B6CB0", price="#16283B",
+        btn="#16283B", btnInk="#FFFFFF", orb=[["#FFFFFF", "#7FB0E0"], ["#E3F0FF", "#2B6CB0"]],
+        pillow="oreiller_gris_neutre.png"),
+    "f": dict(  # prune + rose
+        bg=["#1C0F1B", "#3B1F38"], glow="rgba(242,166,196,.25)", dust="#F9D6E5", ink="#FBF1F5", acc="#F2A6C4",
+        soft="#C9AEBE", chip="rgba(255,255,255,.10)", ring="rgba(255,255,255,.16)", shadow="rgba(0,0,0,.6)",
+        wave="#F2A6C4", flash="#FFFFFF", card="#FFF7FA", cardSoft="#8F7C86", cardInk="#8E3A62", price="#1C0F1B",
+        btn="#F2A6C4", btnInk="#1C0F1B", orb=[["#FFD9E8", "#D9709C"], ["#E6CFE3", "#6E3A66"]],
+        pillow="oreiller_noir_neutre.png"),
 }
 
 

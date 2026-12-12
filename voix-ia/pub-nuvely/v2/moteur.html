@@ -123,7 +123,7 @@ function ln(pts) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x 
 function circ(x, y, r) { ctx.beginPath(); ctx.arc(x * RR, y * RR, r * RR, 0, 7); ctx.stroke(); }
 function glyphFor(label) {
   const l = label.toLowerCase();
-  if (l.includes('dos')) return G.dos; if (l.includes('côté')) return G.cote; if (l.includes('respir')) return G.air;
+  if (l.includes('dos') || l.includes('mémoire')) return G.dos; if (l.includes('côté')) return G.cote; if (l.includes('respir')) return G.air;
   if (l.includes('lav')) return G.lave; if (l.includes('tête')) return G.tete; return G.bras;
 }
 function orb(x, y, r, k, label, i, t) {

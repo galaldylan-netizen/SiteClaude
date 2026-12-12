@@ -1,0 +1,9 @@
+[
+ {"type":"q","texte":"Tu dors *8 heures*…|et tu te réveilles *cassé* ?","voix":"Tu dors huit heures… et tu te réveilles cassé ?"},
+ {"type":"a","visuel":"flat","kicker":"LE COUPABLE","texte":"Souvent, ce n'est pas le matelas.|C'est *l'oreiller*.","voix":"Souvent, ce n'est pas ton matelas. C'est ton oreiller."},
+ {"type":"q","texte":"Qu'est-ce qu'il a|de *différent*, celui-là ?","voix":"Et celui-là, qu'est-ce qu'il a de différent ?"},
+ {"type":"a","visuel":"pillow3d","kicker":"4 ZONES DE SOUTIEN","texte":"Un *creux* pour la tête,|des *ailes* pour les bras.","voix":"Un creux pour ta tête, des ailes pour tes bras, et une mousse à mémoire de forme."},
+ {"type":"q","texte":"Et si tu dors|sur le *côté* ?","voix":"Et si tu dors sur le côté ?"},
+ {"type":"a","visuel":"orbs","orbs":["Sur le dos","Sur le côté"],"kicker":"12 CM DE HAUTEUR","texte":"Ta tête reste *dans l'axe*,|dans *toutes* les positions.","voix":"Avec ses douze centimètres, ta tête reste dans l'axe, sur le dos comme sur le côté."},
+ {"type":"price","texte":"Aujourd'hui","voix":"Aujourd'hui, il est à trente-neuf francs nonante au lieu de cinquante-neuf. Livraison offerte. Le lien est en bio !"}
+]
