@@ -113,3 +113,29 @@ const P = {
   elu2: perso('elu2', { peau: '#f3d0b8', cheveux: 0x3b2a1e, coiffure: 'carre', habit: 0xe6d6bd, collier: true, bas: 0x6b5a4a, yeux: '#6a8a4a', ph: 2.5 }),
 };
 function cache() { Object.values(PERSOS).forEach(c => c.g.visible = false); }
+
+// ---------- accessoires de nuit (créés une fois, réutilisables d'un épisode à l'autre) ----------
+const TX_RAYURES = (a, b) => canvasTex(128, 128, (g) => { g.fillStyle = a; g.fillRect(0, 0, 128, 128); g.fillStyle = b; for (let i = 0; i < 128; i += 32) g.fillRect(0, i, 128, 16); });
+function accessoire(c, nom) {
+  c.acc = c.acc || {}; if (c.acc[nom]) return c.acc[nom];
+  const g = new T.Group(); c.acc[nom] = g;
+  if (nom === 'bonnet') { // bonnet de nuit rayé, pointe retombante + pompon
+    c.hd.add(g); g.position.set(0, .17, -.02); g.rotation.z = .2;
+    const m = new T.MeshStandardMaterial({ map: TX_RAYURES('#2f6fd6', '#ffffff'), roughness: .8 });
+    const cone = new T.Mesh(new T.ConeGeometry(.31, .62, 24, 1, true), m); cone.position.y = .3; cone.rotation.z = -.35; cone.castShadow = true; g.add(cone);
+    const bord = new T.Mesh(new T.TorusGeometry(.29, .035, 10, 28), M(0xffffff)); bord.rotation.x = Math.PI / 2; bord.position.y = .0; g.add(bord);
+    sph(.075, M(0xffffff), .2, .5, 0, g, 12);
+  }
+  if (nom === 'bigoudis') { c.hd.add(g); const cols = [0xff6fa5, 0x6fc8ff, 0xffd34d]; for (let i = 0; i < 7; i++) { const a = -1.2 + i * .4; const b = cyl(.055, .055, .16, M(cols[i % 3], { roughness: .4 }), Math.sin(a) * .3, .22 + Math.cos(a) * .1, -.05 + Math.cos(a) * .12, g, 12); b.rotation.z = Math.PI / 2; b.rotation.y = a; } }
+  if (nom === 'torche') { // lampe torche dans la main droite, faisceau visible
+    c.bras[1].add(g); g.position.set(0, -.4, .02);
+    const corps = cyl(.045, .04, .22, M(0xffc21a, { roughness: .4 }), 0, -.05, 0, g, 12);
+    sph(.05, M(0xfff6d0, { emissive: 0xfff0b0, emissiveIntensity: 2 }), 0, -.17, 0, g, 10);
+    const sp = new T.SpotLight(0xfff0c8, 6, 12, .38, .5, 1.2); sp.position.set(0, -.17, 0); g.add(sp); const tg = new T.Object3D(); tg.position.set(0, -3, 0); g.add(tg); sp.target = tg; g.userData.spot = sp;
+    const fx = new T.Mesh(new T.ConeGeometry(.55, 2.6, 24, 1, true), new T.MeshBasicMaterial({ color: 0xfff2c4, transparent: true, opacity: .12, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide }));
+    fx.position.y = -.17 - 1.3; g.add(fx);
+  }
+  return g;
+}
+function sansAccessoires() { Object.values(PERSOS).forEach(c => c.acc && Object.values(c.acc).forEach(a => a.visible = false)); }
+function porte(c, nom) { const a = accessoire(c, nom); a.visible = true; return a; }

@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:PF;font-weight:600;src:url(../fonts/f3.ttf)}
+@font-face{font-family:PO;font-weight:600;src:url(../fonts/f6.ttf)}
+html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="gl" width="1080" height="1920" style="display:none"></canvas><canvas id="out" width="1080" height="1920"></canvas>
+<script src="three.min.js"></script>
+<script>
+const load = s => new Promise(r => { const e = document.createElement('script'); e.src = s; e.onload = r; document.body.appendChild(e); });
+window.ready = (async () => { await document.fonts.load('600 40px PF'); await document.fonts.load('600 40px PO'); for (const s of ['monde.js', 'persos.js', 'nuvely.js', 'salle.js', 'chambre.js', 'ep02.js', 'outils.js']) await load(s); })();
+</script></body></html>

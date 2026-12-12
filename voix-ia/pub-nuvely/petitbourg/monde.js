@@ -48,6 +48,7 @@ pave(40, 6, 0, -16);             // rue de la Mairie (derrière)
 
 // ---------- bâtiments ----------
 // face = direction de la façade : 'z+' (vers le sud), 'x+' (vers l'est), 'x-' (vers l'ouest)
+const MAISONS = [];
 function maison(o) {
   const g = new T.Group(); scene.add(g); g.position.set(o.x, 0, o.z); g.rotation.y = { 'z+': 0, 'x+': Math.PI / 2, 'x-': -Math.PI / 2, 'z-': Math.PI }[o.face || 'z+'];
   const { w, h, d } = o, wall = new T.MeshStandardMaterial({ color: o.col, map: TX.crepi, roughness: .95 });
@@ -58,11 +59,12 @@ function maison(o) {
   const roof = new T.Mesh(rg, new T.MeshStandardMaterial({ map: TX.tuile, color: o.roof || 0xffffff, roughness: .9 })); roof.position.y = h; roof.castShadow = roof.receiveShadow = true; g.add(roof);
   box(.5, 1.2, .5, M(PAL.creme), w * .25, h + rh * .55, -d * .15, g); box(.62, .14, .62, M(PAL.brunF), w * .25, h + rh * .55 + .6, -d * .15, g); // cheminée
   // fenêtres à volets sur chaque étage
+  const vitre = new T.MeshStandardMaterial({ color: 0x3d5566, roughness: .2, metalness: .1, emissive: 0xffc46b, emissiveIntensity: 0 }); g.userData.vitre = vitre; // s'allume la nuit
   const etages = o.etages || Math.max(1, Math.floor((h - 1.2) / 2.2)), nf = o.nf || Math.max(2, Math.round(w / 2.2));
   for (let e = 0; e < etages; e++) for (let i = 0; i < nf; i++) {
     if (e === 0 && o.rdc) continue; const fx = -w / 2 + (i + .5) * w / nf, fy = (o.rdc ? 3.1 : 1.6) + e * 2.2 + (o.rdc ? e * 0 : 0);
     if (fy > h - .9) continue;
-    box(.85, 1.15, .08, M(0x3d5566, { roughness: .2, metalness: .1 }), fx, fy, d / 2 + .02, g);
+    box(.85, 1.15, .08, vitre, fx, fy, d / 2 + .02, g);
     box(.95, .1, .16, M(PAL.creme), fx, fy - .62, d / 2 + .06, g); box(.95, .1, .12, M(PAL.creme), fx, fy + .62, d / 2 + .04, g);
     box(.06, 1.1, .05, M(0xffffff), fx, fy, d / 2 + .07, g);
     const vc = o.volets || PAL.sauge2; box(.42, 1.2, .07, M(vc), fx - .66, fy, d / 2 + .06, g); box(.42, 1.2, .07, M(vc), fx + .66, fy, d / 2 + .06, g);
@@ -80,7 +82,7 @@ function maison(o) {
   }
   if (o.balcon) { box(w * .5, .12, .8, M(PAL.creme), 0, 3.85, d / 2 + .4, g); for (let k = 0; k < 9; k++) box(.05, .55, .05, M(0x3a3a3a), -w * .25 + k * w * .5 / 8, 4.18, d / 2 + .78, g); box(w * .5, .05, .05, M(0x3a3a3a), 0, 4.45, d / 2 + .78, g);
     for (let k = 0; k < 6; k++) sph(.14, M([0xe76f6f, 0xf2c14e, 0xd98bb4][k % 3]), -w * .2 + k * w * .08, 4.05, d / 2 + .7, g, 8); }
-  return g;
+  MAISONS.push(g); return g;
 }
 // pains et viennoiseries dans la vitrine de la boulangerie
 function vitrinePain(g, x, z) { for (let i = 0; i < 9; i++) { const m = sph(.16, M(0xd59a52), x - 1.6 + (i % 5) * .7, .75 + Math.floor(i / 5) * .4, z, g, 10); m.scale.set(1.8, .8, 1); } box(3.6, .08, .5, M(PAL.creme), x, .6, z, g); }
@@ -170,6 +172,6 @@ arbre(-7.2, -9.5, .8); arbre(7.2, -9.5, .8); arbre(-7.2, 10.5, .75); arbre(7.2, 
 [[-8, 17, 'x+', PAL.beige, PAL.bleu2], [-8, 25, 'x+', PAL.sauge, PAL.creme], [-8, 33, 'x+', PAL.rose, PAL.sauge2], [8, 17, 'x-', PAL.creme, PAL.sauge2], [8, 25, 'x-', PAL.jaune, PAL.bleu2], [8, 33, 'x-', PAL.bleu, PAL.creme], [-8, 41, 'x+', PAL.creme, PAL.terre], [8, 41, 'x-', PAL.rose, PAL.sauge2]]
   .forEach(([x, z, f, c, v], i) => { HAUT['maison' + i] = maison({ x, z, face: f, w: 6, h: 5.2 + rnd(i) * 1.6, d: 5, col: c, volets: v, balcon: i % 3 === 0 }); });
 // arrière de la mairie : quelques maisons pour que la ville ne s'arrête pas
-[[-14, -20, PAL.rose], [-6, -22, PAL.sauge], [8, -22, PAL.beige], [16, -19, PAL.bleu]].forEach(([x, z, c], i) => maison({ x, z, w: 7, h: 6 + rnd(i + 30) * 2, d: 5, col: c, porte: false }));
+[[-14, -20, PAL.rose], [-6, -22, PAL.sauge], [8, -22, PAL.beige], [16, -19, PAL.bleu]].forEach(([x, z, c], i) => HAUT['arriere' + i] = maison({ x, z, w: 7, h: 6 + rnd(i + 30) * 2, d: 5, col: c, porte: false }));
 // collines au loin
 for (let i = 0; i < 7; i++) { const m = sph(18 + rnd(i) * 10, M(0xa8bf98, { roughness: 1 }), -70 + i * 24, -14, -85 - rnd(i + 3) * 20, null, 20); m.scale.y = .55; }

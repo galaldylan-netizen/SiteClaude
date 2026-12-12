@@ -1,0 +1,12 @@
+[
+ {"id": "n1", "sc": "nuit_ville", "who": "narr", "tts": "fr-CH-FabriceNeural", "voix": "Trois heures du matin. Toute la ville est réveillée… sauf une maison.", "cap": "*3 h* du matin."},
+ {"id": "n2", "sc": "josiane", "who": "josiane", "tts": "fr-BE-CharlineNeural", "debit": "+8%", "voix": "Qui ose dormir à une heure pareille ?!", "cap": "Qui ose *dormir* ?!"},
+ {"id": "n3", "sc": "operation", "who": "maire", "tts": "fr-FR-YvesNeural", "debit": "-3%", "voix": "Opération Sommeil. On y va.", "cap": "*Opération Sommeil.*"},
+ {"id": "n4", "sc": "entree", "who": "narr", "tts": "fr-CH-FabriceNeural", "voix": "Ils entrent chez Bernard. Sur la pointe des pieds.", "cap": "Chez *Bernard.*"},
+ {"id": "n5", "sc": "chambre", "who": "raymond", "tts": "fr-BE-GerardNeural", "debit": "-5%", "voix": "Il dort… avec un papillon.", "cap": "Avec un *papillon.*"},
+ {"id": "n6", "sc": "produit", "who": "narr", "tts": "fr-CH-FabriceNeural", "voix": "Ce n'est pas un papillon. C'est un Nuvéli.", "cap": "C'est un *Nuvely.*"},
+ {"id": "n7", "sc": "requisition", "who": "maire", "tts": "fr-FR-YvesNeural", "debit": "-3%", "voix": "Je réquisitionne le même. Pour toute la ville.", "cap": "*Pour toute la ville.*"},
+ {"id": "n8", "sc": "nuit_apres", "who": "narr", "tts": "fr-CH-FabriceNeural", "voix": "La nuit suivante… il ne reste qu'une seule lumière.", "cap": "*Une seule* lumière."},
+ {"id": "n9", "sc": "bureau", "who": "maire", "tts": "fr-FR-YvesNeural", "debit": "-3%", "voix": "Le mien arrive demain.", "cap": "Le mien arrive *demain.*"},
+ {"id": "n10", "sc": "prix", "who": "narr", "tts": "fr-CH-FabriceNeural", "prix": true, "voix": "Nuvéli. Trente-neuf quatre-vingt-dix. Le lien est en bio.", "cap": "Nuvely 39,90.-", "capw": "*Nuvely.* *39,90.-* Le lien est en bio."}
+]

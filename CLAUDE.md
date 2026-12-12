@@ -23,6 +23,7 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
 - Aucune promesse santé ou médicale : ce n'est pas un dispositif médical.
 - Pas de tisane dans les histoires.
 - Nuvely = forme papillon, dessus blanc matelassé, côtés gris en maille. Toujours fidèle aux photos.
+- Style visuel aimé : personnages façon Mii (Wii/Wii U). Jamais de flou artistique. Couleurs vives.
 - Rythme dynamique : le produit reste 1–2 s à l'écran. Pas de « regarde-le bien ». Hook en moins de 2 s. Format 9:16, 25–35 s.
 - Voix : narrateur **fr-CH-Fabrice** (edge-tts), validé. Remy et Henri ont été refusés (« trop raide, fait IA »).
 - Toujours vérifier avant d'envoyer : planche d'images + transcription Whisper du son final. Sous-titres synchronisés sur la voix réelle.
@@ -31,6 +32,7 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
 - `voix-ia/pub-nuvely/v5` : décor New York. Contient les histoires clans, voisin, course et maire.
 - `voix-ia/pub-nuvely/petitbourg` : ville miniature 3D. Bible dans `BIBLE.md`.
   - Épisode 1 « Conseil municipal extraordinaire » livré.
+  - Épisode 2 « Opération Sommeil » : style Mii validé par Dylan, **sans flou**, couleurs vives, haute qualité (suréchantillonnage, CRF 15).
   - Idées pour la suite : « Le plan Orange », « Le colis disparu ».
 - TTS : `voix-ia/tts_edge.py`. Rendus dans `voix-ia/rendu/` (non versionné).
 

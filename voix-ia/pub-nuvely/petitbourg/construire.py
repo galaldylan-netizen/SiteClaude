@@ -4,7 +4,8 @@ import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(D, "..", "v5"))
 from construire5 import vseg, capw, load, SR
 
-HOLD = {"conseil_maire": .95, "vote_ok": .6, "mireille": .25, "dernier": .6, "colis": .4, "aerien": .1}
+HOLD = {"conseil_maire": .95, "vote_ok": .6, "mireille": .25, "dernier": .6, "colis": .4, "aerien": .1,
+        "nuit_ville": .15, "josiane": .1, "chambre": .2, "produit": .15, "requisition": .15, "nuit_apres": .1, "bureau": .6}
 
 def env30(f):
     """Amplitude de la voix, 30 valeurs par seconde, pour la synchro des lèvres."""
@@ -63,6 +64,15 @@ def audio(tl, voix, out):
         m = int(.35 * SR); s = np.convolve(rng.standard_normal(m), np.ones(25) / 25, "same") * env(m, .01, .08); return .5 * s / np.abs(s).max()
     def chute():
         m = int(.3 * SR); tt = np.arange(m) / SR; s = np.sin(2 * np.pi * 120 * tt) * env(m, .001, .06) + .3 * rng.standard_normal(m) * env(m, .001, .02); return .5 * s / np.abs(s).max()
+    def grillon():
+        m = int(.5 * SR); tt = np.arange(m) / SR; g = (np.sin(2 * np.pi * 28 * tt) > .3) * np.sin(np.pi * tt / .5); return .05 * np.sin(2 * np.pi * 4300 * tt) * g
+    def hibou():
+        m = int(.9 * SR); tt = np.arange(m) / SR; f = 420 - 60 * tt; s = np.sin(2 * np.pi * np.cumsum(f) / SR) * (np.exp(-((tt - .15) / .1) ** 2) + .8 * np.exp(-((tt - .6) / .15) ** 2)); return .25 * s
+    def grince():
+        m = int(.9 * SR); tt = np.arange(m) / SR; f = 500 + 300 * np.sin(tt * 7) + 80 * np.sin(tt * 90); s = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.convolve(np.abs(rng.standard_normal(m)), np.ones(200) / 200, "same") * np.sin(np.pi * tt / .9)
+        return .12 * s / np.abs(s).max()
+    def ronfle():
+        m = int(1.6 * SR); tt = np.arange(m) / SR; s = np.convolve(rng.standard_normal(m), np.ones(80) / 80, "same") * (1 + np.sin(2 * np.pi * 38 * tt)) * np.sin(np.pi * tt / 1.6) ** 2; return .35 * s / np.abs(s).max()
     def oiseau():
         m = int(.18 * SR); tt = np.arange(m) / SR; f = 3200 + 900 * np.sin(tt * 90); return .08 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / .18)
     # --- musique : pizzicato léger, documentaire décalé ---
@@ -89,6 +99,15 @@ def audio(tl, voix, out):
         if sc == "conseil_maire": add(fx, souffle(), s["voixAt"] + s["voixDur"] + .05, 1.0)
         if sc == "colis": add(fx, carton(), s["start"] + .15, .8); add(fx, ding(1046), s["start"] + .7, .6); add(fx, ding(1568), s["start"] + .8, .4)
         if sc == "vote_ok": add(fx, marteau(), s["start"] + .95, 1.0); add(fx, marteau(), s["start"] + 1.25, .6)
+        if sc in ("nuit_ville", "josiane", "operation", "nuit_apres"):
+            for q in range(int(d * 2.5)): add(amb, grillon(), s["start"] + rng.uniform(0, d), rng.uniform(.4, 1))
+        if sc == "nuit_ville": add(fx, hibou(), s["start"] + .3, .9); add(fx, pop(), s["start"] + d * .62, .8)
+        if sc in ("josiane", "operation", "bureau"): add(fx, pop(), s["start"] + .25, .5)
+        if sc == "entree": add(fx, grince(), s["start"] + .05, 1.0)
+        if sc in ("entree", "chambre"): add(fx, ronfle(), s["start"] + .2, .5)
+        if sc == "produit": add(fx, ding(1046), s["start"] + .15, .7); add(fx, ding(1568), s["start"] + .25, .5); add(fx, swish(), s["start"] + d * .3 - .06, .6); add(fx, swish(), s["start"] + d * .6 - .06, .6)
+        if sc == "requisition": add(fx, marteau(), s["voixAt"] + s["voixDur"] + .02, .8)
+        if sc == "nuit_apres": add(fx, hibou(), s["start"] + .5, .6)
         if sc == "dernier": add(fx, pop(), s["start"] + d * .55, .8)
         if s.get("prix"): add(fx, ding(1046), s["start"] + 1.0, .8); add(fx, ding(1568), s["start"] + 1.1, .5)
     v = v / np.abs(v).max() * .95
@@ -103,7 +122,7 @@ def audio(tl, voix, out):
 if __name__ == "__main__":
     voix, out = sys.argv[1], sys.argv[2]; voix = serrer(voix, f"{out}_voix")
     tl = timeline(json.load(open(os.environ.get("SCRIPT", f"{D}/ep01_conseil.json"), encoding="utf-8")), voix)
-    json.dump({"tl": tl}, open(f"{out}.json", "w"), ensure_ascii=False); print(f"durée {tl[-1]['end']:.1f}s", flush=True)
+    json.dump({"tl": tl, "page": os.environ.get("PAGE", "ep01.html")}, open(f"{out}.json", "w"), ensure_ascii=False); print(f"durée {tl[-1]['end']:.1f}s", flush=True)
     subprocess.run(["node", f"{D}/rendre.js", f"{out}.json", out] + sys.argv[3:4], check=True)
     if len(sys.argv) < 4:
         audio(tl, voix, f"{out}.wav")

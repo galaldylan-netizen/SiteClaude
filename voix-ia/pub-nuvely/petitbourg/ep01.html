@@ -6,5 +6,5 @@ html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
 <script src="three.min.js"></script>
 <script>
 const load = s => new Promise(r => { const e = document.createElement('script'); e.src = s; e.onload = r; document.body.appendChild(e); });
-window.ready = (async () => { await document.fonts.load('600 40px PF'); await document.fonts.load('600 40px PO'); for (const s of ['monde.js', 'persos.js', 'nuvely.js', 'ep01.js']) await load(s); })();
+window.ready = (async () => { await document.fonts.load('600 40px PF'); await document.fonts.load('600 40px PO'); for (const s of (window.EP || ['monde.js', 'persos.js', 'nuvely.js', 'salle.js', 'ep01.js', 'outils.js'])) await load(s); })();
 </script></body></html>
