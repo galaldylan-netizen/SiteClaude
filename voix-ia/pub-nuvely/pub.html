@@ -26,7 +26,7 @@ const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const back = x => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 
 // Temps des scènes
-const T = { s1: 0, wave: 3.5, s3: 4.15, s4: 7.8, s5: 11.4, end: 16.5 };
+const T = { s1: 0, wave: 3.5, s3: 4.15, s4: 7.8, s5: 11.4, end: 17.8 };
 window.DUREE = T.end;
 
 function bg(t, tone = 0) {
@@ -238,7 +238,7 @@ window.frame = (t, q = .92) => {
       ctx.restore(); ctx.textAlign = 'left';
     }
     // bouton
-    const bk = eo(p(lt, 1.7, 2.2)), tap = p(lt, 2.9, 3.25);
+    const bk = eo(p(lt, 1.7, 2.2)), tap = p(lt, 3.6, 3.95);
     if (bk > 0) {
       const press = 1 - .06 * Math.sin(Math.PI * tap);
       ctx.save(); ctx.globalAlpha = bk; ctx.translate(W / 2, 1490 + 50 * (1 - bk)); ctx.scale(press, press);

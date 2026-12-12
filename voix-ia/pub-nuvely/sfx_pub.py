@@ -17,7 +17,7 @@ add(click(),2.85); add(click(),2.95)
 add(whoosh(.7),3.3,.9); add(whoosh(.6),4.0,.7); add(chime(880),4.6); add(chime(1318),4.75,.6)
 add(whoosh(.4),7.6,.6); add(pop(),8.5); add(pop(),8.55); add(whoosh(.35),9.0,.5); add(pop(),9.5,.7); add(pop(),9.7,.7)
 add(whoosh(.4),11.2,.6); add(pop(),11.8,.6); add(pop(),12.55); add(chime(1568),12.6,.5); add(pop(),13.1,.6)
-add(click(),14.3,1.2); add(chime(1046),14.35); add(chime(1568),14.45,.6)
+add(click(),15.0,1.2); add(chime(1046),15.05); add(chime(1568),15.15,.6)
 y=y/np.abs(y).max()*.85
 pcm=(np.stack([y,y],1)*32767).astype(np.int16)
 w=wave.open(sys.argv[1],'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes()); w.close()
