@@ -1,9 +1,49 @@
 [
- {"type":"q","texte":"Cet oreiller a un *creux* au milieu…|et c'est *fait exprès*.","voix":"Cet oreiller a un creux au milieu… et c'est fait exprès."},
- {"type":"a","visuel":"pillow3d","kicker":"LE SECRET","texte":"Ta tête se pose *dedans*,|ta nuque est *soutenue*.","voix":"Ta tête se pose dedans, et ta nuque est enfin soutenue."},
- {"type":"q","texte":"Mais pourquoi|il a des *ailes* ?","voix":"Mais pourquoi il a des ailes ?"},
- {"type":"a","visuel":"orbs","orbs":["Sur le dos","Sur le côté"],"kicker":"PLACE POUR LES BRAS","texte":"Tes bras restent *libres*,|sur le dos comme sur le côté.","voix":"Pour laisser de la place à tes bras, sur le dos comme sur le côté."},
- {"type":"q","texte":"Et s'il ne te va *pas* ?","voix":"Et s'il ne te va pas ?"},
- {"type":"a","visuel":"big","big":"90","unit":"nuits","kicker":"ESSAI CHEZ TOI","texte":"pour l'essayer *chez toi*.","voix":"Tu as nonante nuits pour l'essayer chez toi."},
- {"type":"price","texte":"Aujourd'hui","voix":"Aujourd'hui, trente-neuf francs nonante au lieu de cinquante-neuf. Livraison offerte. Le lien est en bio !"}
+ {
+  "type": "q",
+  "texte": "Cet oreiller a un *creux* au milieu…|et c'est *fait exprès*.",
+  "voix": "Regarde cet oreiller. Il a un creux au milieu… et c'est fait exprès."
+ },
+ {
+  "type": "a",
+  "visuel": "pillow3d",
+  "kicker": "LE SECRET",
+  "texte": "Ta tête se pose *dedans*,|ta nuque est *soutenue*.",
+  "voix": "Ta tête se pose dedans, et ta nuque est enfin soutenue."
+ },
+ {
+  "type": "q",
+  "texte": "Mais pourquoi|il a des *ailes* ?",
+  "voix": "Mais pourquoi il a des ailes ?"
+ },
+ {
+  "type": "a",
+  "visuel": "orbs",
+  "orbs": [
+   "Sur le dos",
+   "Sur le côté"
+  ],
+  "kicker": "PLACE POUR LES BRAS",
+  "texte": "Tes bras restent *libres*,|sur le dos comme sur le côté.",
+  "voix": "Pour laisser de la place à tes bras, sur le dos comme sur le côté."
+ },
+ {
+  "type": "q",
+  "texte": "Et s'il ne te va *pas* ?",
+  "voix": "Et s'il ne te va pas ?"
+ },
+ {
+  "type": "a",
+  "visuel": "big",
+  "big": "90",
+  "unit": "nuits",
+  "kicker": "ESSAI CHEZ TOI",
+  "texte": "pour l'essayer *chez toi*.",
+  "voix": "Tu as nonante nuits pour l'essayer chez toi."
+ },
+ {
+  "type": "price",
+  "texte": "Aujourd'hui",
+  "voix": "Aujourd'hui, trente-neuf francs nonante au lieu de cinquante-neuf. Livraison offerte. Le lien est en bio !"
+ }
 ]
