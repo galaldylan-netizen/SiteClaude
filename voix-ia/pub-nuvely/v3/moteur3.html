@@ -10,17 +10,18 @@ html,body{margin:0;background:#000}
 <script>
 // Pub « storytime » : une photo par phrase, coupes franches, sous-titres en gros synchronisés.
 const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d');
-let TL, IM = {};
+let TL, IM = {}, BG = '', BGI = null;
 const img = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = s; });
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const p = (t, a, b) => cl((t - a) / (b - a));
 const back = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
-window.setup = async (tl) => {
-  TL = tl;
-  for (const s of tl) IM[s.src] = IM[s.src] || await img(s.src);
+window.setup = async (tl, bg) => {
+  TL = tl; BG = bg;
+  for (const s of tl) if (!s.vid) IM[s.src] = IM[s.src] || await img(s.src);
   await document.fonts.ready; window.DUREE = tl[tl.length - 1].end;
 };
 function photo(s, t) {
+  if (s.vid) { if (BGI) ctx.drawImage(BGI, 0, 0, W, H); shade(); return; }
   const im = IM[s.src]; ctx.fillStyle = '#111'; ctx.fillRect(0, 0, W, H); if (!im) return;
   const [cx, cy, cw, ch] = s.crop || [0, 0, 1, 1];
   let sx = cx * im.width, sy = cy * im.height, sw = cw * im.width, sh = ch * im.height;
@@ -32,6 +33,9 @@ function photo(s, t) {
     const dh = W * osh / osw, y = (s.prix ? 860 : 760) - dh / 2;
     ctx.drawImage(im, osx, osy, osw, osh, 0, y, W, dh);
   } else ctx.drawImage(im, sx, sy, sw, sh, 0, 0, W, H);
+  shade();
+}
+function shade() {
   const g = ctx.createLinearGradient(0, H * .45, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.55)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 }
@@ -78,8 +82,9 @@ function prix(s, t) {
   }
   ctx.textAlign = 'left';
 }
-window.frame = (t, q) => {
+window.frame = async (t, q) => {
   const s = TL.find(x => t < x.end) || TL[TL.length - 1];
+  if (s.vid) BGI = await img(BG + '/' + String(Math.round(t * 30)).padStart(5, '0') + '.jpg');
   photo(s, t); if (s.prix) prix(s, t); caption(s, t);
   // petit flash blanc à chaque coupe
   const f = 1 - p(t - s.start, 0, .12); if (f > 0 && s.start > 0) { ctx.fillStyle = `rgba(255,255,255,${.35 * f})`; ctx.fillRect(0, 0, W, H); }

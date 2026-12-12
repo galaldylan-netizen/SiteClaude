@@ -7,7 +7,7 @@ def timeline(script, voix):
     du = json.load(open(f"{voix}/durees.json")); t, tl = 0.0, []
     for i, s in enumerate(script, 1):
         d = du[str(i)]["duree"]; lead = 0.0 if i == 1 else .08
-        src = s["img"][2:] if s["img"].startswith("p:") else s["img"]
+        src = s["img"][2:]
         seg = {**s, "src": f"img/{src}", "start": round(t, 3), "voixAt": round(t + lead, 3), "voixDur": d,
                "end": round(t + lead + d + (2.2 if s.get("prix") else .22), 3)}
         tl.append(seg); t = seg["end"]
@@ -37,7 +37,14 @@ def audio(tl, voix, out):
 if __name__ == "__main__":
     k, voix, out = sys.argv[1], sys.argv[2], sys.argv[3]
     tl = timeline(json.load(open(f"{D}/script_{k}.json", encoding="utf-8")), voix)
-    json.dump({"tl": tl}, open(f"{out}.json", "w"), ensure_ascii=False); print(f"durée {tl[-1]['end']:.1f}s")
+    bg = os.path.abspath(f"{out}.bg"); os.makedirs(bg, exist_ok=True)
+    CLIPS = os.environ.get("CLIPS", "")
+    for s in tl:
+        if not s.get("vid"): continue
+        n0 = round(s["start"] * 30); dur = s["end"] - s["start"] + .1
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-ss", str(s.get("ss", 1.0)), "-i", f"{CLIPS}/{s['vid']}.mp4", "-t", f"{dur:.3f}",
+                        "-vf", f"scale=-2:1920,crop=1080:1920:(iw-1080)*{s.get('fx', .5)}:0,unsharp=5:5:0.5,fps=30", "-start_number", str(n0), "-q:v", "3", f"{bg}/%05d.jpg"], check=True)
+    json.dump({"tl": tl, "bg": "file://" + bg}, open(f"{out}.json", "w"), ensure_ascii=False); print(f"durée {tl[-1]['end']:.1f}s")
     subprocess.run(["node", f"{D}/rendre3.js", f"{out}.json", out] + sys.argv[4:5], check=True)
     if len(sys.argv) < 5:
         audio(tl, voix, f"{out}.wav")

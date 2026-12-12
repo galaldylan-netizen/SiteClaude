@@ -2,44 +2,51 @@
  {
   "voix": "J'ai tout essayé pour mieux dormir.",
   "cap": "J'ai *tout essayé* pour mieux dormir",
-  "img": "i1.jpg",
-  "q": "woman awake in bed at night"
+  "img": "v:51400",
+  "vid": "51400",
+  "fx": 0.5
  },
  {
   "voix": "La tisane.",
   "cap": "La *tisane*",
-  "img": "i2.jpg",
-  "q": "herbal tea cup"
+  "img": "v:9369",
+  "vid": "9369",
+  "fx": 0.5
  },
  {
   "voix": "Le masque pour les yeux.",
   "cap": "Le *masque*",
-  "img": "i3.jpg",
-  "q": "sleep mask"
+  "img": "v:9054",
+  "vid": "9054",
+  "fx": 0.45
  },
  {
   "voix": "Les sons de pluie.",
   "cap": "Les sons de *pluie*",
-  "img": "i4.jpg",
-  "q": "rain on window"
+  "img": "v:21144",
+  "vid": "21144",
+  "fx": 0.5
  },
  {
   "voix": "J'ai même rangé mon téléphone à vingt et une heures.",
   "cap": "Même le téléphone rangé à *21 h*",
-  "img": "i5.jpg",
-  "q": "phone in bed dark"
+  "img": "v:11463",
+  "vid": "11463",
+  "fx": 0.5
  },
  {
   "voix": "Et chaque nuit, je cherchais encore la bonne position.",
   "cap": "Et je cherchais encore *la bonne position*",
-  "img": "i6.jpg",
-  "q": "person can't sleep bed"
+  "img": "v:33468",
+  "vid": "33468",
+  "fx": 0.5
  },
  {
   "voix": "Le problème, c'était mon oreiller.",
   "cap": "Le problème : *mon oreiller*",
-  "img": "i7.jpg",
-  "q": "flat pillow"
+  "img": "v:51394",
+  "vid": "51394",
+  "fx": 0.45
  },
  {
   "voix": "Avec Nuvéli, ma tête est calée dans le creux, et mes bras ont enfin de la place.",

@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path');
   const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   await page.goto('file://' + path.resolve(__dirname, '../v3/moteur3.html'));
-  await page.evaluate(c => window.setup(c.tl), cfg);
+  await page.evaluate(c => window.setup(c.tl, c.bg), cfg);
   if (shots) {
     for (const t of shots.split(',')) fs.writeFileSync(`${out}_${t}.jpg`, Buffer.from((await page.evaluate(t => window.frame(+t, .9), t)).split(',')[1], 'base64'));
     await browser.close(); return;

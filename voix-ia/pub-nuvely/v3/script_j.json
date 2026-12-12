@@ -2,32 +2,37 @@
  {
   "voix": "Les chats dorment jusqu'à seize heures par jour.",
   "cap": "Les chats dorment jusqu'à *16 h* par jour",
-  "img": "j1.jpg",
-  "q": "cat sleeping"
+  "img": "v:32319",
+  "vid": "32319",
+  "fx": 0.5
  },
  {
   "voix": "Et tu sais pourquoi ils ont l'air si bien ?",
   "cap": "Tu sais *pourquoi* ?",
-  "img": "j2.jpg",
-  "q": "cat curled up sleeping"
+  "img": "v:45405",
+  "vid": "45405",
+  "fx": 0.5
  },
  {
   "voix": "Ils trouvent toujours la position parfaite.",
   "cap": "Ils trouvent toujours *la position parfaite*",
-  "img": "j3.jpg",
-  "q": "cat stretching sleeping"
+  "img": "v:38824",
+  "vid": "38824",
+  "fx": 0.5
  },
  {
   "voix": "Nous, on passe la nuit à retourner notre oreiller.",
   "cap": "Nous, on *retourne* l'oreiller toute la nuit",
-  "img": "j4.jpg",
-  "q": "man can't sleep night"
+  "img": "v:48733",
+  "vid": "48733",
+  "fx": 0.7
  },
  {
   "voix": "Pour trouver le côté frais… ou la bonne hauteur.",
   "cap": "Le côté *frais*… la bonne *hauteur*",
-  "img": "j5.jpg",
-  "q": "pillow bed white"
+  "img": "v:51406",
+  "vid": "51406",
+  "fx": 0.5
  },
  {
   "voix": "Nuvéli, c'est douze centimètres pile, un creux pour la tête, et des ailes pour tes bras.",
