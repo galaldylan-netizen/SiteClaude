@@ -35,7 +35,7 @@ function chambreJour() { scene.background.set(0xbfe6ff); hemi.color.set(0xfff4e6
 // ---------- accessoires ----------
 const nuv = makeNuvely(.36); scene.add(nuv);
 function prep() { R.toneMappingExposure = .95; cache(); sansAccessoires(); nuv.visible = false; eclairageJour(); heure(3, 0);
-  Object.values(P).forEach(c => { parle(c, 0); c.g.rotation.set(0, 0, 0); c.g.position.y = 0; }); chambre.userData.porte.rotation.y = 0; }
+  Object.values(P).forEach(c => { parle(c, 0); c.g.rotation.set(0, 0, 0); c.g.position.y = 0; }); chambre.userData.porte.rotation.y = 0; chambre.userData.couette.visible = true; }
 function bernardDort(t) { const b = P.bernard; b.g.visible = true; b.g.position.set(300, .87, -1.22); b.g.rotation.set(-Math.PI / 2 + .2, 0, 0); pose(b, 'neutre', t); expr(b, 'joie', t); bouche(b, 'sourire');
   b.torse.position.y = .34 + Math.sin(t * 1.6) * .012; nuv.visible = true; nuv.position.set(300, .6, -2.35); nuv.rotation.set(0, 0, 0); }
 function zzz(t, k = 1) { S2D.push(() => { const [x, y] = ecran(P.bernard.hd, .25); for (let i = 0; i < 3; i++) { const f = ((t * .6 + i / 3) % 1); o.save(); o.globalAlpha = Math.sin(f * Math.PI) * k; o.fillStyle = '#ffffff'; o.strokeStyle = '#2b3a8a'; o.lineWidth = 8;
@@ -52,9 +52,9 @@ function equipe(x, z, t, ry, marche = true) { // maire devant, Josiane et Raymon
 // ---------- les scènes ----------
 const SC = {
   nuit_ville(s, lt, t, d) { eclairageNuit(g => g === MAISON_BERNARD ? 0 : 2.6 + .6 * rnd(g.position.x * 3 + g.position.z));
-    const k = eio(p(lt, 0, d)); camSet(...L3([7, 16, 54], [2.2, 4.6, 31.5], k), ...L3([-4, 2, 20], [-6, 3.2, 25], k)); heure(3, 0);
+    const k = eio(p(lt, 0, d)); camSet(...L3([7, 16, 54], [3.5, 8.5, 33], k), ...L3([-4, 2, 20], [-6.5, 3.4, 25], k), 50); heure(3, 0);
     horloge('03:00', p(lt, .05, .3) * (1 - p(lt, d - .5, d - .1)));
-    if (lt > d * .62) S2D.push(() => { const [x, y] = ecran(MAISON_BERNARD, 4.5); const a = back(p(lt, d * .62, d * .62 + .25)); o.save(); o.translate(x, y); o.scale(a, a); o.fillStyle = '#ffd34d'; o.strokeStyle = '#2b1d14'; o.lineWidth = 10; o.font = '600 150px PO'; o.textAlign = 'center'; o.strokeText('?', 0, 0); o.fillText('?', 0, 0); o.restore(); }); },
+    if (lt > d * .62) S2D.push(() => { const [x, y] = ecran(MAISON_BERNARD, 5); const a = back(p(lt, d * .62, d * .62 + .25)); o.save(); o.translate(x, y); o.scale(a, a); o.fillStyle = '#ffd34d'; o.strokeStyle = '#2b1d14'; o.lineWidth = 10; o.font = '600 150px PO'; o.textAlign = 'center'; o.strokeText('?', 0, 0); o.fillText('?', 0, 0); o.restore(); }); },
   josiane(s, lt, t, d) { eclairageNuit(g => g === MAISON_BERNARD ? 0 : 2.8); const j = P.josiane; place(j, 4.7, 25.4, -Math.PI / 2 + .35); porte(j, 'bigoudis');
     pose(j, lt < .3 ? 'mains_bouche' : 'pointe', t); expr(j, lt < .3 ? 'choc' : 'serieux', t); voix(s, t);
     const k = eio(p(lt, 0, d)); camSet(2.6 - .25 * k, 1.25, 24.0 + .15 * k, 4.7, 1.15, 25.4);
@@ -88,7 +88,7 @@ const SC = {
     asseoir('maire', t); const mm = P.maire; porte(mm, 'bonnet'); pose(mm, 'reflechit', t); mm.legs.forEach(l => l.rotation.x = -1.5); expr(mm, 'serieux', t); voix(s, t);
     const k = eio(p(lt, 0, d)); camSet(200.5 + .2 * k, 1.5, .75 - .1 * k, 202.75, 1.15, 0);
     S2D.push(() => cartouche('Le maire', 'toujours réveillé', p(lt, .1, .4))); },
-  prix(s, lt, t, d) { chambreJour(); nuv.visible = true; nuv.position.set(300, .6, -2.35); nuv.rotation.y = .3 + lt * .45; P.bernard.g.visible = false;
-    const a = -.5 + lt * .22; camSet(300 + Math.sin(a) * 1.9, 1.75, -2.35 + Math.cos(a) * 1.9, 300, .35, -2.35); s.capY = -200;
+  prix(s, lt, t, d) { chambreJour(); chambre.userData.couette.visible = false; nuv.visible = true; nuv.position.set(300, .6, -2.35); nuv.rotation.y = .3 + lt * .45; P.bernard.g.visible = false;
+    const a = -.5 + lt * .22; camSet(300 + Math.sin(a) * 2.2, 2.5, -2.35 + Math.cos(a) * 2.2, 300, .3, -2.35); s.capY = -200;
     S2D.push(() => priceCard(lt)); },
 };
