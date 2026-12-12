@@ -15,6 +15,8 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
   - Autres : `broll`, `publish`, `outliers`, `insta-audit`, `youtube-editing`, `short-translate`, `codex-images`.
   - `pourquoi-acheter-editing-ia-pro` est une page de vente du cours de l'auteur, sans utilité.
 - **aituber-api** (aituberapp/ai-video-skill) : API payante AITuber. Il faut une clé `AITUBER_API_KEY`, et l'hôte app.aituber.app n'est pas autorisé par le réseau de la session cloud.
+- **explainer-video** (lubomier) : explainer animé sous Remotion. Personnages et décors dessinés par IA, voix, musique, bruitages, sous-titres et vérifications audio/mise en page. Voir `ADAPTERS.md` pour brancher les générateurs.
+- **remotion-motion-graphics** (haidrrrry) : motion design en Remotion (React). Hooks, textes animés, CTA, règles de design, exemples dans `examples/src`.
 - Dépendances externes : Treg, ElevenLabs, Codex et yt-dlp demandent des comptes ou des clés. Demander à Dylan avant tout usage payant.
 
 ## Règles vidéo Nuvely (validées par Dylan)
@@ -35,6 +37,28 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
   - Épisode 2 « Opération Sommeil » : style Mii validé par Dylan, **sans flou**, couleurs vives, haute qualité (suréchantillonnage, CRF 15).
   - Idées pour la suite : « Le plan Orange », « Le colis disparu ».
 - TTS : `voix-ia/tts_edge.py`. Rendus dans `voix-ia/rendu/` (non versionné).
+
+## Vidéo de référence « city-stade » (TikTok TrendTrack, analysée le 12/12/2026)
+- Format : 35 s, 24 i/s, 774×576, en français. Les dialogues sont en argot de quartier : la mère vient chercher son fils au foot.
+- Style 3D semi-réaliste façon jeu vidéo, entre les Sims et GTA :
+  - personnages humains riggés, aux yeux stylisés (vairons) ;
+  - animations du corps type Mixamo : marcher, frapper le ballon, tomber ;
+  - lèvres synchronisées dans les gros plans.
+- Décor :
+  - un city-stade 3D (pelouse, grillage, buts) ;
+  - en fond, des immeubles haussmanniens et le Sacré-Cœur, probablement une image plaquée derrière ;
+  - passage du jour à la nuit, avec projecteurs.
+- Montage :
+  - alternance de plans larges et de gros plans visage, un plan par réplique ;
+  - une voix différente par personnage ;
+  - sous-titres blancs, petits, centrés en bas.
+- Comment elle a été faite : hypothèse non vérifiée.
+  - Claude pilote probablement Blender en Python, avec des personnages riggés (Character Creator, Daz ou Mixamo) et leurs animations.
+  - Ensuite : voix IA de type ElevenLabs, lip sync par shape keys (Rhubarb), montage ffmpeg ou Remotion.
+- Limite de la session cloud :
+  - les banques de personnages (Mixamo, Sketchfab) ne sont pas accessibles ;
+  - Dylan doit fournir les fichiers (.fbx ou .glb), ou autoriser ces sites.
+  - Blender peut s'installer par pip (`bpy`).
 
 ## Divers
 - Boutique Shopify nuvely.net : ne jamais publier un thème sans accord explicite.
