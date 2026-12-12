@@ -75,7 +75,7 @@ def timeline(script, voix):
     t, tl = 0.0, []
     for i, s in enumerate(script, 1):
         d = du[str(i)]["duree"]
-        pad = {"q": .45, "a": .7, "price": 2.4}[s["type"]]
+        pad = ({"q": .2, "a": .35, "price": 2.2} if os.environ.get("VIF") else {"q": .45, "a": .7, "price": 2.4})[s["type"]]
         lead = 0.0 if i == 1 else (.15 if s["type"] == "q" else .3)
         seg = {**s, "start": round(t, 3), "voixAt": round(t + lead, 3), "voixDur": d, "end": round(t + lead + d + pad, 3)}
         seg["first"] = i == 1

@@ -129,7 +129,7 @@ function ILL(name, cx, cy, R, k, t, lt) {
     draw(k, () => { ctx.beginPath(); [-1, 1].forEach(sg => { ctx.moveTo(sg * 120, R * .9); ctx.lineTo(sg * 120, R * .25); }); ctx.moveTo(-170, R * .45); ctx.lineTo(170, R * .45); ctx.moveTo(-170, R * .7); ctx.lineTo(170, R * .7); ctx.stroke(); });
     ctx.beginPath(); ctx.moveTo(-W, R * .92); ctx.lineTo(W, R * .92); ctx.globalAlpha = .4; ctx.stroke(); ctx.globalAlpha = 1;
     const per = .9, ph = ((lt - .6) / per) % 1, n = Math.floor((lt - .6) / per);
-    if (lt > .6) { const x = -520 + 1040 * ph, y = R * .45 - Math.sin(Math.PI * ph) * 330;
+    if (lt > .6) { const x = -520 + 1040 * ph, y = R * .45 - Math.sin(Math.PI * ph) * 210;
       ctx.save(); ctx.translate(x, y); ctx.scale(1.35, 1.35); ctx.rotate(.35 * Math.cos(Math.PI * ph) * -1);
       ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = TH.ink; ctx.lineWidth = 8;
       [[-50, 0, 52], [0, -22, 58], [50, 0, 52], [-20, 30, 48], [28, 30, 48]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(a, b, r, 0, 7); ctx.fill(); ctx.stroke(); });
@@ -241,7 +241,7 @@ function sceneA(s, t) {
     ILL(s.ill, W / 2, 900, 240, eo(p(lt, .1, 1.2)), t, lt);
   } else if (s.visuel === 'count') {
     const k = eo(p(lt, .3, Math.max(1.2, s.voixDur * .85))), n = Math.round(s.from + (s.to - s.from) * k);
-    ILL(s.ill, W / 2, s.ill === 'mouton' ? 640 : 700, s.ill === 'mouton' ? 170 : 170, eo(p(lt, .05, .9)), t, lt);
+    ILL(s.ill, W / 2, s.ill === 'mouton' ? 760 : 700, s.ill === 'mouton' ? 170 : 170, eo(p(lt, .05, .9)), t, lt);
     const bump = 1 + .08 * Math.max(0, Math.sin(lt * 30)) * (k < 1);
     ctx.save(); ctx.globalAlpha = out; ctx.textAlign = 'center'; ctx.translate(W / 2, 1150); ctx.scale(bump, bump);
     ctx.fillStyle = TH.ink; ctx.font = '600 230px PF'; ctx.fillText(String(n), 0, 0); ctx.restore();
