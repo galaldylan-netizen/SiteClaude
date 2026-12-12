@@ -45,6 +45,8 @@ function faceTex(kind, skin) {
     const r = kind === 'surprise' ? 30 : 26; g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, y, r, r * 1.15, 0, 0, 7); g.fill();
     g.fillStyle = '#1b1b1b'; g.beginPath(); g.arc(x + 3, y + 4, kind === 'surprise' ? 12 : 15, 0, 7); g.fill();
     g.fillStyle = '#fff'; g.beginPath(); g.arc(x + 8, y - 3, 5, 0, 7); g.fill();
+    if (kind === 'awake') { g.fillStyle = skin; g.fillRect(x - 34, y - 42, 68, 40); g.strokeStyle = '#1b1b1b'; g.lineWidth = 8; g.beginPath(); g.moveTo(x - 28, y - 2); g.lineTo(x + 28, y - 2); g.stroke();
+      g.strokeStyle = 'rgba(90,60,120,.55)'; g.lineWidth = 7; g.beginPath(); g.arc(x, y + 22, 22, .2 * Math.PI, .8 * Math.PI); g.stroke(); }
     if (kind === 'ouch') { g.strokeStyle = '#1b1b1b'; g.lineWidth = 9; g.beginPath(); g.moveTo(x - 26, y - 40 + (x < 128 ? 10 : -4)); g.lineTo(x + 24, y - 40 + (x < 128 ? -4 : 10)); g.stroke(); }
   };
   eye(82, 118); eye(174, 118);
@@ -52,13 +54,14 @@ function faceTex(kind, skin) {
   if (kind === 'happy' || kind === 'sleep') { g.beginPath(); g.arc(128, 168, 30, .15 * Math.PI, .85 * Math.PI); g.stroke(); }
   else if (kind === 'ouch') { g.beginPath(); g.moveTo(98, 186); g.quadraticCurveTo(113, 170, 128, 186); g.quadraticCurveTo(143, 202, 158, 186); g.stroke(); }
   else if (kind === 'surprise') { g.beginPath(); g.ellipse(128, 190, 16, 20, 0, 0, 7); g.fill(); }
+  else if (kind === 'awake') { g.beginPath(); g.moveTo(104, 186); g.lineTo(152, 184); g.stroke(); }
   else if (kind === 'joy') { g.beginPath(); g.moveTo(92, 168); g.quadraticCurveTo(128, 222, 164, 168); g.closePath(); g.fill(); }
   if (kind === 'joy' || kind === 'happy') { g.fillStyle = 'rgba(255,120,120,.35)'; g.beginPath(); g.arc(58, 168, 16, 0, 7); g.arc(198, 168, 16, 0, 7); g.fill(); }
   const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
 }
 const SKINS = ['#f2c7a5', '#d9a27c', '#a8704b', '#7a4b2e', '#f6d2b8'];
 const HAIRS = [0x3b2a1e, 0x1d1d1d, 0x8a5a2b, 0xd9b26a, 0x5c3a21];
-const FACES = {}; SKINS.forEach(s => FACES[s] = Object.fromEntries(['happy', 'ouch', 'sleep', 'surprise', 'joy'].map(k => [k, faceTex(k, s)])));
+const FACES = {}; SKINS.forEach(s => FACES[s] = Object.fromEntries(['happy', 'ouch', 'sleep', 'surprise', 'joy', 'awake'].map(k => [k, faceTex(k, s)])));
 
 // ---------- personnage en blocs ----------
 function makeChar(clan, i, opts = {}) {
@@ -267,12 +270,14 @@ function onoma(text, x, y, k, col = '#FFD43B', rot = -.12) {
   o.font = '600 120px PO'; o.textAlign = 'center'; o.lineJoin = 'round'; const fw = Math.min(1, 940 / o.measureText(text).width); o.scale(fw, fw); o.lineWidth = 22; o.strokeStyle = '#111'; o.strokeText(text, 0, 0); o.fillStyle = col; o.fillText(text, 0, 0); o.restore();
 }
 function caption(s, t) {
-  const words = s.cap.split(' '); let hi = false; const ws = words.map(w => { const a = w.startsWith('*') || hi; if (w.startsWith('*')) hi = true; if (/\*[.,!?…]*$/.test(w)) hi = false; return [w.replace(/\*/g, ''), a]; });
-  const tot = ws.reduce((a, [w]) => a + w.length + 1, 0); let acc = s.voixAt, idx = ws.length - 1, t0 = acc;
-  for (let i = 0; i < ws.length; i++) { const d = s.voixDur * (ws[i][0].length + 1) / tot; if (t < acc + d) { idx = i; t0 = acc; break; } acc += d; }
-  if (t < s.voixAt) { idx = 0; t0 = s.voixAt; }
-  if (t > s.voixAt + s.voixDur + .15) return;
-  const [w, a] = ws[idx], k = back(p(t, t0, t0 + .12));
+  const src = s.capw || s.cap; const words = src.split(' ').filter(Boolean); let hi = false;
+  const ws = words.map(w => { const a = w.startsWith('*') || hi; if (w.startsWith('*')) hi = true; if (/\*[.,!?…:]*$/.test(w)) hi = false; return [w.replace(/\*/g, ''), a]; });
+  if (t < s.voixAt - .05 || t > s.voixAt + s.voixDur + .15) return;
+  const segs = s.vseg || [[0, s.voixDur]], tot = segs.reduce((a, [x, y]) => a + y - x, 0), rt = t - s.voixAt;
+  let el = 0; for (const [x, y] of segs) { if (rt >= y) el += y - x; else { if (rt > x) el += rt - x; break; } }
+  const fr = Math.min(.9999, Math.max(0, el / tot)), totc = ws.reduce((a, [w]) => a + w.length + 1, 0);
+  let acc = 0, idx = ws.length - 1, f0 = 0; for (let i = 0; i < ws.length; i++) { const dc = (ws[i][0].length + 1) / totc; if (fr < acc + dc) { idx = i; f0 = acc; break; } acc += dc; }
+  const [w, a] = ws[idx], k = back(cl((fr - f0) * tot / .12));
   o.save(); o.translate(W / 2, s.capY || 1330); o.scale(k, k); o.font = '600 118px PO'; o.textAlign = 'center'; o.lineJoin = 'round';
   const fit = Math.min(1, 960 / o.measureText(w).width); o.scale(fit, fit);
   o.lineWidth = 24; o.strokeStyle = '#111'; o.strokeText(w, 0, 0); o.fillStyle = a ? '#FFD43B' : '#FFFFFF'; o.fillText(w, 0, 0); o.restore();
@@ -418,6 +423,20 @@ const SC = {
     town.add(chef); chef.visible = true; chef.rotation.set(0, 0, 0); setClan(chef, NUV); chef.position.set(0, 0, 1); pose(chef, 'cheer', t, 3); setFace(chef, 'joy');
     crowd.forEach(c => setClan(c, NUV)); if (s.conf !== false) confetti(0, 3, 0, lt, 10); S2D.push(() => BUL(s, lt, null)); const k = eo(p(lt, 0, d)); camSet(0, 3 + 1.5 * k, 9 + 2 * k, 0, 1.6, -1);
   },
+  eveille(s, lt, t, d) { show('room'); night(); hideActors(); sleeperB.visible = false; sleeper.visible = true; bedA.visible = true; bedB.visible = false;
+    // allongé, les yeux grands ouverts, il ne bouge pas
+    lieOn(sleeper, bedA); setFace(sleeper, 'awake'); pose(sleeper, 'idle', t); sleeper.rotation.z = 0;
+    const k = eio(p(lt, 0, d)); camSet(120 - 2.2 + 3.6 - 1.6 * k, 5 - 1 * k, 2.8 - 1 * k, 120 - 2.2, 1.6, -1.4);
+    S2D.push(() => BUL(s, lt, [['⏰ 3:00', 540, 520, .2, { size: 64 }]]));
+  },
+  leve(s, lt, t, d) { show('room'); night(); hideActors(); sleeperB.visible = false; sleeper.visible = true; bedA.visible = true; bedB.visible = false;
+    // il se réveille, se lève et n'est pas content
+    const u = eio(p(lt, d * .25, d * .6)); lieOn(sleeper, bedA);
+    const bx = bedA.position.x; sleeper.rotation.set(-Math.PI / 2 * (1 - u), .55 * u, 0); sleeper.position.set(bx + 1.9 * u, 1.52 * (1 - u), .12 + .5 * u);
+    setFace(sleeper, u > .05 ? 'ouch' : 'sleep'); pose(sleeper, 'idle', t); sleeper.userData.head.rotation.x = .25 * u; sleeper.userData.arms.forEach(a => a.rotation.z = 0);
+    camSet(120 - 2.2 + 6, 4.4, 7.6, 120 - 1.2, 1.3, -.6);
+    S2D.push(() => BUL(s, lt, [['Pfff…', 700, 600, d * .55, { size: 56 }]]));
+  },
   voisin(s, lt, t, d) { show('town'); day(); hideActors(); walkTown(t);
     // un Nuvely tout sourire avance ; des Plats fatigués le regardent passer
     hNuv.visible = true; hNuv.position.set(1.1, 0, -3 + 3.2 * p(lt, 0, d)); hNuv.rotation.y = 0; pose(hNuv, s.wave === false ? 'walk' : (lt > d * .5 ? 'wave' : 'walk'), t, 1); setFace(hNuv, 'joy');
@@ -449,7 +468,7 @@ const SC = {
     const k = eo(p(lt, 0, d)); camSet(.3, 2.9, 10 - 1.2 * k, 0, 1.8, 0);
     if (s.ok) { const ct = lt - (s.voixAt - s.start + s.voixDur * .5); confetti(0, 3, 1, ct > 0 ? ct : -1, 8); }
     S2D.push(() => { bubble(s.chip || 'LE MAIRE', 540, 500, p(lt, .1, .4), { chip: true, bg: '#C0392B', ink: '#fff', size: 48 }); BUL(s, lt, []);
-      if (s.stamp) { const a = s.voixAt - s.start + s.voixDur * (s.stampAt || .6); STAMP(s.stamp, s.ok ? '#2B8A3E' : '#E03131', p(lt, a, a + .25)); } });
+      if (s.stamp) { const a = s.voixAt - s.start + s.voixDur * (s.stampAt || 1) + .05; STAMP(s.stamp, s.ok ? '#2B8A3E' : '#E03131', p(lt, a, a + .25)); } });
   },
   prix(s, lt, t, d) { show('studio'); stage(); hideActors(); presser.visible = false;
     hero.scale.setScalar(1.45); hero.rotation.y = lt * .8; hero.position.set(0, 1.5 + .08 * Math.sin(t * 2), 0); hero.children[0].scale.y = 1;

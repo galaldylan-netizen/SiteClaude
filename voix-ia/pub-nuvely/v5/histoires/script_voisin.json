@@ -81,14 +81,20 @@
  },
  {
   "id": "v5",
-  "sc": "reveils",
-  "marks": [
-   0.44,
-   0.67,
-   0.88
-  ],
-  "voix": "Nous, pendant ce temps ? Une heure. Trois heures. Cinq heures.",
-  "cap": "Nous ? Debout *toute la nuit*."
+  "sc": "eveille",
+  "voix": "Nous ? On se réveillait trois fois par nuit… et on restait là, les yeux ouverts.",
+  "cap": "Trois fois par nuit… *les yeux ouverts*.",
+  "bul": [
+   [
+    "⏰ 3:00",
+    540,
+    520,
+    0.2,
+    {
+     "size": 64
+    }
+   ]
+  ]
  },
  {
   "id": "v6",
@@ -126,6 +132,7 @@
   "id": "prix",
   "prix": true,
   "voix": "Nuvéli, c'est trente-neuf quatre-vingt-dix au lieu de cinquante-neuf quatre-vingt-dix. Et tu as quatre-vingt-dix nuits pour l'essayer. Le lien est en bio !",
-  "cap": "*39,90.-* au lieu de 59,90.-"
+  "cap": "*39,90.-* au lieu de 59,90.-",
+  "capw": "*Nuvely,* c'est *39,90.-* au lieu de 59,90.- Et tu as 90 nuits pour l'essayer. Le lien est en bio !"
  }
 ]

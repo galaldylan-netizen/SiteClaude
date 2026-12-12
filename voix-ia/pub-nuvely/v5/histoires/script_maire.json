@@ -3,15 +3,15 @@
   "id": "m1",
   "sc": "maire",
   "stamp": "INTERDIT",
-  "stampAt": 0.78,
   "voix": "Le maire de ma ville a voulu interdire un oreiller.",
-  "cap": "Le maire a voulu *interdire* un oreiller."
+  "cap": "Le maire a voulu *interdire* un oreiller.",
+  "hold": 1.0
  },
  {
   "id": "m2",
   "sc": "fin",
   "conf": false,
-  "voix": "Le problème ? Depuis qu'il est arrivé, tout le monde est de bonne humeur.",
+  "voix": "Le problème : depuis qu'il est là, tout le monde est de bonne humeur.",
   "cap": "Tout le monde est *de bonne humeur*."
  },
  {
@@ -57,10 +57,10 @@
   "sc": "maire",
   "ok": true,
   "stamp": "AUTORISÉ",
-  "stampAt": 0.5,
   "chip": "NOUVEAU DÉCRET",
   "voix": "Le lendemain, nouveau décret : Nuvéli pour tout le monde !",
-  "cap": "*Nuvely* pour tout le monde !"
+  "cap": "*Nuvely* pour tout le monde !",
+  "hold": 1.0
  },
  {
   "id": "m8",
@@ -72,6 +72,7 @@
   "id": "prix",
   "prix": true,
   "voix": "Nuvéli, c'est trente-neuf quatre-vingt-dix au lieu de cinquante-neuf quatre-vingt-dix. Et tu as quatre-vingt-dix nuits pour l'essayer. Le lien est en bio !",
-  "cap": "*39,90.-* au lieu de 59,90.-"
+  "cap": "*39,90.-* au lieu de 59,90.-",
+  "capw": "*Nuvely,* c'est *39,90.-* au lieu de 59,90.- Et tu as 90 nuits pour l'essayer. Le lien est en bio !"
  }
 ]

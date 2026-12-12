@@ -67,14 +67,10 @@
  },
  {
   "id": "c5",
-  "sc": "reveils",
-  "marks": [
-   0.5,
-   0.7,
-   0.89
-  ],
-  "voix": "Résultat : debout à une heure, à trois heures, à cinq heures.",
-  "cap": "Debout *toute la nuit*."
+  "sc": "leve",
+  "voix": "Résultat : ils se réveillent toute la nuit.",
+  "cap": "Ils se réveillent *toute la nuit*.",
+  "hold": 0.9
  },
  {
   "id": "c6",
@@ -124,6 +120,7 @@
   "id": "prix",
   "prix": true,
   "voix": "Nuvéli, c'est trente-neuf quatre-vingt-dix au lieu de cinquante-neuf quatre-vingt-dix. Et tu as quatre-vingt-dix nuits pour l'essayer. Le lien est en bio !",
-  "cap": "*39,90.-* au lieu de 59,90.-"
+  "cap": "*39,90.-* au lieu de 59,90.-",
+  "capw": "*Nuvely,* c'est *39,90.-* au lieu de 59,90.- Et tu as 90 nuits pour l'essayer. Le lien est en bio !"
  }
 ]
