@@ -43,6 +43,12 @@ THEMES = {
         wave="#F2A6C4", flash="#FFFFFF", card="#FFF7FA", cardSoft="#8F7C86", cardInk="#8E3A62", price="#1C0F1B",
         btn="#F2A6C4", btnInk="#1C0F1B", orb=[["#FFD9E8", "#D9709C"], ["#E6CFE3", "#6E3A66"]],
         pillow="oreiller_noir_neutre.png"),
+    "g": dict(  # nuit vert profond + menthe
+        bg=["#061A1A", "#0F3634"], glow="rgba(94,230,195,.20)", dust="#C9FFF0", ink="#EFFAF7", acc="#5EE6C3",
+        soft="#9FC2BB", chip="rgba(255,255,255,.10)", ring="rgba(255,255,255,.16)", shadow="rgba(0,0,0,.6)",
+        wave="#5EE6C3", flash="#FFFFFF", card="#FFFFFF", cardSoft="#7E8C89", cardInk="#0F7A63", price="#061A1A",
+        btn="#5EE6C3", btnInk="#061A1A", orb=[["#C9FFF0", "#2FB894"], ["#BFD6D3", "#2C5552"]],
+        pillow="oreiller_noir_neutre.png"),
 }
 
 
