@@ -30,12 +30,6 @@
   "cap": "Les Nuvely, eux, dorment *sur ça*."
  },
  {
-  "id": "detail",
-  "voix": "Le Nuvéli. Regarde-le bien.",
-  "cap": "Le *Nuvely*. Regarde-le bien.",
-  "hold": 5.2
- },
- {
   "id": "nuvlit",
   "voix": "Résultat : ils dorment d'une traite… et se lèvent en pleine forme.",
   "cap": "Ils dorment *d'une traite*."

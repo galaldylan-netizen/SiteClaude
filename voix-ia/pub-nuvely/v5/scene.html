@@ -341,10 +341,18 @@ const SC = {
     camSet(-.6, 2.3, 9.5, -1.2, 1.5, 0);
     S2D.push(() => { bubble('Aïe.', 300, 600, p(lt, .5, .8)); bubble('Aïe aïe.', 760, 700, p(lt, 1.1, 1.4)); });
   },
-  hero(s, lt, t, d) { show('studio'); stage(); hideActors(); presser.visible = false;
-    const k = back(p(lt, 0, .8)); hero.scale.setScalar(1.6 * Math.max(.01, k)); hero.rotation.y = -1.2 * (1 - eo(p(lt, 0, 1.2))) + lt * .5; hero.position.set(0, .05 + .08 * Math.sin(t * 2), 0);
-    camSet(240, 5, 10.5, 240, .4, 0);
-    S2D.push(() => onoma('NUVELY', 540, 560, p(lt, .5, .8), '#E8B931', -.06));
+  hero(s, lt, t, d) { show('studio'); stage(); hideActors(); presser.visible = false; hero.children[0].scale.y = 1;
+    // plans rapides : apparition 3/4 -> dessus matelassé -> côté en maille
+    const c1 = d * .42, c2 = d * .7, sh = lt < c1 ? 0 : lt < c2 ? 1 : 2, k = sh === 0 ? p(lt, 0, c1) : sh === 1 ? p(lt, c1, c2) : p(lt, c2, d);
+    hero.position.set(0, .05, 0);
+    if (sh === 0) { const kk = back(p(lt, 0, .5)); hero.scale.setScalar(1.6 * Math.max(.01, kk)); hero.rotation.y = -1.1 * (1 - eo(p(lt, 0, .9))) - .2 * k; const a = -.5 + .3 * k; camSet(240 + 10 * Math.sin(a), 5.6, 10 * Math.cos(a), 240, .3, 0); }
+    else { hero.scale.setScalar(1.6); hero.rotation.y = 0; }
+    if (sh === 1) camSet(239.3 + 1.4 * k, 6 - .5 * k, 3.4, 240, .5, 0);
+    if (sh === 2) camSet(237.8 + 2 * k, 1.5, 5.6, 240, .5, .3);
+    S2D.push(() => { if (sh === 0) onoma('NUVELY', 540, 560, p(lt, .3, .55), '#E8B931', -.06);
+      const st = sh === 1 ? c1 : c2, fl = 1 - p(lt - st, 0, .1); if (sh > 0 && fl > 0) { o.fillStyle = `rgba(255,255,255,${.55 * fl})`; o.fillRect(0, 0, W, H); }
+      if (sh === 1) bubble('Matelassé', 540, 1600, p(k, 0, .25), { chip: true, bg: '#E8B931', ink: '#1C2F4F', size: 48 });
+      if (sh === 2) bubble('Maille respirante', 540, 1600, p(k, 0, .25), { chip: true, bg: '#E8B931', ink: '#1C2F4F', size: 48 }); });
   },
   detail(s, lt, t, d) { show('studio'); stage(); hideActors(); presser.visible = false;
     hero.scale.setScalar(1.6); hero.position.set(0, .05, 0); hero.children[0].scale.y = 1;
