@@ -1,0 +1,9 @@
+[
+ {"type":"q","texte":"Tout se joue|à *12 centimètres*.","voix":"Tout se joue à douze centimètres."},
+ {"type":"a","visuel":"pillow3d","measure":"12 cm","kicker":"LA BONNE HAUTEUR","texte":"Ta tête reste *dans l'axe*|de ton dos.","voix":"C'est la hauteur de Nuvéli : ta tête reste dans l'axe de ton dos."},
+ {"type":"q","texte":"Même si tu dors|sur le *côté* ?","voix":"Même si tu dors sur le côté ?"},
+ {"type":"a","visuel":"orbs","orbs":["Tête calée","Bras libres"],"kicker":"4 ZONES DE SOUTIEN","texte":"Le creux *accueille* ta tête,|les ailes libèrent tes *bras*.","voix":"Oui. Le creux accueille ta tête, et les ailes laissent de la place à tes bras."},
+ {"type":"q","texte":"Il faut combien de temps|pour s'y *habituer* ?","voix":"Il faut combien de temps pour s'y habituer ?"},
+ {"type":"a","visuel":"big","big":"90","unit":"nuits","kicker":"QUELQUES NUITS SUFFISENT","texte":"Et tu as 90 nuits|pour *l'essayer*.","voix":"Quelques nuits. Et tu as nonante nuits pour l'essayer."},
+ {"type":"price","texte":"Aujourd'hui","voix":"Aujourd'hui, trente-neuf francs nonante au lieu de cinquante-neuf. Livraison offerte. Le lien est en bio !"}
+]

@@ -1,0 +1,9 @@
+[
+ {"type":"q","texte":"Ton oreiller te *ment*|depuis des années.","voix":"Ton oreiller te ment depuis des années."},
+ {"type":"a","visuel":"flat","kicker":"LE PROBLÈME","texte":"Il *s'écrase*, ta tête tombe…|et ta nuque reste *dans le vide*.","voix":"Il s'écrase, ta tête tombe, et ta nuque reste dans le vide."},
+ {"type":"q","texte":"Alors, *comment* on fait ?","voix":"Alors, comment on fait ?"},
+ {"type":"a","visuel":"pillow3d","kicker":"MÉMOIRE DE FORME","texte":"Il *épouse* tes contours,|et reprend sa forme *chaque matin*.","voix":"Mémoire de forme : il épouse tes contours, et reprend sa forme chaque matin."},
+ {"type":"q","texte":"Et s'il fait *chaud*|la nuit ?","voix":"Et s'il fait chaud la nuit ?"},
+ {"type":"a","visuel":"orbs","orbs":["Respirante","Lavable"],"kicker":"LA HOUSSE","texte":"Elle laisse *passer l'air*,|et passe *en machine*.","voix":"Sa housse respirante laisse passer l'air. Et elle passe en machine."},
+ {"type":"price","texte":"Aujourd'hui","voix":"Trente-neuf francs nonante au lieu de cinquante-neuf, avec la livraison offerte. Le lien est en bio !"}
+]
