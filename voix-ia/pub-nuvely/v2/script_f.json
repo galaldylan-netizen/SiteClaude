@@ -4,6 +4,6 @@
  {"type":"q","texte":"Le *creux* au milieu,|ça sert à quoi ?","voix":"Le creux au milieu, ça sert à quoi ?"},
  {"type":"a","visuel":"orbs","orbs":["Tête calée","Sur le dos"],"kicker":"LE CREUX CENTRAL","texte":"Ta tête s'y pose,|ta nuque est *soutenue*.","voix":"Ta tête s'y pose, et ta nuque est soutenue."},
  {"type":"q","texte":"Et si je ne suis|*pas convaincu* ?","voix":"Et si je ne suis pas convaincu ?"},
- {"type":"a","visuel":"big","big":"90","unit":"nuits","kicker":"ESSAI CHEZ TOI","texte":"pour l'essayer *chez toi*.","voix":"Tu as nonante nuits pour l'essayer chez toi."},
- {"type":"price","texte":"Aujourd'hui","voix":"Aujourd'hui, trente-neuf nonante au lieu de cinquante-neuf. Livraison offerte. Le lien est en bio !"}
+ {"type":"a","visuel":"big","big":"90","unit":"nuits","kicker":"ESSAI CHEZ TOI","texte":"pour l'essayer *chez toi*.","voix":"Tu as quatre-vingt-dix nuits pour l'essayer chez toi."},
+ {"type":"price","texte":"Aujourd'hui","voix":"Aujourd'hui, trente-neuf quatre-vingt-dix au lieu de cinquante-neuf. Livraison offerte. Le lien est en bio !"}
 ]

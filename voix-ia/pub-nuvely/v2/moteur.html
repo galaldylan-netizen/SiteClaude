@@ -215,11 +215,11 @@ function scenePrice(s, t) {
   ctx.shadowColor = TH.shadow; ctx.shadowBlur = 60; ctx.shadowOffsetY = 24; ctx.fillStyle = TH.card; rr(ctx, 110, 960, 860, 470, 48); ctx.fill(); ctx.shadowColor = 'transparent';
   ctx.textAlign = 'center'; ctx.fillStyle = TH.cardSoft; ctx.font = '600 30px PO'; ctx.letterSpacing = '7px'; ctx.fillText('AUJOURD’HUI', W / 2 + 4, 1040); ctx.letterSpacing = '0px';
   // ancien prix barré
-  ctx.font = '500 58px PO'; ctx.fillStyle = TH.cardSoft; ctx.fillText('59.90', W / 2, 1125);
-  const sk = eo(p(lt, 1.0, 1.35)); ctx.strokeStyle = '#D9534F'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(W / 2 - 95, 1108); ctx.lineTo(W / 2 - 95 + 190 * sk, 1104); ctx.stroke();
+  ctx.font = '500 58px PO'; ctx.fillStyle = TH.cardSoft; ctx.fillText('59,90.-', W / 2, 1125);
+  const sk = eo(p(lt, 1.0, 1.35)); ctx.strokeStyle = '#D9534F'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(W / 2 - 125, 1108); ctx.lineTo(W / 2 - 125 + 250 * sk, 1104); ctx.stroke();
   // nouveau prix
   const nk = back(p(lt, 1.3, 1.8)); ctx.save(); ctx.translate(W / 2, 1270); ctx.scale(nk, nk);
-  ctx.fillStyle = TH.price; ctx.font = '600 170px PO'; ctx.fillText('39.90', -30, 40); ctx.font = '600 52px PO'; ctx.fillText('CHF', 250, 40); ctx.restore();
+  ctx.fillStyle = TH.price; ctx.font = '600 165px PO'; ctx.fillText('39,90.-', 0, 40); ctx.restore();
   const tk = eo(p(lt, 1.8, 2.2)); ctx.globalAlpha = ck * tk; ctx.font = '600 32px PO'; ctx.fillStyle = TH.cardInk;
   ctx.fillText('Livraison offerte  ·  90 nuits d’essai', W / 2, 1385); ctx.textAlign = 'left'; ctx.restore(); ctx.globalAlpha = 1;
   // bouton + clic

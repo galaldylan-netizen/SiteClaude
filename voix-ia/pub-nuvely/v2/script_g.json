@@ -1,9 +1,9 @@
 [
- {"type":"q","texte":"Tu *enchaînes* les boulots…|et tes nuits sont *trop courtes* ?","voix":"Tu enchaînes les boulots, tu rentres tard… et tes nuits sont trop courtes ?"},
- {"type":"a","visuel":"big","big":"5","unit":"heures","kicker":"TES NUITS","texte":"Alors chaque heure|de sommeil *compte*.","voix":"Cinq heures, six, si tu as de la chance. Alors chaque heure de sommeil compte."},
+ {"type":"q","texte":"Tu *enchaînes* les boulots…|et tes nuits sont *trop courtes* ?","voix":"Tu enchaînes les boulots, et tes nuits sont trop courtes ?"},
+ {"type":"a","visuel":"big","big":"5","unit":"heures","kicker":"TES NUITS","texte":"Alors chaque heure|de sommeil *compte*.","voix":"Cinq heures par nuit. Alors chaque heure compte."},
  {"type":"q","texte":"Mais même *épuisé*…|tu n'arrives *pas* à t'endormir ?","voix":"Mais même épuisé, tu tournes dans ton lit sans trouver la bonne position ?"},
  {"type":"a","visuel":"flat","kicker":"LE PROBLÈME","texte":"Ta tête *glisse*,|ta nuque reste *dans le vide*.","voix":"Souvent, c'est ton oreiller. Ta tête glisse, et ta nuque reste dans le vide."},
  {"type":"q","texte":"Alors, *comment* on fait ?","voix":"Alors, comment on fait ?"},
  {"type":"a","visuel":"pillow3d","kicker":"NUVELY","texte":"Ta tête se cale *direct*,|tes bras sont *libres*.","voix":"Tu passes à Nuvéli. Son creux accueille ta tête, ses ailes libèrent tes bras… et tu lâches prise."},
- {"type":"price","texte":"Aujourd'hui","voix":"Aujourd'hui, trente-neuf nonante au lieu de cinquante-neuf. Livraison offerte. Le lien est en bio !"}
+ {"type":"price","texte":"Aujourd'hui","voix":"Aujourd'hui, trente-neuf quatre-vingt-dix au lieu de cinquante-neuf. Livraison offerte. Le lien est en bio !"}
 ]

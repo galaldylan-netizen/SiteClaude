@@ -4,7 +4,7 @@ def load(f):
     return np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-i",f,"-ac","1","-ar",str(SR),"-f","f32le","-"]),np.float32)
 sfx=load("sfx2.wav"); voix=np.zeros(n)
 du=json.load(open("voix/durees.json"))
-for k,t in zip(range(1,6),(0.10,4.30,8.10,11.60,14.80)):
+for k,t in zip(range(1,6),(0.10,4.30,8.10,11.95,15.00)):
     a=load(f"voix/l{k}.wav"); i=int(t*SR); m=min(len(a),n-i); voix[i:i+m]+=a[:m]
     print(k, t, round(t+len(a)/SR,2))
 voix=voix/np.abs(voix).max()*.95

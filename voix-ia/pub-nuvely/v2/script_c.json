@@ -26,7 +26,7 @@
   ],
   "kicker": "4 ZONES DE SOUTIEN",
   "texte": "Le creux *accueille* ta tête,|les ailes libèrent tes *bras*.",
-  "voix": "Oui. Le creux accueille ta tête, et les ailes laissent de la place à tes bras."
+  "voix": "Oui. Le creux garde ta tête bien en place, et les ailes laissent de la place à tes bras."
  },
  {
   "type": "q",
@@ -40,11 +40,11 @@
   "unit": "nuits",
   "kicker": "QUELQUES NUITS SUFFISENT",
   "texte": "Et tu as 90 nuits|pour *l'essayer*.",
-  "voix": "Quelques nuits seulement. Et tu as nonante nuits pour l'essayer."
+  "voix": "Quelques nuits seulement. Et tu as quatre-vingt-dix nuits pour l'essayer."
  },
  {
   "type": "price",
   "texte": "Aujourd'hui",
-  "voix": "Aujourd'hui, trente-neuf francs nonante au lieu de cinquante-neuf. Livraison offerte. Le lien est en bio !"
+  "voix": "Aujourd'hui, trente-neuf quatre-vingt-dix au lieu de cinquante-neuf. Livraison offerte. Le lien est en bio !"
  }
 ]

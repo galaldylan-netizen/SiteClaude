@@ -1,7 +1,7 @@
 [
  {
   "texte": "Tu te réveilles avec la nuque raide, même après une nuit complète ?",
-  "voix": "Tu te réveilles avec la nuque raide, même après une nuit complète ?"
+  "voix": "Tu te réveilles avec la nuque raide, même après une bonne nuit ?"
  },
  {
   "texte": "Voici Nuvely, l'oreiller ergonomique à mémoire de forme.",
@@ -9,11 +9,11 @@
  },
  {
   "texte": "Ses ailes calent tes épaules, et ta nuque reste soutenue.",
-  "voix": "Ses ailes calent bien tes épaules, et ta nuque reste soutenue."
+  "voix": "Grâce à ses ailes, tes épaules sont bien calées, et ta nuque reste soutenue."
  },
  {
-  "texte": "Le confort qui change tout, pour seulement 39.90 francs.",
-  "voix": "Le confort qui change tout, pour seulement trente-neuf francs nonante."
+  "texte": "Le confort qui change tout, pour seulement 39,90.-.",
+  "voix": "Le confort qui change tout, pour seulement trente-neuf quatre-vingt-dix."
  },
  {
   "texte": "Commande-le maintenant, le lien est en bio !",

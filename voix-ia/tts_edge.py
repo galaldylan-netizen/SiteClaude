@@ -3,7 +3,7 @@
 Usage : python tts_edge.py script.json dossier_sortie [numéros...]
 Env : VOIX (défaut fr-CH-ArianeNeural), DEBIT (défaut +8%), EDGE (chemin du binaire edge-tts)
 """
-import json, os, sys, subprocess, re, unicodedata, difflib
+import json, os, sys, subprocess, re, unicodedata, difflib, time
 from faster_whisper import WhisperModel
 
 VOIX = os.environ.get("VOIX", "fr-CH-ArianeNeural")
@@ -30,7 +30,12 @@ def main():
         brut = f"{out}/l{n}_brut.mp3"
         cmd = [EDGE, "--voice", VOIX, f"--rate={DEBIT}", "--text", texte, "--write-media", brut]
         if proxy: cmd[1:1] = ["--proxy", proxy]
-        subprocess.run(cmd, check=True, capture_output=True)
+        for essai in range(5):  # le service coupe parfois : on réessaie
+            r = subprocess.run(cmd, capture_output=True)
+            if r.returncode == 0 and os.path.getsize(brut) > 0: break
+            time.sleep(3 * (essai + 1))
+        else:
+            sys.exit(r.stderr.decode()[-500:])
         segs = list(asr.transcribe(brut, language="fr", word_timestamps=True)[0])
         words = [w for s in segs for w in s.words]
         hyp = " ".join(s.text.strip() for s in segs)
