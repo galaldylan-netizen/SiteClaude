@@ -6,7 +6,7 @@ def timeline(script, voix):
     du = json.load(open(f"{voix}/durees.json")); t, tl = 0.0, []
     for i, s in enumerate(script, 1):
         d = du[str(i)]["duree"]; lead = 0.15 if i > 1 else 0.3
-        seg = {**s, "start": round(t, 3), "voixAt": round(t + lead, 3), "voixDur": d, "end": round(t + lead + d + (2.6 if s.get("prix") else .3), 3)}
+        seg = {**s, "start": round(t, 3), "voixAt": round(t + lead, 3), "voixDur": d, "end": round(t + lead + d + (2.6 if s.get("prix") else s.get("hold", .3)), 3)}
         tl.append(seg); t = seg["end"]
     return tl
 def load(f): return np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"]), np.float32)
@@ -32,6 +32,8 @@ def audio(tl, voix, out):
             for f in (.42, .64, .86): add(fx, boing(), s["voixAt"] + s["voixDur"] * f - .15, .9)
         if s["id"] in ("change",): add(fx, ding(1046), s["voixAt"] + s["voixDur"] * .55); add(fx, ding(1568), s["voixAt"] + s["voixDur"] * .55 + .1, .6)
         if s["id"] == "hero": add(fx, ding(880), s["start"] + .5, .7)
+        if s["id"] == "detail":
+            for f in (.3, .55, .78): add(fx, swish(), s["start"] + (s["end"] - s["start"]) * f - .08, .7)
         if s.get("prix"): add(fx, ding(1046), s["start"] + 1.0, .8); add(fx, ding(1568), s["start"] + 1.1, .5)
     v = v / np.abs(v).max() * .95
     envv = np.convolve(np.abs(v), np.ones(SR // 20) / (SR // 20), "same")

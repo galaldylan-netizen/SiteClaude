@@ -30,14 +30,10 @@
   "cap": "Les Nuvely, eux, dorment *sur ça*."
  },
  {
-  "id": "creux",
-  "voix": "Un creux pour la tête. Des ailes pour les bras. Douze centimètres pile.",
-  "cap": "Un *creux* pour la tête, des *ailes* pour les bras."
- },
- {
-  "id": "mousse",
-  "voix": "Une mousse à mémoire de forme, qui reprend sa forme chaque matin. Et un tissu respirant, qui passe en machine.",
-  "cap": "*Mémoire de forme*, tissu *respirant*."
+  "id": "detail",
+  "voix": "Le Nuvéli. Regarde-le bien.",
+  "cap": "Le *Nuvely*. Regarde-le bien.",
+  "hold": 5.2
  },
  {
   "id": "nuvlit",
