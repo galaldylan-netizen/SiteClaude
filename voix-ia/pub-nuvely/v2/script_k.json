@@ -1,0 +1,9 @@
+[
+ {"type":"q","mark":"«","texte":"Ma grand-mère répétait|toujours *une phrase*.","voix":"Ma grand-mère répétait toujours une phrase."},
+ {"type":"a","visuel":"ill","ill":"lit","kicker":"SON DICTON","texte":"« Comme on fait son lit,|*on se couche*. »","voix":"Comme on fait son lit… on se couche."},
+ {"type":"q","texte":"Petite, je ne comprenais|*rien* à ce dicton.","voix":"Petite, je ne comprenais rien à ce dicton."},
+ {"type":"a","visuel":"ill","ill":"lune","kicker":"PUIS J'AI GRANDI","texte":"Je tournais *des heures*|sans trouver ma position.","voix":"Puis j'ai grandi. Et je tournais des heures dans mon lit, sans trouver ma position."},
+ {"type":"q","mark":"!","texte":"Et là, j'ai *compris*.","voix":"Et là, j'ai compris."},
+ {"type":"a","visuel":"pillow3d","kicker":"TOUT COMMENCE PAR L'OREILLER","texte":"Un *creux* pour la tête,|des *ailes* pour les bras.","voix":"Tout commence par l'oreiller. Avec Nuvéli : un creux pour la tête, et des ailes pour les bras."},
+ {"type":"price","texte":"Aujourd'hui","voix":"Mamie avait raison. Trente-neuf quatre-vingt-dix au lieu de cinquante-neuf. Livraison offerte. Le lien est en bio !"}
+]

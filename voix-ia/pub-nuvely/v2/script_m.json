@@ -1,0 +1,9 @@
+[
+ {"type":"q","mark":"!","texte":"Mon réveil sonne|à *6 heures*.","voix":"Mon réveil sonne à six heures."},
+ {"type":"a","visuel":"count","ill":"reveil","from":1,"to":5,"unit":"snooze","kicker":"TOUS LES MATINS","texte":"J'appuie sur *snooze*.|Encore. Et *encore*.","voix":"J'appuie sur snooze. Une fois… deux fois… cinq fois."},
+ {"type":"q","texte":"Le problème, c'était|*pas* le réveil.","voix":"Le problème, ce n'était pas le réveil."},
+ {"type":"a","visuel":"ill","ill":"lune","kicker":"C'ÉTAIT MA NUIT","texte":"Je me retournais|*toute la nuit*.","voix":"C'était ma nuit. Je me retournais sans arrêt pour trouver une position."},
+ {"type":"q","texte":"Alors j'ai changé|*une seule chose*.","voix":"Alors j'ai changé une seule chose."},
+ {"type":"a","visuel":"pillow3d","kicker":"MON OREILLER","texte":"Tête *calée*,|bras *libres*.","voix":"Mon oreiller. Avec Nuvéli, ma tête est calée dans le creux, et mes bras ont enfin de la place."},
+ {"type":"price","texte":"Aujourd'hui","voix":"Trente-neuf quatre-vingt-dix au lieu de cinquante-neuf, et quatre-vingt-dix nuits pour l'essayer. Le lien est en bio !"}
+]
