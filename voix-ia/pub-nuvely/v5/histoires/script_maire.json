@@ -1,0 +1,77 @@
+[
+ {
+  "id": "m1",
+  "sc": "maire",
+  "stamp": "INTERDIT",
+  "stampAt": 0.78,
+  "voix": "Le maire de ma ville a voulu interdire un oreiller.",
+  "cap": "Le maire a voulu *interdire* un oreiller."
+ },
+ {
+  "id": "m2",
+  "sc": "fin",
+  "conf": false,
+  "voix": "Le problème ? Depuis qu'il est arrivé, tout le monde est de bonne humeur.",
+  "cap": "Tout le monde est *de bonne humeur*."
+ },
+ {
+  "id": "m3",
+  "sc": "voisin",
+  "nostiff": true,
+  "voix": "Plus personne n'arrive en retard… plus personne ne râle le matin.",
+  "cap": "Plus personne *ne râle*.",
+  "bul": [
+   [
+    "😄 Bonjour !",
+    540,
+    560,
+    0.8,
+    {
+     "size": 54
+    }
+   ]
+  ]
+ },
+ {
+  "id": "m4",
+  "sc": "maire",
+  "face": "surprise",
+  "voix": "Alors le maire a dit : « Moi, je veux le tester, ce fameux oreiller. »",
+  "cap": "« Je veux *le tester*. »"
+ },
+ {
+  "id": "m5",
+  "sc": "hero",
+  "voix": "Et on lui a apporté ça : Nuvéli.",
+  "cap": "On lui a apporté *Nuvely*."
+ },
+ {
+  "id": "m6",
+  "sc": "essai",
+  "wake": true,
+  "voix": "Une seule nuit dessus… et il s'est réveillé avec le sourire.",
+  "cap": "Réveillé *avec le sourire*."
+ },
+ {
+  "id": "m7",
+  "sc": "maire",
+  "ok": true,
+  "stamp": "AUTORISÉ",
+  "stampAt": 0.5,
+  "chip": "NOUVEAU DÉCRET",
+  "voix": "Le lendemain, nouveau décret : Nuvéli pour tout le monde !",
+  "cap": "*Nuvely* pour tout le monde !"
+ },
+ {
+  "id": "m8",
+  "sc": "fin",
+  "voix": "Depuis, c'est la ville la mieux reposée du pays.",
+  "cap": "La ville *la mieux reposée*."
+ },
+ {
+  "id": "prix",
+  "prix": true,
+  "voix": "Nuvéli, c'est trente-neuf quatre-vingt-dix au lieu de cinquante-neuf quatre-vingt-dix. Et tu as quatre-vingt-dix nuits pour l'essayer. Le lien est en bio !",
+  "cap": "*39,90.-* au lieu de 59,90.-"
+ }
+]

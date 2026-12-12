@@ -1,0 +1,131 @@
+[
+ {
+  "id": "v1",
+  "sc": "voisin",
+  "voix": "Dans mon immeuble, il y a un voisin… qui sourit tout le temps.",
+  "cap": "Mon voisin sourit *tout le temps*.",
+  "bul": [
+   [
+    "LE VOISIN",
+    540,
+    520,
+    0.2,
+    {
+     "chip": true,
+     "bg": "#1C2F4F",
+     "ink": "#E8B931",
+     "size": 50
+    }
+   ]
+  ]
+ },
+ {
+  "id": "v2",
+  "sc": "matin",
+  "voix": "Nous, le matin… on ressemble plutôt à ça.",
+  "cap": "Nous, le matin… *plutôt ça*.",
+  "bul": [
+   [
+    "Aïe.",
+    300,
+    600,
+    0.6
+   ],
+   [
+    "Mon cou…",
+    760,
+    700,
+    1.2
+   ]
+  ]
+ },
+ {
+  "id": "v3",
+  "sc": "voisin",
+  "spy": true,
+  "wave": false,
+  "voix": "Alors un soir, on a décidé de découvrir son secret.",
+  "cap": "On a voulu découvrir *son secret*.",
+  "bul": [
+   [
+    "🔍 MISSION SECRÈTE",
+    540,
+    520,
+    0.3,
+    {
+     "chip": true,
+     "bg": "#FF6B4A",
+     "ink": "#fff",
+     "size": 50
+    }
+   ]
+  ]
+ },
+ {
+  "id": "v4",
+  "sc": "nuvlit",
+  "nowake": true,
+  "voix": "Toute la nuit, on l'a observé… il dormait comme un bébé.",
+  "cap": "Il dormait *comme un bébé*.",
+  "bul": [
+   [
+    "👀",
+    540,
+    560,
+    0.4,
+    {
+     "size": 70
+    }
+   ]
+  ]
+ },
+ {
+  "id": "v5",
+  "sc": "reveils",
+  "marks": [
+   0.44,
+   0.67,
+   0.88
+  ],
+  "voix": "Nous, pendant ce temps ? Une heure. Trois heures. Cinq heures.",
+  "cap": "Nous ? Debout *toute la nuit*."
+ },
+ {
+  "id": "v6",
+  "sc": "hero",
+  "voix": "Et là, on a vu son secret : Nuvéli.",
+  "cap": "Son secret : *Nuvely*."
+ },
+ {
+  "id": "v7",
+  "sc": "nuvlit",
+  "voix": "Il dort d'une traite… et le matin, il se lève comme ça.",
+  "cap": "Il dort *d'une traite*."
+ },
+ {
+  "id": "v8",
+  "sc": "file",
+  "voix": "Le lendemain, tout l'immeuble faisait la queue devant sa porte.",
+  "cap": "Tout l'immeuble *faisait la queue*."
+ },
+ {
+  "id": "v9",
+  "sc": "change",
+  "who": "plat",
+  "ono": "UN DE PLUS !",
+  "voix": "Et un par un… on a tous changé de camp.",
+  "cap": "Un par un… on a *tous changé*."
+ },
+ {
+  "id": "v10",
+  "sc": "fin",
+  "voix": "Maintenant, c'est tout l'immeuble qui sourit.",
+  "cap": "Tout l'immeuble *sourit*."
+ },
+ {
+  "id": "prix",
+  "prix": true,
+  "voix": "Nuvéli, c'est trente-neuf quatre-vingt-dix au lieu de cinquante-neuf quatre-vingt-dix. Et tu as quatre-vingt-dix nuits pour l'essayer. Le lien est en bio !",
+  "cap": "*39,90.-* au lieu de 59,90.-"
+ }
+]

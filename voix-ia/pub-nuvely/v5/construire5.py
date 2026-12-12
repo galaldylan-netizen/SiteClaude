@@ -27,12 +27,13 @@ def audio(tl, voix, out):
     for j, s in enumerate(tl, 1):
         add(v, load(f"{voix}/l{j}.wav"), s["voixAt"])
         if j > 1: add(fx, swish(), s["start"] - .08, .8)
-        if s["id"] in ("clans", "chef", "creux", "mousse", "matin", "essai"): add(fx, pop(), s["start"] + .2)
-        if s["id"] == "reveils":
-            for f in (.42, .64, .86): add(fx, boing(), s["voixAt"] + s["voixDur"] * f - .15, .9)
-        if s["id"] in ("change",): add(fx, ding(1046), s["voixAt"] + s["voixDur"] * .55); add(fx, ding(1568), s["voixAt"] + s["voixDur"] * .55 + .1, .6)
-        if s["id"] == "hero": add(fx, ding(880), s["start"] + .5, .7)
-        if s["id"] == "hero":
+        if s.get("sc", s["id"]) in ("clans", "chef", "matin", "essai", "voisin", "file", "maire"): add(fx, pop(), s["start"] + .2)
+        if s.get("sc", s["id"]) == "reveils":
+            for f in s.get("marks", (.42, .64, .86)): add(fx, boing(), s["voixAt"] + s["voixDur"] * f - .15, .9)
+        if s.get("sc", s["id"]) in ("change",) or s.get("ok"): add(fx, ding(1046), s["voixAt"] + s["voixDur"] * .55); add(fx, ding(1568), s["voixAt"] + s["voixDur"] * .55 + .1, .6)
+        if s.get("stamp"): add(fx, pop(), s["voixAt"] + s["voixDur"] * s.get("stampAt", .6), 1.4)
+        if s.get("sc", s["id"]) == "hero": add(fx, ding(880), s["start"] + .5, .7)
+        if s.get("sc", s["id"]) == "hero":
             for f in (.42, .7): add(fx, swish(), s["start"] + (s["end"] - s["start"]) * f - .08, .7)
         if s["id"] == "detail":
             for f in (.3, .55, .78): add(fx, swish(), s["start"] + (s["end"] - s["start"]) * f - .08, .7)
@@ -44,7 +45,7 @@ def audio(tl, voix, out):
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.stack([mix, mix], 1) * 32767).astype(np.int16).tobytes())
 if __name__ == "__main__":
     voix, out = sys.argv[1], sys.argv[2]
-    tl = timeline(json.load(open(f"{D}/script.json", encoding="utf-8")), voix)
+    tl = timeline(json.load(open(os.environ.get("SCRIPT", f"{D}/script.json"), encoding="utf-8")), voix)
     json.dump({"tl": tl}, open(f"{out}.json", "w"), ensure_ascii=False); print(f"durée {tl[-1]['end']:.1f}s", flush=True)
     subprocess.run(["node", f"{D}/rendre5.js", f"{out}.json", out] + sys.argv[3:4], check=True)
     if len(sys.argv) < 4:

@@ -1,0 +1,129 @@
+[
+ {
+  "id": "c1",
+  "sc": "course",
+  "voix": "Dans ma ville, chaque matin, il y a une course jusqu'au boulot.",
+  "cap": "Chaque matin, *une course*.",
+  "bul": [
+   [
+    "LA COURSE DU MATIN",
+    540,
+    520,
+    0.2,
+    {
+     "chip": true,
+     "bg": "#C0392B",
+     "ink": "#fff",
+     "size": 50
+    }
+   ]
+  ]
+ },
+ {
+  "id": "c2",
+  "sc": "course",
+  "voix": "Et devine quoi… c'est toujours les mêmes qui gagnent.",
+  "cap": "Toujours *les mêmes* qui gagnent.",
+  "bul": [
+   [
+    "LES NUVELY",
+    540,
+    520,
+    0.6,
+    {
+     "chip": true,
+     "bg": "#1C2F4F",
+     "ink": "#E8B931",
+     "size": 50
+    }
+   ]
+  ]
+ },
+ {
+  "id": "c3",
+  "sc": "matin",
+  "voix": "Les Plats, eux, arrivent toujours derniers. Et dans cet état-là.",
+  "cap": "Les Plats arrivent *derniers*.",
+  "bul": [
+   [
+    "Aïe.",
+    300,
+    600,
+    0.8
+   ],
+   [
+    "Mon dos…",
+    760,
+    700,
+    1.5
+   ]
+  ]
+ },
+ {
+  "id": "c4",
+  "sc": "platlit",
+  "voix": "Normal… ils dorment sur un oreiller tout plat.",
+  "cap": "Un oreiller *tout plat*."
+ },
+ {
+  "id": "c5",
+  "sc": "reveils",
+  "marks": [
+   0.5,
+   0.7,
+   0.89
+  ],
+  "voix": "Résultat : debout à une heure, à trois heures, à cinq heures.",
+  "cap": "Debout *toute la nuit*."
+ },
+ {
+  "id": "c6",
+  "sc": "hero",
+  "voix": "Les gagnants, eux, dorment sur ça.",
+  "cap": "Les gagnants dorment *sur ça*."
+ },
+ {
+  "id": "c7",
+  "sc": "nuvlit",
+  "voix": "Une nuit d'une traite… et au réveil, ils sont prêts à courir.",
+  "cap": "Prêts *à courir*.",
+  "bul": [
+   [
+    "Prêt !",
+    540,
+    560,
+    2.4,
+    {
+     "size": 56
+    }
+   ]
+  ]
+ },
+ {
+  "id": "c8",
+  "sc": "chef",
+  "chip": "LE CHAMPION DES PLATS",
+  "voix": "Un jour, le champion des Plats a craqué. Il a traversé la ligne.",
+  "cap": "Il a *traversé la ligne*."
+ },
+ {
+  "id": "c9",
+  "sc": "essai",
+  "voix": "Il a testé Nuvéli. Juste une nuit.",
+  "cap": "Juste *une nuit*."
+ },
+ {
+  "id": "c10",
+  "sc": "course",
+  "mode": "chef",
+  "ono": "VICTOIRE !",
+  "voix": "Le lendemain matin ? C'est lui qui a gagné la course.",
+  "cap": "C'est lui qui *a gagné*."
+ },
+ {
+  "id": "prix",
+  "prix": true,
+  "voix": "Nuvéli, c'est trente-neuf quatre-vingt-dix au lieu de cinquante-neuf quatre-vingt-dix. Et tu as quatre-vingt-dix nuits pour l'essayer. Le lien est en bio !",
+  "cap": "*39,90.-* au lieu de 59,90.-"
+ }
+]

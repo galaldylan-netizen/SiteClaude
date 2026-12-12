@@ -80,7 +80,8 @@ function makeChar(clan, i, opts = {}) {
   return g;
 }
 function setFace(c, k) { c.userData.fm.map = FACES[c.userData.skin][k]; }
-function setClan(c, clan) { c.userData.body.material = M(clan.shirt); c.userData.arms.forEach(a => a.children[0].material = M(clan.shirt)); c.userData.stripe.material = M(clan.stripe); }
+const MC = {}; const MCc = c => MC[c] || (MC[c] = M(c));
+function setClan(c, clan) { if (c.userData.clan === clan) return; c.userData.clan = clan; c.userData.body.material = MCc(clan.shirt); c.userData.arms.forEach(a => a.children[0].material = MCc(clan.shirt)); c.userData.stripe.material = MCc(clan.stripe); }
 function pose(c, kind, t, ph = 0) {
   const { legs, arms, head, torso } = c.userData; const s = Math.sin(t * 8 + ph);
   legs.forEach(l => l.rotation.set(0, 0, 0)); arms.forEach(a => a.rotation.set(0, 0, 0)); head.rotation.set(0, 0, 0); torso.rotation.set(0, 0, 0); torso.position.y = .72;
@@ -308,7 +309,11 @@ function walkTown(t) { walkers.forEach((c, i) => { c.position.z += 0; const z = 
 const hPlat = makeChar(PLAT, 0), hNuv = makeChar(NUV, 1), stiffs = [makeChar(PLAT, 3), makeChar(PLAT, 4), makeChar(PLAT, 6)];
 const crowd = []; for (let i = 0; i < 14; i++) crowd.push(makeChar(NUV, i + 10));
 [hPlat, hNuv, chef, ...stiffs, ...crowd].forEach(c => town.add(c));
-function hideActors() { [hPlat, hNuv, chef, ...stiffs, ...crowd].forEach(c => c.visible = false); confG.visible = false; }
+const door = new T.Group(); town.add(door); door.position.set(-5.85, 0, 4.4); box(.12, 2.4, 1.4, M(0x1c2f4f), 0, 1.2, 0, door); box(.16, .25, 1.7, M(0xe8b931), 0, 2.5, 0, door); box(.16, .12, .12, M(0xe8b931), .05, 1.2, .45, door);
+const finish = new T.Group(); town.add(finish); [-3.2, 3.2].forEach(x => box(.25, 4.5, .25, M(0xffffff), x, 2.25, 0, finish)); const fb = box(6.8, .9, .15, M(0xff3b2f), 0, 4.3, 0, finish);
+[...Array(8)].forEach((_, i) => box(.42, .42, .17, M(i % 2 ? 0xffffff : 0x111111), -2.94 + i * .84, 4.3 + (i % 2 ? .22 : -.22), .02, finish));
+const podium = new T.Group(); town.add(podium); podium.position.set(0, 0, 2); box(1.6, 1.25, .8, M(0x1c2f4f), 0, .62, 0, podium); box(1.7, .12, .9, M(0xe8b931), 0, 1.3, 0, podium); box(.06, .45, .06, M(0x333333), .62, 1.5, .1, podium); box(.14, .14, .14, M(0x111111), .62, 1.78, .1, podium);
+function hideActors() { [hPlat, hNuv, chef, ...stiffs, ...crowd].forEach(c => c.visible = false); confG.visible = false; door.visible = finish.visible = podium.visible = false; }
 
 const SC = {
   ville(s, lt, t, d) { show('town'); day(); hideActors(); walkTown(t);
@@ -316,30 +321,30 @@ const SC = {
     if (lt > d * .45) { o.save(); }
   },
   clans(s, lt, t, d) { show('town'); day(); hideActors(); walkTown(t);
-    hPlat.visible = hNuv.visible = true; hPlat.position.set(-1.5, 0, 0); hNuv.position.set(1.5, 0, 0); hPlat.rotation.y = .25; hNuv.rotation.y = -.25;
+    setClan(hPlat, PLAT); hPlat.visible = hNuv.visible = true; hPlat.position.set(-1.5, 0, 0); hNuv.position.set(1.5, 0, 0); hPlat.rotation.y = .25; hNuv.rotation.y = -.25;
     pose(hPlat, 'idle', t); pose(hNuv, lt > d * .5 ? 'wave' : 'idle', t, 1); setFace(hPlat, 'ouch'); setFace(hNuv, 'happy');
     const k = eo(p(lt, 0, d)); camSet(0, 2.4 - .3 * k, 8.5 - 1.5 * k, 0, 1.7, 0);
-    S2D.push(() => { bubble('LES PLATS', 300, 560, p(lt, .1, .4), { chip: true, bg: '#FF6B4A', ink: '#fff', size: 46 }); bubble('LES NUVELY', 780, 560, p(lt, s.voixDur * .45, s.voixDur * .45 + .3), { chip: true, bg: '#1C2F4F', ink: '#E8B931', size: 46 }); });
+    S2D.push(() => BUL(s, lt, [['LES PLATS', 300, 560, .1, { chip: true, bg: '#FF6B4A', ink: '#fff', size: 46 }], ['LES NUVELY', 780, 560, s.voixDur * .45, { chip: true, bg: '#1C2F4F', ink: '#E8B931', size: 46 }]]));
   },
   platlit(s, lt, t, d) { show('room'); night(); hideActors(); sleeperB.visible = false; sleeper.visible = true; bedA.visible = true; bedB.visible = false;
     lieOn(sleeper, bedA); setFace(sleeper, 'sleep'); pose(sleeper, 'idle', t); sleeper.userData.head.rotation.z = .25 * Math.sin(t * 1.3); // tête qui roule : oreiller trop plat
     bedA.userData.pil.scale.y = 1;
     const k = eio(p(lt, 0, d)); camSet(120 - 2.2 + 4.6 - 1 * k, 5.2 - .6 * k, 3.6 - .8 * k, 120 - 2.2, 1.3, -1.1);
-    S2D.push(() => { const [x, y] = proj(new T.Vector3(120 - 2.2, 1.25, -1.85)); bubble('tout plat…', x, y - 40, p(lt, d * .45, d * .45 + .3), { size: 40 }); });
+    S2D.push(() => { const [x, y] = proj(new T.Vector3(120 - 2.2, 1.25, -1.85)); BUL(s, lt, [['tout plat…', x, y - 40, d * .45, { size: 40 }]]); });
   },
   reveils(s, lt, t, d) { show('room'); night(); hideActors(); sleeperB.visible = false; sleeper.visible = true; bedA.visible = true; bedB.visible = false;
-    const marks = [.42, .64, .86].map(f => s.voixAt - s.start + s.voixDur * f - .15); let up = 0, which = -1;
+    const marks = (s.marks || [.42, .64, .86]).map(f => s.voixAt - s.start + s.voixDur * f - .15); let up = 0, which = -1;
     marks.forEach((m, i) => { const u = p(lt, m, m + .15) * (1 - p(lt, m + .55, m + .75)); if (u > up) { up = u; which = i; } });
     lieOn(sleeper, bedA); sleeper.position.y += 1.1 * Math.sin(Math.PI * up) ; sleeper.rotation.z = .25 * Math.sin(Math.PI * up);
     setFace(sleeper, up > .3 ? 'surprise' : 'sleep'); pose(sleeper, 'idle', t); 
     camSet(120 - 2.2 + 3.9, 4.6, 3.2, 120 - 2.2, 1.5, -1.1);
-    S2D.push(() => { ['1:00', '3:00', '5:00'].forEach((h, i) => { const m = marks[i]; const k = p(lt, m, m + .2) * (1 - p(lt, m + .7, m + .85)); bubble('⏰ ' + h, 540, 520, k, { size: 64 }); });
+    S2D.push(() => { (s.heures || ['1:00', '3:00', '5:00']).forEach((h, i) => { const m = marks[i]; const k = p(lt, m, m + .15) * (1 - p(lt, m + .5, m + .6)); bubble('⏰ ' + h, 540, 520, k, { size: 64 }); });
       if (up > .5) onoma('!', 760, 760, up, '#FF5A3C', .1); });
   },
   matin(s, lt, t, d) { show('town'); day(); hideActors(); walkTown(t);
     stiffs.forEach((c, i) => { c.visible = true; c.position.set(-2.6 + i * 1.2 - .5, 0, 2 - i * 1.4 + lt * .9); c.rotation.y = 0; pose(c, 'stiff', t, i * 1.3); setFace(c, 'ouch'); });
     camSet(-.6, 2.3, 9.5, -1.2, 1.5, 0);
-    S2D.push(() => { bubble('Aïe.', 300, 600, p(lt, .5, .8)); bubble('Aïe aïe.', 760, 700, p(lt, 1.1, 1.4)); });
+    S2D.push(() => BUL(s, lt, [['Aïe.', 300, 600, .5], ['Aïe aïe.', 760, 700, 1.1]]));
   },
   hero(s, lt, t, d) { show('studio'); stage(); hideActors(); presser.visible = false; hero.children[0].scale.y = 1;
     // plans rapides : apparition 3/4 -> dessus matelassé -> côté en maille
@@ -384,33 +389,67 @@ const SC = {
       bubble('Tissu respirant · lavable', 540, 700, p(lt, a + s.voixDur * .55, a + s.voixDur * .55 + .4), { chip: true, bg: '#fff', ink: '#1C2F4F', size: 42 });
       if (lt > a + s.voixDur * .55) { o.save(); o.strokeStyle = 'rgba(255,255,255,.8)'; o.lineWidth = 8; o.lineCap = 'round'; for (let i = 0; i < 3; i++) { const y = 980 + i * 50, x0 = 240 + ((lt * 260 + i * 120) % 600); o.beginPath(); o.moveTo(x0, y); o.bezierCurveTo(x0 + 40, y - 20, x0 + 80, y + 20, x0 + 120, y); o.stroke(); } o.restore(); } });
   },
-  nuvlit(s, lt, t, d) { const wake = p(lt, d * .62, d * .8); show('room'); night(wake); hideActors(); sleeper.visible = false; sleeperB.visible = true; bedA.visible = false; bedB.visible = true;
+  nuvlit(s, lt, t, d) { const wake = s.nowake ? 0 : p(lt, d * .62, d * .8); show('room'); night(wake); hideActors(); sleeper.visible = false; sleeperB.visible = true; bedA.visible = false; bedB.visible = true;
     lieOn(sleeperB, bedB); setFace(sleeperB, wake > .5 ? 'joy' : 'sleep'); pose(sleeperB, wake > .8 ? 'stretch' : 'idle', t);
     win.material.color.set(wake > .5 ? 0x9fd8ff : 0x0e1733); win.material.emissive.set(wake > .5 ? 0x9fd8ff : 0x0e1733); moon.visible = wake < .5;
     camSet(120 + 2.2 - 3.9, 4.6, 3.2, 120 + 2.2, 1.5, -1.1);
     S2D.push(() => { if (wake < .3) { const z = (lt * 1.2) % 1; o.save(); o.globalAlpha = 1 - z; o.font = '600 90px PO'; o.fillStyle = '#fff'; o.strokeStyle = '#111'; o.lineWidth = 14; o.textAlign = 'center'; ['Z', 'z', 'Z'].forEach((c, i) => { const y = 760 - z * 220 - i * 70, x = 600 + i * 60 + 20 * Math.sin(lt * 3 + i); o.strokeText(c, x, y); o.fillText(c, x, y); }); o.restore(); }
-      if (wake > .6) bubble('En pleine forme !', 540, 560, p(lt, d * .7, d * .78), { size: 48 }); });
+      if (wake > .6 || s.bul) BUL(s, lt, [['En pleine forme !', 540, 560, d * .7, { size: 48 }]]); });
   },
   chef(s, lt, t, d) { show('town'); day(); hideActors(); walkTown(t);
-    chef.visible = true; const k = p(lt, .2, d - .2); chef.position.set(-2.6 + 4.4 * k, 0, .5); chef.rotation.y = Math.PI / 2; pose(chef, 'walk', t); setFace(chef, k > .45 && k < .6 ? 'surprise' : 'ouch');
+    town.add(chef); setClan(chef, PLAT); chef.visible = true; const k = p(lt, .2, d - .2); chef.position.set(-2.6 + 4.4 * k, 0, .5); chef.rotation.y = Math.PI / 2; pose(chef, 'walk', t); setFace(chef, k > .45 && k < .6 ? 'surprise' : 'ouch');
     camSet(0, 1.6, 6.5, 0, 1.4, 0);
-    S2D.push(() => { bubble('LE CHEF DES PLATS', 540, 520, p(lt, .1, .4), { chip: true, bg: '#C0392B', ink: '#fff', size: 46 }); if (k > .48) onoma('HOP !', 760, 760, p(k, .48, .55)); });
+    S2D.push(() => { bubble(s.chip || 'LE CHEF DES PLATS', 540, 520, p(lt, .1, .4), { chip: true, bg: '#C0392B', ink: '#fff', size: 46 }); if (k > .48) onoma('HOP !', 760, 760, p(k, .48, .55)); });
   },
   essai(s, lt, t, d) { show('room'); night(); hideActors(); sleeper.visible = false; bedA.visible = false; bedB.visible = true; sleeperB.visible = false;
-    room.add(chef); chef.visible = true; lieOn(chef, bedB); setFace(chef, 'sleep'); pose(chef, 'idle', t);
+    room.add(chef); setClan(chef, PLAT); chef.visible = true; lieOn(chef, bedB); const wk = s.wake ? p(lt, d * .55, d * .7) : 0; night(wk); setFace(chef, wk > .5 ? 'joy' : 'sleep'); pose(chef, wk > .8 ? 'stretch' : 'idle', t);
+    win.material.color.set(wk > .5 ? 0x9fd8ff : 0x0e1733); win.material.emissive.set(wk > .5 ? 0x9fd8ff : 0x0e1733); moon.visible = wk < .5;
     const k = eio(p(lt, 0, d)); camSet(120 + 2.2 - 4.4 + .8 * k, 5 - .5 * k, 3.6 - .8 * k, 120 + 2.2, 1.4, -1.1);
-    S2D.push(() => bubble('🌙 1 nuit', 540, 560, p(lt, .3, .6), { size: 60 }));
+    S2D.push(() => BUL(s, lt, [['🌙 1 nuit', 540, 560, .3, { size: 60 }]]));
   },
-  change(s, lt, t, d) { show('town'); day(); hideActors(); walkTown(t); town.add(chef); chef.visible = true; chef.rotation.set(0, 0, 0); chef.position.set(1.4, 0, 0);
-    const sw = lt > s.voixAt - s.start + s.voixDur * .55; setClan(chef, sw ? NUV : PLAT); setFace(chef, sw ? 'joy' : 'happy'); pose(chef, sw ? 'cheer' : 'idle', t);
+  change(s, lt, t, d) { show('town'); day(); hideActors(); walkTown(t); const C = s.who === 'plat' ? hPlat : chef; town.add(C); C.visible = true; C.rotation.set(0, 0, 0); C.position.set(1.4, 0, 0);
+    const sw = lt > s.voixAt - s.start + s.voixDur * .55; setClan(C, sw ? NUV : PLAT); setFace(C, sw ? 'joy' : 'happy'); pose(C, sw ? 'cheer' : 'idle', t);
     const ct = lt - (s.voixAt - s.start + s.voixDur * .55); confetti(240 * 0 + 1.4, 2, 0, sw ? ct : -1, 7);
     camSet(1.4, 2.1, 6.2, 1.4, 1.7, 0);
-    S2D.push(() => { if (sw) onoma('CHANGEMENT DE CLAN !', 540, 520, p(ct, 0, .25), '#E8B931', -.05); });
+    S2D.push(() => { if (sw) onoma(s.ono || 'CHANGEMENT DE CLAN !', 540, 520, p(ct, 0, .25), '#E8B931', -.05); });
   },
   fin(s, lt, t, d) { show('town'); day(); hideActors();
     crowd.forEach((c, i) => { c.visible = true; c.position.set(-3 + (i % 7) * 1, 0, -1 - Math.floor(i / 7) * 1.4); c.rotation.y = 0; pose(c, 'cheer', t, i); setFace(c, 'joy'); });
     town.add(chef); chef.visible = true; chef.rotation.set(0, 0, 0); setClan(chef, NUV); chef.position.set(0, 0, 1); pose(chef, 'cheer', t, 3); setFace(chef, 'joy');
-    confetti(0, 3, 0, lt, 10); const k = eo(p(lt, 0, d)); camSet(0, 3 + 1.5 * k, 9 + 2 * k, 0, 1.6, -1);
+    crowd.forEach(c => setClan(c, NUV)); if (s.conf !== false) confetti(0, 3, 0, lt, 10); S2D.push(() => BUL(s, lt, null)); const k = eo(p(lt, 0, d)); camSet(0, 3 + 1.5 * k, 9 + 2 * k, 0, 1.6, -1);
+  },
+  voisin(s, lt, t, d) { show('town'); day(); hideActors(); walkTown(t);
+    // un Nuvely tout sourire avance ; des Plats fatigués le regardent passer
+    hNuv.visible = true; hNuv.position.set(1.1, 0, -3 + 3.2 * p(lt, 0, d)); hNuv.rotation.y = 0; pose(hNuv, s.wave === false ? 'walk' : (lt > d * .5 ? 'wave' : 'walk'), t, 1); setFace(hNuv, 'joy');
+    if (s.nostiff) crowd.slice(0, 3).forEach((c, i) => { c.visible = true; setClan(c, NUV); c.position.set(-1.8 + i * .5, 0, -4 + i * 1.3 + 3 * p(lt, 0, d)); c.rotation.y = 0; pose(c, 'walk', t, i * 2); setFace(c, 'joy'); });
+    if (!s.nostiff) stiffs.forEach((c, i) => { c.visible = true; setFace(c, s.spy ? 'surprise' : 'ouch'); c.position.set(-1.3 - (i % 2) * .6, 0, 1.8 - i * 1.5); c.rotation.y = .7; pose(c, 'idle', t, i); c.userData.head.rotation.y = .3 * Math.sin(lt * 1.5 + i); });
+    const k = eo(p(lt, 0, d)); camSet(1.8 - .8 * k, 2.4, 9 - 1.2 * k, 0, 1.5, -1);
+    S2D.push(() => BUL(s, lt, []));
+  },
+  file(s, lt, t, d) { show('town'); day(); hideActors(); walkTown(t);
+    const q = [...stiffs, hPlat, ...crowd.slice(0, 6)];
+    q.forEach((c, i) => { c.visible = true; setClan(c, PLAT); const z = 3 - i * 1.05 + .05 * Math.sin(t * 3 + i); c.position.set(-1.6 + .25 * Math.sin(i * 2.3), 0, z); c.rotation.y = .15; pose(c, 'idle', t, i); setFace(c, i % 3 ? 'ouch' : 'surprise'); c.userData.head.rotation.z = .12 * Math.sin(t * 2 + i); });
+    const k = eio(p(lt, 0, d)); camSet(1.6 - .5 * k, 3.2 - .3 * k, 10.5 - 1.2 * k, -1.6, 1.2, -2.5);
+    S2D.push(() => BUL(s, lt, [['LA FILE', 540, 520, .2, { chip: true, bg: '#FF6B4A', ink: '#fff', size: 50 }]]));
+  },
+  course(s, lt, t, d) { show('town'); day(); hideActors();
+    const lead = -14 + 3.2 * lt, win = s.mode === 'chef';
+    const front = win ? [chef] : crowd.slice(0, 3), back = win ? crowd.slice(0, 3).concat(stiffs) : stiffs;
+    if (win) { town.add(chef); chef.rotation.set(0, 0, 0); setClan(chef, NUV); }
+    crowd.forEach(c => setClan(c, NUV)); stiffs.forEach(c => setClan(c, PLAT)); front.forEach((c, i) => { c.visible = true; c.position.set(win ? 0 : -1.6 + i * 1.6, 0, lead + (i % 2) * .6); c.rotation.y = 0; pose(c, 'walk', t * 1.7, i); setFace(c, 'joy'); });
+    back.forEach((c, i) => { c.visible = true; c.position.set(-1.8 + (i % 3) * 1.6, 0, lead - 3.5 - Math.floor(i / 3) * 1.4 - (win ? 0 : .3 * lt)); c.rotation.y = 0; pose(c, win && i < 3 ? 'walk' : 'stiff', t * (win && i < 3 ? 1.5 : 1), i); setFace(c, win && i < 3 ? 'surprise' : 'ouch'); });
+
+    camSet(3.2, 4.2, lead + 11.5, -.2, 1, lead - 3);
+    if (win) { const ct = lt - d * .55; confetti(0, 3, lead + .5, ct > 0 ? ct : -1, 8); }
+    S2D.push(() => { BUL(s, lt, []); if (s.ono) onoma(s.ono, 540, 560, p(lt, d * .5, d * .6), '#E8B931', -.06); });
+  },
+  maire(s, lt, t, d) { show('town'); day(); hideActors(); walkTown(t);
+    town.add(chef); chef.visible = true; chef.rotation.set(0, 0, 0); setClan(chef, s.ok ? NUV : PLAT); chef.position.set(0, 0, 1.2);
+    podium.visible = true; pose(chef, s.ok ? 'cheer' : 'wave', t); setFace(chef, s.ok ? 'joy' : (s.face || 'ouch'));
+    const k = eo(p(lt, 0, d)); camSet(.3, 2.9, 10 - 1.2 * k, 0, 1.8, 0);
+    if (s.ok) { const ct = lt - (s.voixAt - s.start + s.voixDur * .5); confetti(0, 3, 1, ct > 0 ? ct : -1, 8); }
+    S2D.push(() => { bubble(s.chip || 'LE MAIRE', 540, 500, p(lt, .1, .4), { chip: true, bg: '#C0392B', ink: '#fff', size: 48 }); BUL(s, lt, []);
+      if (s.stamp) { const a = s.voixAt - s.start + s.voixDur * (s.stampAt || .6); STAMP(s.stamp, s.ok ? '#2B8A3E' : '#E03131', p(lt, a, a + .25)); } });
   },
   prix(s, lt, t, d) { show('studio'); stage(); hideActors(); presser.visible = false;
     hero.scale.setScalar(1.45); hero.rotation.y = lt * .8; hero.position.set(0, 1.5 + .08 * Math.sin(t * 2), 0); hero.children[0].scale.y = 1;
@@ -419,10 +458,13 @@ const SC = {
   },
 };
 let S2D = [];
+function BUL(s, lt, def) { const L = s.bul !== undefined ? s.bul : def; (L || []).forEach(([tx, x, y, t0, op]) => bubble(tx, x, y, p(lt, t0, t0 + .3), op || {})); }
+function STAMP(txt, col, k) { if (k <= 0) return; const sc = 1 + 1.5 * (1 - eo(cl(k))); o.save(); o.translate(540, 700); o.rotate(-.12); o.scale(sc, sc); o.globalAlpha = cl(k * 2);
+  o.font = '600 130px PO'; const w = o.measureText(txt).width + 80; o.lineWidth = 16; o.strokeStyle = col; o.strokeRect(-w / 2, -105, w, 150); o.fillStyle = col; o.textAlign = 'center'; o.fillText(txt, 0, 18); o.restore(); }
 window.setup = async (tl) => { TL = tl; DUREE = tl[tl.length - 1].end; await document.fonts.ready; window.DUREE = DUREE; };
 window.frame = (t, q = .92) => {
   const i = TL.findIndex(x => t < x.end), s = TL[i < 0 ? TL.length - 1 : i], lt = t - s.start, d = s.end - s.start;
-  S2D = []; s.capY = s.prix ? 520 : 1330; SC[s.id](s, lt, t, d);
+  S2D = []; s.capY = s.prix ? 520 : 1330; SC[s.sc || s.id](s, lt, t, d);
   R.render(scene, cam);
   o.drawImage(R.domElement, 0, 0, W, H);
   // léger vignettage
