@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:PF;font-weight:600;src:url(../fonts/f3.ttf)}
+@font-face{font-family:PO;font-weight:600;src:url(../fonts/f6.ttf)}
+html,body{margin:0;background:#000}</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<script src="three.min.js"></script>
+<script>
+const load = s => new Promise(r => { const e = document.createElement('script'); e.src = s; e.onload = r; document.body.appendChild(e); });
+window.ready = (async () => { await document.fonts.load('600 40px PF'); await document.fonts.load('600 40px PO'); for (const s of (window.SCRIPTS || ['monde.js','persos.js','test_persos.js'])) await load(s); })();
+window.shot = (a) => { cam.position.set(a[0], a[1], a[2]); cam.lookAt(a[3], a[4], a[5]); heure(7, 2); R.render(scene, cam); return R.domElement.toDataURL('image/jpeg', .85); };
+</script></body></html>

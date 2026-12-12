@@ -1,0 +1,1 @@
+const ids = Object.keys(P); ids.forEach((id, i) => { const c = P[id]; c.g.position.set(-3.5 + i * 1, 0, 6); pose(c, i % 3 === 0 ? 'explique' : 'neutre', 1); expr(c, ['neutre', 'joie', 'choc', 'serieux'][i % 4], 1); parle(c, i % 2 ? .6 : 0); });

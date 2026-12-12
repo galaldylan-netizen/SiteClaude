@@ -1,0 +1,117 @@
+[
+ {
+  "id": "e1",
+  "sc": "aerien",
+  "who": "narr",
+  "voix": "Petitbourg. Sept heures deux.",
+  "tts": "fr-CH-FabriceNeural",
+  "cap": "*Petitbourg.* Sept heures deux."
+ },
+ {
+  "id": "e2",
+  "sc": "bernard",
+  "who": "narr",
+  "voix": "Bernard est arrivé à l'heure. Pour la première fois en vingt-trois ans.",
+  "tts": "fr-CH-FabriceNeural",
+  "cap": "Bernard est *à l'heure*. Première fois en *23 ans*."
+ },
+ {
+  "id": "e3",
+  "sc": "mireille",
+  "who": "mireille",
+  "voix": "Bernard ?! À l'heure ?!",
+  "tts": "fr-FR-YvetteNeural",
+  "cap": "*Bernard ?! À l'heure ?!*",
+  "debit": "+10%"
+ },
+ {
+  "id": "e4",
+  "sc": "maire_sort",
+  "who": "narr",
+  "voix": "Le maire convoque immédiatement un conseil extraordinaire.",
+  "tts": "fr-CH-FabriceNeural",
+  "cap": "Le maire convoque un *conseil extraordinaire*."
+ },
+ {
+  "id": "e5",
+  "sc": "conseil",
+  "who": "josiane",
+  "voix": "C'est un sosie.",
+  "tts": "fr-BE-CharlineNeural",
+  "cap": "C'est un *sosie*."
+ },
+ {
+  "id": "e6",
+  "sc": "conseil",
+  "who": "raymond",
+  "voix": "Il a voyagé dans le temps.",
+  "tts": "fr-BE-GerardNeural",
+  "cap": "Il a *voyagé dans le temps*."
+ },
+ {
+  "id": "e7",
+  "sc": "conseil_maire",
+  "who": "maire",
+  "voix": "Ou alors… il a bien dormi.",
+  "tts": "fr-FR-YvesNeural",
+  "cap": "Ou alors… il a *bien dormi*.",
+  "debit": "-5%"
+ },
+ {
+  "id": "e8",
+  "sc": "odette",
+  "who": "odette",
+  "voix": "Hier soir, je lui ai livré un colis.",
+  "tts": "fr-CH-ArianeNeural",
+  "cap": "Je lui ai livré *un colis*."
+ },
+ {
+  "id": "e9",
+  "sc": "colis",
+  "who": "narr",
+  "voix": "Dans le colis : un Nuvéli.",
+  "tts": "fr-CH-FabriceNeural",
+  "cap": "Dans le colis : un *Nuvely*."
+ },
+ {
+  "id": "e10",
+  "sc": "vote",
+  "who": "maire",
+  "voix": "Je propose qu'on en commande un pour chaque élu.",
+  "tts": "fr-FR-YvesNeural",
+  "cap": "Un pour *chaque élu*."
+ },
+ {
+  "id": "e11",
+  "sc": "vote_ok",
+  "who": "narr",
+  "voix": "Adopté à l'unanimité.",
+  "tts": "fr-CH-FabriceNeural",
+  "cap": "*Adopté à l'unanimité.*"
+ },
+ {
+  "id": "e12",
+  "sc": "lendemain",
+  "who": "narr",
+  "voix": "Le lendemain. Six heures quarante.",
+  "tts": "fr-CH-FabriceNeural",
+  "cap": "Le lendemain. *6 h 40*."
+ },
+ {
+  "id": "e13",
+  "sc": "dernier",
+  "who": "narr",
+  "voix": "Et Bernard… est arrivé dernier.",
+  "tts": "fr-CH-FabriceNeural",
+  "cap": "Et Bernard… est arrivé *dernier*."
+ },
+ {
+  "id": "e14",
+  "sc": "prix",
+  "who": "narr",
+  "voix": "Nuvéli. Trente-neuf quatre-vingt-dix. Le lien est en bio.",
+  "tts": "fr-CH-FabriceNeural",
+  "prix": true,
+  "capw": "*Nuvely.* *39,90.-* Le lien est en bio."
+ }
+]
