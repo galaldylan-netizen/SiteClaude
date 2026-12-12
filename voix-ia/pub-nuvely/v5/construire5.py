@@ -1,0 +1,49 @@
+"""Pub « deux clans » 3D : python3 construire5.py dossier_voix sortie.mp4 [t1,t2 aperçu]"""
+import json, sys, os, subprocess, wave
+import numpy as np
+D = os.path.dirname(os.path.abspath(__file__)); SR = 48000
+def timeline(script, voix):
+    du = json.load(open(f"{voix}/durees.json")); t, tl = 0.0, []
+    for i, s in enumerate(script, 1):
+        d = du[str(i)]["duree"]; lead = 0.15 if i > 1 else 0.3
+        seg = {**s, "start": round(t, 3), "voixAt": round(t + lead, 3), "voixDur": d, "end": round(t + lead + d + (2.6 if s.get("prix") else .3), 3)}
+        tl.append(seg); t = seg["end"]
+    return tl
+def load(f): return np.frombuffer(subprocess.check_output(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"]), np.float32)
+def audio(tl, voix, out):
+    n = int(tl[-1]["end"] * SR); v = np.zeros(n); fx = np.zeros(n); rng = np.random.default_rng(3)
+    def add(b, s, t, g=1.0):
+        i = int(t * SR); k = min(len(s), n - i)
+        if k > 0 and i >= 0: b[i:i + k] += g * s[:k]
+    def env(m, a, r): tt = np.arange(m) / SR; return np.minimum(tt / a, 1) * np.exp(-tt / r)
+    def swish():
+        m = int(.3 * SR); tt = np.arange(m) / SR; s = np.convolve(rng.standard_normal(m), np.ones(16) / 16, "same") * np.exp(-((tt - .12) / .06) ** 2); return .5 * s / np.abs(s).max()
+    def pop():
+        m = int(.12 * SR); tt = np.arange(m) / SR; f = 900 * np.exp(-tt * 25) + 300; return .4 * np.sin(2 * np.pi * np.cumsum(f) / SR) * env(m, .001, .03)
+    def ding(f0):
+        m = int(1 * SR); tt = np.arange(m) / SR; return .2 * sum(a * np.sin(2 * np.pi * f0 * k * tt) for k, a in ((1, 1), (2, .35))) * env(m, .003, .28)
+    def boing():
+        m = int(.35 * SR); tt = np.arange(m) / SR; f = 220 + 260 * np.sin(tt * 30) * np.exp(-tt * 8); return .35 * np.sin(2 * np.pi * np.cumsum(f) / SR) * env(m, .002, .12)
+    for j, s in enumerate(tl, 1):
+        add(v, load(f"{voix}/l{j}.wav"), s["voixAt"])
+        if j > 1: add(fx, swish(), s["start"] - .08, .8)
+        if s["id"] in ("clans", "chef", "creux", "mousse", "matin", "essai"): add(fx, pop(), s["start"] + .2)
+        if s["id"] == "reveils":
+            for f in (.42, .64, .86): add(fx, boing(), s["voixAt"] + s["voixDur"] * f - .15, .9)
+        if s["id"] in ("change",): add(fx, ding(1046), s["voixAt"] + s["voixDur"] * .55); add(fx, ding(1568), s["voixAt"] + s["voixDur"] * .55 + .1, .6)
+        if s["id"] == "hero": add(fx, ding(880), s["start"] + .5, .7)
+        if s.get("prix"): add(fx, ding(1046), s["start"] + 1.0, .8); add(fx, ding(1568), s["start"] + 1.1, .5)
+    v = v / np.abs(v).max() * .95
+    envv = np.convolve(np.abs(v), np.ones(SR // 20) / (SR // 20), "same")
+    mix = v + .35 * fx * (1 - .6 * np.clip(envv / (envv.max() * .1), 0, 1)); mix = mix / np.abs(mix).max() * .9
+    with wave.open(out, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.stack([mix, mix], 1) * 32767).astype(np.int16).tobytes())
+if __name__ == "__main__":
+    voix, out = sys.argv[1], sys.argv[2]
+    tl = timeline(json.load(open(f"{D}/script.json", encoding="utf-8")), voix)
+    json.dump({"tl": tl}, open(f"{out}.json", "w"), ensure_ascii=False); print(f"durée {tl[-1]['end']:.1f}s", flush=True)
+    subprocess.run(["node", f"{D}/rendre5.js", f"{out}.json", out] + sys.argv[3:4], check=True)
+    if len(sys.argv) < 4:
+        audio(tl, voix, f"{out}.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{out}.muet.mp4", "-i", f"{out}.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], check=True)
+        print("OK", out)

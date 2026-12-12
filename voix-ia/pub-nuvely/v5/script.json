@@ -1,0 +1,73 @@
+[
+ {
+  "id": "ville",
+  "voix": "Dans ma ville, il y a deux clans.",
+  "cap": "Dans ma ville, il y a *deux clans*."
+ },
+ {
+  "id": "clans",
+  "voix": "Les Plats… et les Nuvéli.",
+  "cap": "Les *Plats*… et les *Nuvely*."
+ },
+ {
+  "id": "platlit",
+  "voix": "Chez les Plats, on dort sur un oreiller tout plat.",
+  "cap": "Les Plats dorment sur un oreiller *tout plat*."
+ },
+ {
+  "id": "reveils",
+  "voix": "Résultat : ils se réveillent toute la nuit. À une heure. À trois heures. À cinq heures.",
+  "cap": "Ils se réveillent *toute la nuit*."
+ },
+ {
+  "id": "matin",
+  "voix": "Et le matin, ils marchent tous comme ça.",
+  "cap": "Le matin, ils marchent *tous comme ça*."
+ },
+ {
+  "id": "hero",
+  "voix": "Les Nuvéli, eux, dorment sur ça.",
+  "cap": "Les Nuvely, eux, dorment *sur ça*."
+ },
+ {
+  "id": "creux",
+  "voix": "Un creux pour la tête. Des ailes pour les bras. Douze centimètres pile.",
+  "cap": "Un *creux* pour la tête, des *ailes* pour les bras."
+ },
+ {
+  "id": "mousse",
+  "voix": "Une mousse à mémoire de forme, qui reprend sa forme chaque matin. Et un tissu respirant, qui passe en machine.",
+  "cap": "*Mémoire de forme*, tissu *respirant*."
+ },
+ {
+  "id": "nuvlit",
+  "voix": "Résultat : ils dorment d'une traite… et se lèvent en pleine forme.",
+  "cap": "Ils dorment *d'une traite*."
+ },
+ {
+  "id": "chef",
+  "voix": "Un jour, le chef des Plats a voulu comprendre. Il a traversé la ligne.",
+  "cap": "Le *chef des Plats* a traversé la ligne."
+ },
+ {
+  "id": "essai",
+  "voix": "Il a testé Nuvéli. Une seule nuit.",
+  "cap": "Il a testé. *Une seule nuit.*"
+ },
+ {
+  "id": "change",
+  "voix": "Le lendemain… il a changé de clan.",
+  "cap": "Le lendemain… il a *changé de clan*."
+ },
+ {
+  "id": "fin",
+  "voix": "Depuis, il n'y a plus qu'un seul clan.",
+  "cap": "Depuis, il n'y a plus qu'*un seul clan*."
+ },
+ {
+  "id": "prix",
+  "voix": "Nuvéli : trente-neuf quatre-vingt-dix au lieu de cinquante-neuf, et quatre-vingt-dix nuits pour l'essayer. Le lien est en bio !",
+  "cap": "*39,90.-* au lieu de 59,90.-",
+  "prix": true
+ }
+]
