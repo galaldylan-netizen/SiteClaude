@@ -39,11 +39,11 @@
   "unit": "nuits",
   "kicker": "ESSAI CHEZ TOI",
   "texte": "pour l'essayer *chez toi*.",
-  "voix": "Tu as nonante nuits pour l'essayer chez toi."
+  "voix": "Tu as quatre-vingt-dix nuits pour l'essayer chez toi."
  },
  {
   "type": "price",
   "texte": "Aujourd'hui",
-  "voix": "Aujourd'hui, trente-neuf francs nonante au lieu de cinquante-neuf. Livraison offerte. Le lien est en bio !"
+  "voix": "Aujourd'hui, trente-neuf quatre-vingt-dix au lieu de cinquante-neuf. Livraison offerte. Le lien est en bio !"
  }
 ]
