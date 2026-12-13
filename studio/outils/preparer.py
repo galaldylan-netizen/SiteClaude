@@ -120,6 +120,9 @@ def son(nom):
     if nom == "ronfle": d = 1.4; t = tt(d); return _n(_bruit(m(d), 80) * (1 + np.sin(2 * np.pi * 38 * t)) * np.sin(np.pi * t / d) ** 2, .3)
     if nom == "caisse": d = 1.0; t = tt(d); return .25 * (np.sin(2 * np.pi * 1760 * t) * _env(m(d), .001, .08) + np.sin(2 * np.pi * 2637 * t) * _env(m(d), .001, .4) * (t > .08))  # « ka-ching »
     if nom == "boom": d = 1.2; t = tt(d); return _n(_bruit(m(d), 50) * _env(m(d), .003, .35) + .7 * _fm(60 * np.exp(-t * 3) + 30) * _env(m(d), .002, .45), 1)
+    if nom == "scratch": d = .45; t = tt(d); return _n(_bruit(m(d), 4) * (.6 + .4 * np.sin(2 * np.pi * 9 * t)) * _env(m(d), .002, .25) + .5 * _fm(700 * np.abs(np.sin(2 * np.pi * 4.5 * t)) + 150) * _env(m(d), .002, .25), .55)  # disque rayé
+    if nom == "miaou": d = .7; t = tt(d); f0 = 520 + 380 * np.sin(np.pi * t / d) ** 1.5; return .22 * (_fm(f0) + .5 * _fm(2 * f0) + .25 * _fm(3 * f0)) * np.sin(np.pi * t / d) ** .6 * (1 + .3 * np.sin(2 * np.pi * 6 * t))  # miaou bâillé
+    if nom == "baille": d = 1.0; t = tt(d); f0 = 260 - 90 * t / d; return _n((_fm(f0) + .6 * _fm(2 * f0) + .3 * _bruit(m(d), 6)) * np.sin(np.pi * t / d) ** 1.2, .22)  # bâillement « haaa »
     raise ValueError("bruitage inconnu : " + nom)
 
 
@@ -140,6 +143,16 @@ def musique(style, duree):
             else: poser(.08 * _bruit(len(t), 3) * _env(len(t), .001, .05), tb)
             poser(.03 * rng.standard_normal(int(.04 * SR)) * _env(int(.04 * SR), .0005, .01), tb + b / 2)
         o += .004 * (rng.random(n) > .9993) * rng.standard_normal(n)  # craquements de vinyle
+    elif style == "danse":  # beat original type hip-hop / afro à 99 BPM, calé sur la danse
+        b = 60 / 99; basse = [55, 55, 65.4, 49]
+        for k in range(int(duree / b) + 1):
+            tb = k * b; t = np.arange(int(.5 * SR)) / SR; mes = (k // 4) % 4; tps = k % 4
+            if tps in (0, 2) or (tps == 3 and mes % 2): poser(.55 * np.sin(2 * np.pi * np.cumsum(140 * np.exp(-t * 28) + basse[mes]) / SR) * _env(len(t), .001, .28), tb + (b / 2 if tps == 3 else 0))  # 808
+            if tps in (1, 3): s_ = _bruit(int(.2 * SR), 2) * _env(int(.2 * SR), .001, .06); poser(.32 * s_, tb); poser(.18 * s_, tb + .012)  # clap
+            for h in range(4 if mes != 3 or tps != 3 else 8):  # charleston (roulement en fin de cycle)
+                pas = b / (4 if mes != 3 or tps != 3 else 8); hh = rng.standard_normal(int(.03 * SR)); hh = np.diff(hh, prepend=0) * _env(len(hh), .0003, .008); poser((.07 if h % 2 == 0 else .045) * hh, tb + h * pas)
+            if tps in (0, 2):  # petit gimmick de synthé (original)
+                f_ = [440, 523, 587, 659, 523, 440, 392, 440][(k // 2) % 8]; tl_ = np.arange(int(.22 * SR)) / SR; poser(.06 * np.sign(np.sin(2 * np.pi * f_ * tl_)) * _env(len(tl_), .003, .07), tb + b / 2)
     elif style in ("joyeux", "epique"):
         bpm = 112 if style == "joyeux" else 128; b = 60 / bpm; prog = [(262, 330, 392), (220, 262, 330), (175, 220, 262), (196, 247, 294)]
         for k in range(int(duree / b) + 1):

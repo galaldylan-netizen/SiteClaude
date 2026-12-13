@@ -22,7 +22,7 @@ export function repere(tl: Timeline) {
 export type Plan<W> = { de: number; a: number; nom: string; image: (w: W, lt: number, t: number, cam: T.PerspectiveCamera, d: number) => void; habillage?: (lt: number, t: number, d: number) => React.ReactNode; sansSousTitres?: (lt: number) => boolean };
 export const planA = <W,>(plans: Plan<W>[], t: number) => plans.find((p) => t >= p.de && t < p.a) || plans[plans.length - 1];
 
-export function Episode<W>({ id, construire, plans, global }: { id: string; construire: (s: T.Scene) => W; plans: (tl: Timeline) => Plan<W>[]; global?: (tl: Timeline, t: number) => React.ReactNode }) {
+export function Episode<W>({ id, construire, plans, global, propre }: { id: string; construire: (s: T.Scene) => W; plans: (tl: Timeline) => Plan<W>[]; global?: (tl: Timeline, t: number) => React.ReactNode; propre?: boolean }) {
   const pol = usePolices(); const [tl, setTl] = useState<Timeline | null>(null); const [h] = useState(() => delayRender('timeline'));
   useEffect(() => { chargerTimeline(id).then((x) => { setTl(x); continueRender(h); }); }, []);
   const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps;
@@ -30,7 +30,7 @@ export function Episode<W>({ id, construire, plans, global }: { id: string; cons
   if (!pol || !tl || !P) return <AbsoluteFill style={{ background: '#000' }} />;
   const pl = planA(P, t);
   return <AbsoluteFill style={{ background: '#000', overflow: 'hidden' }}>
-    <Monde3D construire={construire} image={(w, tt, cam) => { const q = planA(P, tt); q.image(w, tt - q.de, tt, cam, q.a - q.de); }} />
+    <Monde3D propre={propre} construire={construire} image={(w, tt, cam) => { const q = planA(P, tt); q.image(w, tt - q.de, tt, cam, q.a - q.de); }} />
     <AbsoluteFill>{pl.habillage?.(t - pl.de, t, pl.a - pl.de)}</AbsoluteFill>
     <AbsoluteFill>{global?.(tl, t)}</AbsoluteFill>
     {!pl.sansSousTitres?.(t - pl.de) && <SousTitres tl={tl} t={t} />}

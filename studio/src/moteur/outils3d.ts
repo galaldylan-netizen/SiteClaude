@@ -15,7 +15,9 @@ export const L3 = (a: number[], b: number[], k: number) => a.map((v, i) => v + (
 // Personnages : ombrage « cel » à 3 paliers (look anime).
 export const GRAD = (() => { const d = new Uint8Array([95, 178, 255]); const t = new T.DataTexture(d, 3, 1, T.RedFormat); t.minFilter = t.magFilter = T.NearestFilter; t.needsUpdate = true; return t; })();
 const cacheM = new Map<string, T.Material>();
-export const toon = (c: number, o: any = {}) => { const k = 't' + c + JSON.stringify(o, (kk, v) => (v && v.isTexture ? v.uuid : v)); if (!cacheM.has(k)) cacheM.set(k, new T.MeshToonMaterial({ color: c, gradientMap: GRAD, ...o })); return cacheM.get(k) as T.MeshToonMaterial; };
+// style « propre » (références de Dylan) : matières lisses au lieu du cel-shading, pas de contours encrés
+export const STYLE = { propre: false };
+export const toon = (c: number, o: any = {}) => { if (STYLE.propre) return mat(c, { roughness: .6, ...o }); const k = 't' + c + JSON.stringify(o, (kk, v) => (v && v.isTexture ? v.uuid : v)); if (!cacheM.has(k)) cacheM.set(k, new T.MeshToonMaterial({ color: c, gradientMap: GRAD, ...o })); return cacheM.get(k) as T.MeshToonMaterial; };
 // Décor : matière mate de maquette (plâtre peint, bois, terre cuite).
 export const mat = (c: number, o: any = {}) => { const k = 'm' + c + JSON.stringify(o, (kk, v) => (v && v.isTexture ? v.uuid : v)); if (!cacheM.has(k)) cacheM.set(k, new T.MeshStandardMaterial({ color: c, roughness: .85, metalness: 0, ...o })); return cacheM.get(k) as T.MeshStandardMaterial; };
 
@@ -26,7 +28,7 @@ export function contourMat(w: number, col = 0x2a1c18) { const k = w + '_' + col;
   m.onBeforeCompile = (sh) => { sh.uniforms.uW = { value: w }; sh.vertexShader = 'uniform float uW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed += normalize(normal) * uW;'); };
   cacheC.set(k, m); return m; }
 export let EPAISSEUR = 1; export const setEpaisseur = (k: number) => { EPAISSEUR = k; };
-export function encre(mesh: T.Mesh, w = .02) { const o = new T.Mesh(mesh.geometry, contourMat(w * EPAISSEUR)); o.castShadow = false; mesh.add(o); return mesh; }
+export function encre(mesh: T.Mesh, w = .02) { if (STYLE.propre) return mesh; const o = new T.Mesh(mesh.geometry, contourMat(w * EPAISSEUR)); o.castShadow = false; mesh.add(o); return mesh; }
 
 // ---------- primitives ----------
 export function mk(geo: T.BufferGeometry, m: T.Material, x = 0, y = 0, z = 0, par?: T.Object3D, w = 0) {

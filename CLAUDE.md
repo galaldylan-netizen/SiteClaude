@@ -43,6 +43,10 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
 - Pièges : objets enfants de la chambre = coordonnées LOCALES (chambre décalée à x = 300) ; cadre vertical = champ horizontal étroit (≈ 32°), viser les personnages.
 - « Profondeur de champ macro » du brief ≠ règle « jamais de flou » : on garde zéro flou (profondeur par lumière + brume lointaine). À confirmer avec Dylan.
 - Épisode 1 « Soirée anime » (`ep01`, 38,7 s) : Kaï regarde des anime le soir, n'arrive pas à se caler sur son coussin plat, Inès et M. Albert lui conseillent le Nuvely.
+- **Style « blocs propres »** (références TikTok de Dylan, 13/12/2026) : avatars en blocs arrondis + visage décalque (`personnages/avatar.ts`, `castingBlocs.ts`), chats fatigués, rendu `Episode propre` (AO + bloom léger + ACES, sans contour, `STYLE.propre = true`). Hook en bandeaux jaunes.
+- Danse par capture de mouvement : `outils/pose.py` (MediaPipe, venv pose-env) → `outils/retarget.py` → `public/danses/danse1.json` (590 images à 30 i/s), appliquée avec `danse(c, D, image)`.
+- Musique : beat ORIGINAL `danse` (99 BPM) dans preparer.py. La chanson de la vidéo de référence est sous droits : ne pas l'intégrer ; Dylan peut ajouter le son tendance dans TikTok (bibliothèque musicale commerciale).
+- Pub « Tout le monde est fatigué » (`ep02`, 29,6 s) : Kaï danse 3,4 s → toute la ville fatiguée, même les chats → sauf Kaï → Nuvely → toute la ville danse.
 - En pause : 3 pubs comparatives dans la ville (`shonen/pub_voisins.js`, `pub_bus.js`, `pub_test.js` à écrire) — à reprendre, éventuellement dans le studio.
 
 ## Projets vidéo

@@ -186,6 +186,18 @@ export function creerVille(par: T.Object3D) {
   { const p = new T.Group(); p.position.set(-14.2, 0, 15.2); g.add(p); cyl(.05, .05, 2.6, mat(0x9a9a9a), 0, 1.3, 0, p, 8);
     const pl = new T.Mesh(new T.PlaneGeometry(1.8, .5), new T.MeshBasicMaterial({ map: panneau('Place de la Fontaine', '#2f5fa0', '#ffffff', 1024, 260, '900 1px MS', '#ffffff'), side: T.DoubleSide })); pl.position.set(0, 2.5, 0); pl.rotation.y = Math.PI / 4; p.add(pl);
     const pp = new T.Mesh(new T.CircleGeometry(.4, 24), new T.MeshBasicMaterial({ map: canvasTex(128, 128, (c) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(64, 64, 62, 0, 7); c.fill(); c.lineWidth = 14; c.strokeStyle = '#d83a3a'; c.stroke(); c.fillStyle = '#222'; c.font = '900 52px MS'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('30', 64, 68); }), side: T.DoubleSide })); pp.position.set(0, 1.9, 0); pp.rotation.y = Math.PI / 4; p.add(pp); }
+  // guirlandes de fanions + guirlandes lumineuses au-dessus de la place
+  const fan = (a, b, n, creux, cols) => { const gg = new T.Group(); g.add(gg); const A = new T.Vector3(...a), B = new T.Vector3(...b); const pts = [];
+    for (let i = 0; i <= 40; i++) { const k = i / 40, p = A.clone().lerp(B, k); p.y -= Math.sin(Math.PI * k) * creux; pts.push(p); }
+    const fil = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 60, .02, 4), mat(0x3a3a3a)); gg.add(fil);
+    for (let i = 1; i < n; i++) { const k = i / n, p = A.clone().lerp(B, k); p.y -= Math.sin(Math.PI * k) * creux; const sh = new T.Shape(); sh.moveTo(-.22, 0); sh.lineTo(.22, 0); sh.lineTo(0, -.5);
+      const f = new T.Mesh(new T.ShapeGeometry(sh), mat(cols[i % cols.length], { side: T.DoubleSide, roughness: .7 })); f.position.copy(p); f.lookAt(p.clone().add(new T.Vector3(-(B.z - A.z), 0, B.x - A.x))); f.castShadow = true; gg.add(f); } return gg; };
+  const FAN = [0xe8433a, 0xffc93c, 0x3aa0e8, 0x4fc36b, 0xff8a3c, 0xf6efe0];
+  fan([-14.5, 7.5, -15.5], [14.5, 7.5, -15.5], 26, 1.4, FAN); fan([-15.5, 6.5, -6], [15.5, 6.5, 4], 28, 1.6, FAN); fan([-15.5, 6.5, 4], [15.5, 6.5, -6], 28, 1.6, FAN.slice().reverse());
+  V.ampoules = []; { const A = new T.Vector3(-15.5, 5.6, 9), B = new T.Vector3(15.5, 5.6, 9); for (let i = 0; i <= 30; i++) { const k = i / 30, p = A.clone().lerp(B, k); p.y -= Math.sin(Math.PI * k) * 1.2;
+    const am = new T.Mesh(new T.SphereGeometry(.09, 8, 6), mat(0xfff1c0, { emissive: 0xffc46a, emissiveIntensity: .3 })); am.position.copy(p); g.add(am); V.lampes.push(am); } }
+  // podium rond rouge au centre-sud de la place (scène de danse, comme dans les références)
+  { const pd = cyl(2.6, 2.6, .12, mat(0xd8402f, { roughness: .5 }), -4.5, .06, 7, g, 48); cyl(1.4, 1.4, .125, mat(0xf2c14e, { roughness: .5 }), -4.5, .065, 7, g, 40); }
   V.animer = (t) => V.animes.forEach(a => a.userData.animer && a.userData.animer(t));
   V.heure = (h, m) => V.mairie.userData.heure(h, m);
   return V;

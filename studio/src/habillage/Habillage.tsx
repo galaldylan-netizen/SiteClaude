@@ -20,9 +20,9 @@ export const SousTitres: React.FC<{ tl: Timeline; t: number; y?: number }> = ({ 
     <span style={{ fontFamily: 'MS', fontWeight: 900, fontSize: taille, color: JAUNE, letterSpacing: 1, ...contour(26), lineHeight: '140px' }}>{txt}</span></div>;
 };
 
-// Hook natif TikTok : bandeaux blancs en haut, apparition échelonnée.
+// Hook natif TikTok : bandeaux jaunes (règle Dylan : tout le texte en jaune) en haut, apparition échelonnée.
 export const Hook: React.FC<{ lignes: string[]; k: number; y?: number }> = ({ lignes, k, y = 250 }) => k <= 0 ? null : <div style={{ position: 'absolute', top: y, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
-  {lignes.map((l, i) => { const kk = back(cl(k * 1.6 - i * .25)); return <div key={i} style={{ transform: `scale(${kk})`, background: '#fff', borderRadius: 20, padding: '10px 30px', fontFamily: 'MS', fontWeight: 900, fontSize: 60, color: '#111' }}>{l}</div>; })}</div>;
+  {lignes.map((l, i) => { const kk = back(cl(k * 1.6 - i * .25)); return <div key={i} style={{ transform: `scale(${kk})`, background: JAUNE, border: '7px solid #000', borderRadius: 22, padding: '10px 32px', fontFamily: 'MS', fontWeight: 900, fontSize: 64, color: '#000' }}>{l}</div>; })}</div>;
 
 // Onomatopée manga (Bangers) : jaillit, vibre, s'efface.
 export const Ono: React.FC<{ txt: string; x: number; y: number; k: number; taille?: number; col?: string; rot?: number }> = ({ txt, x, y, k, taille = 200, col = JAUNE, rot = -8 }) => {
