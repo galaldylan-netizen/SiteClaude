@@ -30,6 +30,6 @@ const image = (w: any, t: number, cam: T.PerspectiveCamera) => { const { A, V, L
   const sh = (k) => Math.sin(t * 1.7) * k + Math.sin(t * 2.9 + 1) * k * .6;
   if (t < 1.7) { const k = eo(p(t, 0, 1.7)); camSet(cam, SX + 2.6 - k * 2.2 + sh(.03), .6 + k * .4, SZ + 7.5 - k * 2.6, SX, 1.4, SZ, 48); }
   else if (t < 3.4) { const a = -1 + (t - 1.7) * .9; camSet(cam, SX + Math.sin(a) * 4.6, 1.7 + sh(.03), SZ + Math.cos(a) * 4.6, SX, hy - .6, SZ, 42); }
-  else if (t < 5.2) { const k = eio(p(t, 3.4, 5.2)); camSet(cam, SX - .4 + sh(.02), Math.min(.5, hy - .6), SZ + 4.4 - k * .5, SX, hy - .3, SZ, 48); }
+  else if (t < 5.2) { const k = eio(p(t, 3.4, 5.2)); camSet(cam, SX - .4 + sh(.02), Math.max(.75, Math.min(1.1, hy - .5)), SZ + 4.4 - k * .5, SX, Math.max(.7, hy - .3), SZ, 48); }
   else { const k = eio(p(t, 5.2, 7.5)); camSet(cam, SX + 1 - k * 1, 1.6 + k * 5, SZ + 6 + k * 4, SX, 1.3 + k * .3, SZ, 44); } };
 export const TestLion: React.FC = () => <AbsoluteFill style={{ background: '#0e1638' }}><Monde3D propre construire={construire} image={image} /><Audio src={staticFile('tests/lion.wav')} /></AbsoluteFill>;
