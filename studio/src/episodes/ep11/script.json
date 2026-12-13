@@ -1,0 +1,174 @@
+{
+ "id": "ep11",
+ "titre": "Le géant voleur d'oreiller",
+ "fps": 30,
+ "debut": 0.3,
+ "voix": {
+  "capitaine": {
+   "edge": "fr-FR-HenriNeural",
+   "debit": "-4%",
+   "pitch": "-8Hz"
+  },
+  "savante": {
+   "edge": "fr-BE-CharlineNeural",
+   "debit": "+10%",
+   "pitch": "+6Hz"
+  }
+ },
+ "repliques": [
+  {
+   "id": "r0",
+   "qui": "kai",
+   "texte": "Rends-moi mon oreiller !",
+   "cri": true,
+   "pause": 0,
+   "sous": "Rends-moi *mon oreiller !*"
+  },
+  {
+   "id": "r1",
+   "qui": "narrateur",
+   "texte": "Ce matin, un géant a passé le mur. Il n'a mangé personne. Il a volé un oreiller.",
+   "pause": 0.1
+  },
+  {
+   "id": "r2",
+   "qui": "savante",
+   "texte": "Fascinant ! Il ne mange pas les gens… il renifle leurs lits !",
+   "cri": true,
+   "pause": 0.1
+  },
+  {
+   "id": "r3",
+   "qui": "capitaine",
+   "texte": "Soldats. On récupère l'oreiller. Et vous nettoierez après.",
+   "pause": 0.1
+  },
+  {
+   "id": "r4",
+   "qui": "narrateur",
+   "texte": "Les canons tirent. Il bâille.",
+   "pause": 0.1
+  },
+  {
+   "id": "r5",
+   "qui": "kai",
+   "texte": "Je vais le chercher moi-même !",
+   "cri": true,
+   "pause": 0.1
+  },
+  {
+   "id": "r6",
+   "qui": "narrateur",
+   "texte": "Trop tard. Le géant se couche, la tête sur l'oreiller…",
+   "pause": 0.1
+  },
+  {
+   "id": "r7",
+   "qui": "narrateur",
+   "texte": "Forme papillon. Dessus matelassé. Côtés en maille.",
+   "pause": 0.1
+  },
+  {
+   "id": "r8",
+   "qui": "narrateur",
+   "texte": "Il s'endort en une seconde. Le capitaine, qui ne dort jamais, l'essaie aussi.",
+   "pause": 0.1
+  },
+  {
+   "id": "r9",
+   "qui": "capitaine",
+   "texte": "J'ai bien dormi… C'était quoi, ce truc ?",
+   "pause": 0.5,
+   "debit": "-6%"
+  },
+  {
+   "id": "r10",
+   "qui": "kai",
+   "texte": "Nuvely. Trente-neuf quatre-vingt-dix. Le lien est dans la bio.",
+   "pause": 0.15,
+   "sous": "*Nuvely.* 39,90.- Le lien est dans la bio."
+  }
+ ],
+ "sons": [
+  {
+   "a": "r0-0.2",
+   "son": "whoosh",
+   "gain": 0.8
+  },
+  {
+   "a": "r0>",
+   "son": "impact",
+   "gain": 0.6
+  },
+  {
+   "a": "r1+1.8",
+   "son": "boom",
+   "gain": 0.6
+  },
+  {
+   "a": "r2",
+   "son": "tilt",
+   "gain": 0.5
+  },
+  {
+   "a": "r2+1.4",
+   "son": "froisse",
+   "gain": 0.7
+  },
+  {
+   "a": "r3>",
+   "son": "clic",
+   "gain": 0.6
+  },
+  {
+   "a": "r4",
+   "son": "boom",
+   "gain": 1
+  },
+  {
+   "a": "r4+0.4",
+   "son": "boom",
+   "gain": 0.8
+  },
+  {
+   "a": "r4+1.0",
+   "son": "baille",
+   "gain": 1
+  },
+  {
+   "a": "r5",
+   "son": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "a": "r6+1.4",
+   "son": "boing",
+   "gain": 0.7
+  },
+  {
+   "a": "r7",
+   "son": "scintille",
+   "gain": 0.7
+  },
+  {
+   "a": "r8+0.3",
+   "son": "ronfle",
+   "gain": 0.9
+  },
+  {
+   "a": "r8+3.0",
+   "son": "chute",
+   "gain": 0.6
+  },
+  {
+   "a": "r9-0.2",
+   "son": "ding",
+   "gain": 0.6
+  },
+  {
+   "a": "r10+2.2",
+   "son": "caisse",
+   "gain": 1
+  }
+ ]
+}

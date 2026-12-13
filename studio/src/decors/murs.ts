@@ -20,16 +20,16 @@ export const RM = 70, HM = 22; // rayon et hauteur du rempart
 
 // ---------- textures ----------
 const TX: any = {};
-function texPierre() { return TX.p || (TX.p = canvasTex(512, 512, (g) => { g.fillStyle = '#b8ad98'; g.fillRect(0, 0, 512, 512); for (let r = 0; r < 8; r++) for (let c = 0; c < 6; c++) { const x = c * 86 + (r % 2) * 43, y = r * 64;
+export function texPierre() { return TX.p || (TX.p = canvasTex(512, 512, (g) => { g.fillStyle = '#b8ad98'; g.fillRect(0, 0, 512, 512); for (let r = 0; r < 8; r++) for (let c = 0; c < 6; c++) { const x = c * 86 + (r % 2) * 43, y = r * 64;
   g.fillStyle = ['#c4b9a4', '#aca18c', '#bab09a', '#a49884'][(r * 7 + c * 3) % 4]; g.fillRect(x + 3, y + 3, 80, 58); g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(x + 3, y + 50, 80, 11); } g.strokeStyle = '#6a604e'; g.lineWidth = 4;
   for (let r = 0; r <= 8; r++) { g.beginPath(); g.moveTo(0, r * 64); g.lineTo(512, r * 64); g.stroke(); for (let c = 0; c <= 6; c++) { const x = c * 86 + (r % 2) * 43; g.beginPath(); g.moveTo(x, r * 64); g.lineTo(x, r * 64 + 64); g.stroke(); } }
   for (let i = 0; i < 30; i++) { g.strokeStyle = 'rgba(70,60,45,.35)'; g.lineWidth = 2; const x = rnd(i) * 512, y = rnd(i * 3) * 512; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 12, y + 18); g.lineTo(x + 6, y + 30); g.stroke(); } })); }
-function texPaves() { return TX.v || (TX.v = canvasTex(512, 512, (g) => { g.fillStyle = '#8a8070'; g.fillRect(0, 0, 512, 512); for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) { g.fillStyle = ['#a89c88', '#9a8e7a', '#b2a690'][(r + c * 2) % 3];
+export function texPaves() { return TX.v || (TX.v = canvasTex(512, 512, (g) => { g.fillStyle = '#8a8070'; g.fillRect(0, 0, 512, 512); for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) { g.fillStyle = ['#a89c88', '#9a8e7a', '#b2a690'][(r + c * 2) % 3];
   g.beginPath(); g.ellipse(c * 32 + 16 + (r % 2) * 8, r * 32 + 16, 13, 12, 0, 0, 6.3); g.fill(); } })); }
-function texColombage(fond, k) { const key = 'c' + fond + k; return TX[key] || (TX[key] = canvasTex(256, 256, (g) => { g.fillStyle = fond; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#5a3a22'; g.lineWidth = 12;
+export function texColombage(fond, k) { const key = 'c' + fond + k; return TX[key] || (TX[key] = canvasTex(256, 256, (g) => { g.fillStyle = fond; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#5a3a22'; g.lineWidth = 12;
   g.strokeRect(6, 6, 244, 244); g.beginPath(); g.moveTo(128, 0); g.lineTo(128, 256); g.moveTo(0, 128); g.lineTo(256, 128); g.stroke(); g.lineWidth = 9; g.beginPath();
   if (k % 2) { g.moveTo(6, 128); g.lineTo(128, 6); g.moveTo(128, 6); g.lineTo(250, 128); } else { g.moveTo(6, 250); g.lineTo(128, 128); g.lineTo(250, 250); } g.stroke(); })); }
-function texTuiles(c) { const key = 't' + c; return TX[key] || (TX[key] = canvasTex(256, 256, (g) => { g.fillStyle = c; g.fillRect(0, 0, 256, 256); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 3;
+export function texTuiles(c) { const key = 't' + c; return TX[key] || (TX[key] = canvasTex(256, 256, (g) => { g.fillStyle = c; g.fillRect(0, 0, 256, 256); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 3;
   for (let r = 0; r < 10; r++) { g.beginPath(); g.moveTo(0, r * 26); g.lineTo(256, r * 26); g.stroke(); for (let c2 = 0; c2 < 9; c2++) { g.beginPath(); g.arc(c2 * 30 + (r % 2) * 15, r * 26 + 13, 13, 0, Math.PI); g.stroke(); } } })); }
 // emblème ORIGINAL de la garde : bouclier, deux épées croisées et un arbre
 let EMB; export function texEmblemeGarde() { return EMB || (EMB = canvasTex(256, 384, (g) => { g.fillStyle = '#2f6a46'; g.fillRect(0, 0, 256, 384); g.fillStyle = '#e8d8a0'; g.fillRect(0, 0, 256, 18); g.fillRect(0, 366, 256, 18);

@@ -59,6 +59,9 @@ export function castingGenre(par, genre) {
     C.kai = A({ ...KAI, ...SOL, lames: true });
     C.ines = A({ peauHex: 0xffd9bd, irisHex: 0x2f9f6a, cheveux: 'carre', cheveuxHex: 0x2a1a14, joues: true, ...SOL, lames: true });
     C.albert = A({ peauHex: 0xecc2a0, irisHex: 0x5a3a1a, cheveux: 'chauve', cheveuxHex: 0xd8d8d8, sourcilsHex: 0xb0b0b0, lunettes: true, moustache: 0xd0d0d0, ...SOL });
+    // capitaine : petit, impassible, cheveux noirs courts, foulard blanc, maniaque de propreté ; scientifique : queue de cheval, lunettes, passionnée par les géants
+    C.capitaine = A({ peauHex: 0xf2d2b8, irisHex: 0x5a6a7a, cheveux: 'court', cheveuxHex: 0x15151a, sourcilsHex: 0x15151a, ...SOL, echarpe: 0xf6f6f2, lames: true, taille: .86 });
+    C.savante = A({ peauHex: 0xf6d6bc, irisHex: 0x6a4a2a, cheveux: 'queue', cheveuxHex: 0x5a3020, sourcilsHex: 0x4a2818, lunettes: true, joues: true, ...SOL });
     C.geant = A({ peauHex: 0xe8a888, irisHex: 0x3a2a1a, haut: 0xe0a080, bas: 0x6a4a3a, chaussures: 0xe0a080, cheveux: 'court', cheveuxHex: 0x3a2418, taille: 13 });
   }
   if (genre === 'ninja') { // tenue de ninja orange à épaules sombres + bandeau à plaque ; ninjas masqués en long manteau noir à nuées rouges (emblème ORIGINAL)
