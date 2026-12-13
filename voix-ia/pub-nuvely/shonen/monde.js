@@ -70,7 +70,7 @@ const dojo = new T.Group(); dojo.position.set(0, 0, -17); scene.add(dojo);
     const gg = new T.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false }); gg.translate(0, 0, -d / 2); return mk(gg, TM(0x2f4fbf), 0, y, 0, dojo, .06); };
   toit(6, 18, 10.5, 2.6); box(10, 2.4, 5, TM(0xfff3dc), 0, 9.6, 0, dojo, .05); toit(10.8, 12, 7, 2.2);
   sph(.5, TM(PAL.jaune), 0, 13.2, 0, dojo, 14, .04);
-  const pan = new T.Mesh(new T.PlaneGeometry(6, 1.5), new T.MeshBasicMaterial({ map: ENS('DOJO DE PETITBOURG', '#ffd23f', '#e8323c', 1024, 256) })); pan.position.set(0, 5.1, 4.25); dojo.add(pan);
+  const pan = new T.Mesh(new T.PlaneGeometry(6, 1.5), new T.MeshBasicMaterial({ map: ENS('DOJO', '#ffd23f', '#e8323c', 1024, 256) })); pan.position.set(0, 5.1, 4.25); dojo.add(pan);
   for (const x of [-5, 5]) { box(2.4, 3.2, .1, TM(0xfffbe8), x, 2.3, 4.05, dojo, .03); for (let k = 1; k < 3; k++) box(.06, 3.2, .12, TM(PAL.boisF), x - 1.2 + k * .8, 2.3, 4.08, dojo, 0); }
   box(3, 3.6, .1, TM(PAL.boisF), 0, 2.4, 4.05, dojo, .03); }
 // maisons colorées autour de la place
@@ -84,7 +84,7 @@ function maison(x, z, ry, col, toitCol, h = 5) { const g = new T.Group(); g.posi
   .forEach(a => maison(...a));
 // bannière d'entrée
 { const g = new T.Group(); g.position.set(0, 0, 13); scene.add(g); for (const x of [-4, 4]) cyl(.25, .3, 6, TM(PAL.rouge), x, 3, 0, g, 12, .04); box(9.4, .5, .5, TM(PAL.rouge), 0, 5.9, 0, g, .04);
-  const b = new T.Mesh(new T.PlaneGeometry(7, 1.6), new T.MeshBasicMaterial({ map: ENS('PETITBOURG', '#fdfcf7', '#2f6fe0', 1024, 240), side: T.DoubleSide })); b.position.set(0, 4.8, .3); g.add(b); }
+  const b = new T.Mesh(new T.PlaneGeometry(7, 1.6), new T.MeshBasicMaterial({ map: ENS('BIENVENUE', '#fdfcf7', '#2f6fe0', 1024, 240), side: T.DoubleSide })); b.position.set(0, 4.8, .3); g.add(b); }
 // rochers épars + petits arbres ronds
 function arbre(x, z, s = 1) { cyl(.25 * s, .35 * s, 2.2 * s, TM(PAL.bois), x, 1.1 * s, z, null, 10, .04); sph(1.5 * s, TM(PAL.herbe2), x, 3 * s, z, null, 16, .06); sph(1.1 * s, TM(PAL.herbe), x + .7 * s, 3.6 * s, z + .3 * s, null, 14, .05); }
 [[-20, -14, 1.1], [20, -15, 1], [-22, 8, .9], [22, 9, 1.2], [-9, 24, .8], [10, 26, 1]].forEach(a => arbre(...a));

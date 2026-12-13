@@ -22,7 +22,7 @@ function auLit() { // Kaï couché, tête sur le Nuvely
 const SC = {
   // HOOK : coup de poing → impact frame → Kaï traverse le rocher → à genoux, épuisé
   coup(s, lt, t, d) {
-    S2D.push(() => hook(['Le plus fort de Petitbourg…', 'a un énorme problème'], p(lt, .05, .5) * (1 - p(lt, 3.3, 3.5))));
+    S2D.push(() => hook(['Le plus fort de la ville…', 'a un énorme problème'], p(lt, .05, .5) * (1 - p(lt, 3.3, 3.5))));
     if (lt < .42) { // gros plan Brutus qui frappe vers nous
       place(B, ...[BP[0], BP[2]], RY_B, BP[1]); place(K, KP[0], KP[2], RY_K, KP[1]); poseMix(B, 'garde', 'coup', eio(p(lt, .05, .36)), t); pose(K, 'garde', t); setFace(B, 'colere', 'grand'); auraSet(B, .9, t);
       const h = tete(B); const k = p(lt, 0, .42); camSet(h.x - 1.6 + k * .3, h.y - .55, h.z - 2.1 + k * .5, h.x - .1, h.y - .3, h.z, 40); secousse(.4 * p(lt, .25, .42));
@@ -116,7 +116,7 @@ const SC = {
   prix(s, lt, t, d) {
     s.capY = 330; place(K, -1.6, -1.8, .5, .9); pose(K, 'pouce', t); setFace(K, 'joie'); auraSet(K, .5, t);
     NUV.visible = true; const f = Math.sin(t * 2) * .05; NUV.position.set(.35, 1.75 + f, 1.0); NUV.rotation.set(.55, -.35 + Math.sin(t * .8) * .25, 0);
-    camSet(.35, 2.05, 3.9 - p(lt, 0, d) * .3, .35, 1.74, 1.0, 34);
+    camSet(.35, 2.0, 3.0 - p(lt, 0, d) * .25, .35, 1.72, 1.0, 34);
     S2D.push(() => { eclats(540, 760, (lt * .5) % 1, 9, 420, Math.floor(lt * .5) * 7); priceCard(lt); });
   },
 };

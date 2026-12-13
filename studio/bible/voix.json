@@ -1,0 +1,6 @@
+{
+ "narrateur": {"edge": "fr-CH-FabriceNeural", "debit": "+6%", "say": "Thomas", "say_debit": 185},
+ "kai": {"edge": "fr-FR-RemyMultilingualNeural", "debit": "+8%", "pitch": "+12Hz", "say": "Thomas", "say_debit": 200},
+ "ines": {"edge": "fr-CH-ArianeNeural", "debit": "+6%", "say": "Amélie", "say_debit": 195},
+ "albert": {"edge": "fr-BE-GerardNeural", "debit": "+0%", "pitch": "-4Hz", "say": "Jacques", "say_debit": 175}
+}

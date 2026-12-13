@@ -1,0 +1,11 @@
+import { Composition } from 'remotion';
+import { Fumee } from './compositions/Fumee';
+import { TestVille } from './compositions/TestVille';
+import { Ep01 } from './episodes/ep01/Ep01';
+import { metaEpisode } from './moteur/episode';
+const V = { fps: 30, width: 1080, height: 1920 };
+export const Racine: React.FC = () => <>
+  <Composition id="Fumee" component={Fumee} durationInFrames={30} {...V} />
+  <Composition id="TestVille" component={TestVille} durationInFrames={240} {...V} />
+  <Composition id="Ep01" component={Ep01} durationInFrames={900} {...V} calculateMetadata={metaEpisode('ep01')} />
+</>;

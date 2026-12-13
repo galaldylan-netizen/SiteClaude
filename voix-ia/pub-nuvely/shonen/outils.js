@@ -12,9 +12,9 @@ function caption(s, t) {
   const fr = Math.min(.9999, Math.max(0, el / tot)), totc = ws.reduce((a, [w]) => a + w.length + 1, 0);
   let acc = 0, idx = ws.length - 1, f0 = 0; for (let i = 0; i < ws.length; i++) { const dc = (ws[i][0].length + 1) / totc; if (fr < acc + dc) { idx = i; f0 = acc; break; } acc += dc; }
   const [w, a] = ws[idx], k = back(cl((fr - f0) * tot / .1));
-  o.save(); o.translate(W / 2, s.capY || YC); o.rotate(a ? -.03 : 0); o.scale(k, k); o.font = '900 112px MS'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.lineJoin = 'round';
+  o.save(); o.translate(W / 2, s.capY || YC); o.rotate(a ? -.03 : 0); o.scale(k, k); o.font = '900 96px MS'; o.textAlign = 'center'; o.textBaseline = 'middle'; o.lineJoin = 'round';
   const txt = w.toUpperCase(), fit = Math.min(1, 940 / o.measureText(txt).width); o.scale(fit, fit);
-  o.lineWidth = 26; o.strokeStyle = '#000'; o.strokeText(txt, 0, 0); o.fillStyle = a ? '#FFE135' : '#FFFFFF'; o.fillText(txt, 0, 0); o.restore();
+  o.lineWidth = 26; o.strokeStyle = '#000'; o.strokeText(txt, 0, 0); o.fillStyle = '#FFE135'; o.fillText(txt, 0, 0); o.restore(); // tout en jaune (retour Dylan : capte l'attention)
 }
 // ---------- hook en haut (style texte natif TikTok : bandeaux blancs) ----------
 function hook(lignes, k) { if (k <= 0) return; o.save(); o.font = '900 60px MS'; o.textAlign = 'center'; o.textBaseline = 'middle';
@@ -91,7 +91,9 @@ function splitBande(haut, bas, cH = '#ff8a2a', cB = '#1fb0a6') { o.save(); o.fil
   tag(haut, 890, cH); tag(bas, 1030, cB); o.restore(); }
 
 // ---------- caméra ----------
-function camSet(px, py, pz, lx, ly, lz, fov = 38) { if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); } cam.up.set(0, 1, 0); cam.position.set(px, py, pz); cam.lookAt(lx, ly, lz); }
+// DÉZOOM global (retour Dylan : « trop zoomé » une fois posté) : champ de vision élargi de 65 % pour tous les plans.
+window.DEZOOM = window.DEZOOM || 1.65;
+function camSet(px, py, pz, lx, ly, lz, fov = 38) { fov = Math.min(80, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * DEZOOM) * 180 / Math.PI); if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); } cam.up.set(0, 1, 0); cam.position.set(px, py, pz); cam.lookAt(lx, ly, lz); }
 const VT = new T.Vector3();
 function tete(c) { c.hd.updateMatrixWorld(true); return c.hd.getWorldPosition(new T.Vector3()); }
 function camVers(c, dist, a = 0, dy = 0, fov = 32, ly = 0) { c.g.updateMatrixWorld(true); const h = tete(c), ry = c.g.rotation.y + a; camSet(h.x + Math.sin(ry) * dist, h.y + dy, h.z + Math.cos(ry) * dist, h.x, h.y + ly, h.z, fov); }

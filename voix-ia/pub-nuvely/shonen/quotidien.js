@@ -37,6 +37,6 @@ function planPrix(s, lt, t, d, autre) {
   s.capY = 330; villeLum('jour'); const Z = -1.5; place(K, VX - 1.6, Z - 2.2, .4, 0); pose(K, 'pouce', t); setFace(K, 'joie'); auraSet(K, .45, t);
   if (autre) { place(autre, VX + 2.3, Z - 2.4, -.4, 0); pose(autre, 'pouce', t, 1); setFace(autre, 'joie'); }
   NUV.visible = true; const f = Math.sin(t * 2) * .05; NUV.position.set(VX + .35, 1.75 + f, Z + 1.0); NUV.rotation.set(.55, -.35 + Math.sin(t * .8) * .25, 0);
-  camSet(VX + .35, 2.05, Z + 3.9 - p(lt, 0, d) * .3, VX + .35, 1.74, Z + 1.0, 34);
+  camSet(VX + .35, 2.0, Z + 3.0 - p(lt, 0, d) * .25, VX + .35, 1.72, Z + 1.0, 34);
   S2D.push(() => { eclats(540, 760, (lt * .5) % 1, 9, 420, Math.floor(lt * .5) * 7); priceCard(lt); });
 }

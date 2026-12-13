@@ -1,0 +1,35 @@
+{
+ "id": "ep01",
+ "titre": "Soirée anime",
+ "fps": 30,
+ "debut": 0.15,
+ "repliques": [
+  {"id": "r1", "qui": "kai", "texte": "Non, non, non ! Il peut pas perdre comme ça !", "pause": 0},
+  {"id": "r2", "qui": "narrateur", "texte": "Dans cette ville, Kaï regarde des anime tous les soirs.", "pause": 0.15},
+  {"id": "r3", "qui": "narrateur", "texte": "Et chaque nuit, c'est le même combat.", "pause": 0.1},
+  {"id": "r4", "qui": "kai", "texte": "Bon. Dernier épisode, et je dors.", "pause": 0.2},
+  {"id": "r5", "qui": "kai", "texte": "Mais il est tout plat, ce coussin !", "pause": 1.6, "tenue": 0.5},
+  {"id": "r6", "qui": "narrateur", "texte": "Résultat : trois heures de sommeil et des yeux de zombie.", "pause": 0.1, "tenue": 0.3},
+  {"id": "r7", "qui": "ines", "texte": "Kaï ? T'as dormi dans une machine à laver ?", "pause": 0.15},
+  {"id": "r8", "qui": "albert", "texte": "C'est ton oreiller, mon garçon. Prends un Nuvely.", "sous": "C'est ton oreiller, mon garçon. Prends un *Nuvely.*", "pause": 0.15},
+  {"id": "r9", "qui": "kai", "texte": "Un quoi ?", "pause": 0.1},
+  {"id": "r10", "qui": "narrateur", "texte": "Nuvely. Forme papillon, dessus matelassé, côtés en maille.", "sous": "*Nuvely.* Forme papillon, dessus matelassé, côtés en maille.", "pause": 0.15},
+  {"id": "r11", "qui": "kai", "texte": "Attends… je suis trop bien, là…", "pause": 0.8, "debit": "-8%", "tenue": 1.3},
+  {"id": "r12", "qui": "ines", "texte": "Mais… t'as l'air en pleine forme !", "pause": 0.15},
+  {"id": "r13", "qui": "kai", "texte": "Normal. Cette nuit, j'ai dormi sur un nuage.", "pause": 0.1},
+  {"id": "r14", "qui": "narrateur", "texte": "Nuvely. Trente-neuf quatre-vingt-dix au lieu de cinquante-neuf quatre-vingt-dix. Lien en bio.", "sous": "*Nuvely.* 39,90.- au lieu de 59,90.- Lien en bio.", "pause": 0.15, "tenue": 1.6}
+ ],
+ "sons": [
+  {"a": "r1", "son": "impact", "gain": 0.7}, {"a": "r2", "son": "whoosh"}, {"a": "r3+0.3", "son": "grillon"}, {"a": "r3+1.2", "son": "grillon"},
+  {"a": "r4>+0.15", "son": "froisse"}, {"a": "r4>+0.55", "son": "boing"}, {"a": "r4>+1.0", "son": "froisse"}, {"a": "r4>+1.3", "son": "chute"},
+  {"a": "r6", "son": "ding", "gain": 0.6}, {"a": "r7", "son": "whoosh"}, {"a": "r9", "son": "tilt"},
+  {"a": "r10", "son": "scintille"}, {"a": "r10+1.3", "son": "whoosh", "gain": 0.6}, {"a": "r10+2.6", "son": "whoosh", "gain": 0.6},
+  {"a": "r11>+0.1", "son": "ronfle"}, {"a": "r12", "son": "ding"}, {"a": "r13>", "son": "boom", "gain": 0.6}, {"a": "r14+2.0", "son": "caisse"}
+ ],
+ "musique": [
+  {"de": "r1+0.6", "a": "r6>", "style": "lofi", "gain": 0.9},
+  {"de": "r7", "a": "r10", "style": "joyeux", "gain": 0.7},
+  {"de": "r10", "a": "r12", "style": "lofi", "gain": 0.7},
+  {"de": "r12", "style": "epique", "gain": 0.7}
+ ]
+}

@@ -1,0 +1,194 @@
+"""Prépare l'audio d'un épisode : voix → découpe des silences → minutage mot à mot → synchro labiale → bruitages + musique → mix.
+
+Usage : python outils/preparer.py src/episodes/<id>/script.json [--refaire]
+Sortie : public/episodes/<id>/{l*.wav, mix.wav, timeline.json}  (lu par la composition Remotion)
+
+Moteurs de voix (100 % gratuits, aucune clé) :
+  - macOS : commande `say` (voix locales, ex. Thomas, Amélie) — utilisée automatiquement si elle existe ;
+  - ailleurs : edge-tts (voix neuronales Microsoft gratuites). Variable EDGE = chemin du binaire.
+Forcer un moteur : MOTEUR=say ou MOTEUR=edge.
+"""
+import json, os, re, shutil, subprocess, sys, wave
+import numpy as np
+
+SR = 44100
+ICI = os.path.dirname(os.path.abspath(__file__)); RACINE = os.path.dirname(ICI)
+EDGE = os.environ.get("EDGE", "edge-tts")
+if os.path.exists("/root/.ccr/ca-bundle.crt"): os.environ.setdefault("SSL_CERT_FILE", "/root/.ccr/ca-bundle.crt")  # proxy de la session cloud
+MOTEUR = os.environ.get("MOTEUR") or ("say" if shutil.which("say") else "edge")
+
+
+def lire(f):
+    with wave.open(f) as w:
+        a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+        if w.getnchannels() == 2: a = a.reshape(-1, 2).mean(1)
+        if w.getframerate() != SR: a = np.interp(np.arange(int(len(a) * SR / w.getframerate())) * w.getframerate() / SR, np.arange(len(a)), a)
+    return a
+
+
+def ecrire(f, a):
+    with wave.open(f, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+def voix(L, V, dst):
+    """Génère une réplique en wav mono 44,1 kHz."""
+    brut = dst + ".brut"
+    if MOTEUR == "say":
+        subprocess.run(["say", "-v", V.get("say", "Thomas"), "-r", str(V.get("say_debit", 190)), "-o", brut + ".aiff", L["texte"]], check=True); src = brut + ".aiff"
+    else:
+        subprocess.run([EDGE, "--voice", V["edge"], f"--rate={L.get('debit', V.get('debit', '+5%'))}", f"--pitch={L.get('pitch', V.get('pitch', '+0Hz'))}",
+                        "--text", L["texte"], "--write-media", brut + ".mp3"], check=True, capture_output=True); src = brut + ".mp3"
+    # silences de début/fin retirés, volume normalisé
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5",
+                    "-ar", str(SR), "-ac", "1", dst], check=True)
+    os.remove(src)
+
+
+def segments(a, seuil=.02, mini=.12):
+    """Zones parlées (pour serrer les pauses trop longues)."""
+    fr = SR // 100; n = len(a) // fr; e = np.sqrt((a[:n * fr].reshape(n, fr) ** 2).mean(1)); on = e > seuil * e.max() / .3
+    segs, d = [], None
+    for i, o in enumerate(on):
+        if o and d is None: d = i
+        if not o and d is not None:
+            if segs and (d - segs[-1][1]) / 100 < mini: segs[-1][1] = i
+            else: segs.append([d, i])
+            d = None
+    if d is not None: segs.append([d, n])
+    return [(x / 100, y / 100) for x, y in segs] or [(0, len(a) / SR)]
+
+
+def serrer(a, gap=.3):
+    segs = segments(a); out = []
+    for j, (x, y) in enumerate(segs):
+        out.append(a[int(max(0, x - .03) * SR) if j == 0 else int(x * SR):int(y * SR)])
+        if j < len(segs) - 1: out.append(np.zeros(int(min(gap, segs[j + 1][0] - y) * SR)))
+    b = np.concatenate(out); m = int(.008 * SR); b[:m] *= np.linspace(0, 1, m); b[-m:] *= np.linspace(1, 0, m); return b
+
+
+def env30(a, fps=30):
+    fr = SR // fps; n = len(a) // fr; e = np.sqrt((a[:n * fr].reshape(n, fr) ** 2).mean(1)); e = np.clip(e / (np.percentile(e, 95) + 1e-6), 0, 1)
+    return [round(float(x), 2) for x in e]
+
+
+def mots(f, texte, duree):
+    """Minutage mot à mot : Whisper si disponible, sinon réparti selon la longueur des mots."""
+    affiches = texte.split()
+    try:
+        from faster_whisper import WhisperModel
+        global _asr
+        if "_asr" not in globals(): _asr = WhisperModel("small", device="cpu", compute_type="int8")
+        segs, _ = _asr.transcribe(f, language="fr", word_timestamps=True, beam_size=5)
+        ws = [w for s in segs for w in s.words]
+        if ws:  # on garde le texte écrit (orthographe juste) et les temps entendus, alignés proportionnellement
+            ts = [(w.start, w.end) for w in ws]; out = []
+            for i, m in enumerate(affiches):
+                k = min(len(ts) - 1, int(i * len(ts) / len(affiches))); out.append({"m": m, "d": round(ts[k][0], 2), "f": round(ts[min(len(ts) - 1, k)][1], 2)})
+            return out
+    except Exception as e:
+        print("  (Whisper indisponible, minutage proportionnel)", e)
+    tot = sum(len(m) + 1 for m in affiches); t = 0; out = []
+    for m in affiches:
+        d = duree * (len(m) + 1) / tot; out.append({"m": m, "d": round(t, 2), "f": round(t + d, 2)}); t += d
+    return out
+
+
+# ---------------- bruitages générés par code (aucun fichier externe) ----------------
+rng = np.random.default_rng(5)
+def _env(m, a, r): tt = np.arange(m) / SR; return np.minimum(tt / a, 1) * np.exp(-tt / r)
+def _bruit(m, lis): return np.convolve(rng.standard_normal(m), np.ones(lis) / lis, "same")
+def _n(s, g): return g * s / (np.abs(s).max() + 1e-9)
+def _fm(f): return np.sin(2 * np.pi * np.cumsum(f) / SR)
+def son(nom):
+    m = lambda d: int(d * SR); tt = lambda d: np.arange(m(d)) / SR
+    if nom == "whoosh": d = .35; return _n(_bruit(m(d), 10) * np.sin(np.pi * tt(d) / d) ** 2, .5)
+    if nom == "pop": d = .12; return .4 * _fm(900 * np.exp(-tt(d) * 25) + 300) * _env(m(d), .001, .03)
+    if nom == "boing": d = .5; t = tt(d); return .35 * _fm(220 + 160 * np.sin(t * 40) * np.exp(-t * 6)) * _env(m(d), .002, .2)
+    if nom == "ding": d = 1.2; t = tt(d); return .22 * sum(a * np.sin(2 * np.pi * 1320 * k * t) for k, a in ((1, 1), (2, .4), (3, .15))) * _env(m(d), .002, .3)
+    if nom == "impact": d = .8; t = tt(d); return _n(_fm(110 * np.exp(-t * 9) + 38) * _env(m(d), .001, .2) + .9 * _bruit(m(d), 3) * _env(m(d), .0005, .03), .9)
+    if nom == "tilt": d = .25; t = tt(d); return .3 * _fm(900 + 1800 * t / d) * _env(m(d), .002, .1)
+    if nom == "chute": d = .7; t = tt(d); return .3 * _fm(1400 - 1200 * t / d) * _env(m(d), .002, .5)  # « piou » descendant (déception)
+    if nom == "scintille":
+        o = np.zeros(m(.9))
+        for j, f in enumerate((2093, 2637, 3136, 4186)): s = .08 * np.sin(2 * np.pi * f * tt(.6)) * _env(m(.6), .002, .15); i = int(j * .07 * SR); o[i:i + len(s)] += s[:len(o) - i]
+        return o
+    if nom == "grillon": d = .5; t = tt(d); return .05 * np.sin(2 * np.pi * 4300 * t) * (np.sin(2 * np.pi * 28 * t) > .3) * np.sin(np.pi * t / d)
+    if nom == "froisse": d = .6; return _n(_bruit(m(d), 3) * (np.abs(_bruit(m(d), 900)) > .02) * np.sin(np.pi * tt(d) / d), .25)  # draps / oreiller
+    if nom == "clic": d = .05; return .3 * _bruit(m(d), 2) * _env(m(d), .0003, .006)
+    if nom == "notif": return np.concatenate([.15 * np.sin(2 * np.pi * f * tt(.09)) * _env(m(.09), .002, .05) for f in (1568, 2093)])
+    if nom == "ronfle": d = 1.4; t = tt(d); return _n(_bruit(m(d), 80) * (1 + np.sin(2 * np.pi * 38 * t)) * np.sin(np.pi * t / d) ** 2, .3)
+    if nom == "caisse": d = 1.0; t = tt(d); return .25 * (np.sin(2 * np.pi * 1760 * t) * _env(m(d), .001, .08) + np.sin(2 * np.pi * 2637 * t) * _env(m(d), .001, .4) * (t > .08))  # « ka-ching »
+    if nom == "boom": d = 1.2; t = tt(d); return _n(_bruit(m(d), 50) * _env(m(d), .003, .35) + .7 * _fm(60 * np.exp(-t * 3) + 30) * _env(m(d), .002, .45), 1)
+    raise ValueError("bruitage inconnu : " + nom)
+
+
+def musique(style, duree):
+    """Musiques originales générées par code. lofi = soirée calme ; joyeux = pizzicato léger ; epique = final produit."""
+    n = int(duree * SR); o = np.zeros(n); t0 = np.arange(n) / SR
+    def poser(s, t, g=1):
+        i = int(t * SR); k = min(len(s), n - i)
+        if k > 0: o[i:i + k] += g * s[:k]
+    if style == "lofi":
+        b = 60 / 78; prog = [(220, 262, 330, 392), (175, 220, 262, 330), (196, 247, 294, 349), (165, 196, 247, 294)]
+        for k in range(int(duree / b) + 1):
+            ch = prog[(k // 4) % 4]; tb = k * b
+            if k % 4 == 0:
+                d = 4 * b; t = np.arange(int(d * SR)) / SR; s = sum(np.sin(2 * np.pi * f * t) * (1 + .3 * np.sin(2 * np.pi * 2 * f * t)) for f in ch) * _env(len(t), .02, 1.6); poser(.035 * s, tb)
+            t = np.arange(int(.3 * SR)) / SR
+            if k % 2 == 0: poser(.35 * np.sin(2 * np.pi * np.cumsum(90 * np.exp(-t * 25) + 45) / SR) * _env(len(t), .002, .1), tb)
+            else: poser(.08 * _bruit(len(t), 3) * _env(len(t), .001, .05), tb)
+            poser(.03 * rng.standard_normal(int(.04 * SR)) * _env(int(.04 * SR), .0005, .01), tb + b / 2)
+        o += .004 * (rng.random(n) > .9993) * rng.standard_normal(n)  # craquements de vinyle
+    elif style in ("joyeux", "epique"):
+        bpm = 112 if style == "joyeux" else 128; b = 60 / bpm; prog = [(262, 330, 392), (220, 262, 330), (175, 220, 262), (196, 247, 294)]
+        for k in range(int(duree / b) + 1):
+            ch = prog[(k // 4) % 4]; tb = k * b; t = np.arange(int(.35 * SR)) / SR
+            poser(.09 * np.sin(2 * np.pi * ch[(k * 2) % 3] * 2 * t) * _env(len(t), .002, .09), tb)
+            poser(.07 * np.sin(2 * np.pi * ch[0] / 2 * t) * _env(len(t), .003, .15), tb)
+            if style == "epique": poser(.3 * np.sin(2 * np.pi * np.cumsum(120 * np.exp(-t * 30) + 45) / SR) * _env(len(t), .001, .1), tb)
+            if k % 2: poser(.04 * _bruit(int(.05 * SR), 2) * _env(int(.05 * SR), .0005, .015), tb)
+    f = int(.4 * SR); o[:f] *= np.linspace(0, 1, f); o[-f:] *= np.linspace(1, 0, f)
+    return o
+
+
+def preparer(script_path, refaire=False):
+    S = json.load(open(script_path)); ep = S["id"]; out = os.path.join(RACINE, "public", "episodes", ep); os.makedirs(out, exist_ok=True)
+    VOIX = json.load(open(os.path.join(RACINE, "bible", "voix.json"))); VOIX.update(S.get("voix", {}))
+    t = S.get("debut", .25); tl = []
+    for L in S["repliques"]:
+        f = os.path.join(out, f"{L['id']}.wav"); V = VOIX[L["qui"]]
+        cf = os.path.join(out, "cache.json"); c = json.load(open(cf)) if os.path.exists(cf) else {}
+        if refaire or not os.path.exists(f) or c.get(L["id"]) != [L["texte"], V, MOTEUR]:
+            print("voix", L["id"], L["qui"], ":", L["texte"]); voix(L, V, f); a = serrer(lire(f)); ecrire(f, a)
+            c[L["id"]] = [L["texte"], V, MOTEUR]; json.dump(c, open(cf, "w"))
+        a = lire(f); d = len(a) / SR; t += L.get("pause", .12)
+        tl.append({**L, "debut": round(t, 3), "duree": round(d, 3), "fin": round(t + d, 3), "mots": mots(f, L.get("sous", L["texte"]), d), "env": env30(a, S.get("fps", 30))})
+        t += d + L.get("tenue", 0)
+    duree = round(t + S.get("fin", .6), 2); n = int(duree * SR)
+    R = {r["id"]: r for r in tl}
+    def quand(ref):  # "r3" = début de r3, "r3>" = fin de r3, nombre = secondes ; + décalage "r3+0.2"
+        m = re.match(r"^(\w+?)(>?)([+-][\d.]+)?$", str(ref))
+        if not m or m.group(1) not in R: return float(ref)
+        r = R[m.group(1)]; return (r["fin"] if m.group(2) else r["debut"]) + float(m.group(3) or 0)
+    v = np.zeros(n); fx = np.zeros(n); mu = np.zeros(n)
+    for r in tl:
+        a = lire(os.path.join(out, f"{r['id']}.wav")); i = int(r["debut"] * SR); v[i:i + len(a)] += a[:n - i]
+    sons = []
+    for s in S.get("sons", []):
+        ts = quand(s["a"]); b = son(s["son"]) * s.get("gain", 1); i = int(ts * SR); k = min(len(b), n - i)
+        if i >= 0 and k > 0: fx[i:i + k] += b[:k]
+        sons.append({"t": round(ts, 3), "son": s["son"]})
+    for m_ in S.get("musique", []):
+        a_, b_ = quand(m_["de"]), (quand(m_["a"]) if m_.get("a") else duree); s = musique(m_["style"], b_ - a_) * m_.get("gain", 1); i = int(a_ * SR); mu[i:i + len(s)] += s[:n - i]
+    # la musique s'efface sous la voix (ducking)
+    ve = np.convolve(np.abs(v), np.ones(SR // 10) / (SR // 10), "same"); duck = 1 - .5 * np.clip(ve / .05, 0, 1)
+    mix = v + fx + mu * duck; mix = mix / max(1, np.abs(mix).max() / .95)
+    ecrire(os.path.join(out, "mix.wav"), mix)
+    plans = {k: [quand(x) for x in v_] for k, v_ in S.get("reperes", {}).items()}
+    json.dump({"id": ep, "duree": duree, "fps": S.get("fps", 30), "repliques": tl, "sons": sons, "reperes": plans, "moteur": MOTEUR}, open(os.path.join(out, "timeline.json"), "w"), ensure_ascii=False, indent=1)
+    print(f"OK {ep} : {duree} s, {len(tl)} répliques, moteur {MOTEUR} → public/episodes/{ep}/")
+
+
+if __name__ == "__main__":
+    preparer(sys.argv[1], "--refaire" in sys.argv)
