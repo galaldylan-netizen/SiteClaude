@@ -7,14 +7,15 @@
   {
    "id": "r0",
    "qui": "daiki",
-   "texte": "Sassouké ! Sassoukéééé !",
+   "texte": "Sasuke ! Sasuke !",
    "pause": 0,
-   "sous": "SASUKE !"
+   "sous": "SASUKE !",
+   "cri": true
   },
   {
    "id": "r1",
    "qui": "akira",
-   "texte": "Narutoooo !",
+   "texte": "Naruto ! Naruto !",
    "pause": 0.12,
    "cri": true,
    "sous": "NARUTO !"
@@ -28,9 +29,9 @@
   {
    "id": "r3",
    "qui": "akira",
-   "texte": "Tch. Tu es toujours aussi faible, Naruto.",
+   "texte": "Tu es toujours aussi faible, Naruto.",
    "pause": 0.12,
-   "sous": "Tch. Tu es toujours aussi faible, Naruto."
+   "sous": "Tu es toujours aussi faible, Naruto."
   },
   {
    "id": "r4",
@@ -42,18 +43,18 @@
   {
    "id": "r5",
    "qui": "daiki",
-   "texte": "Orbe tourbillon !",
+   "texte": "Technique de l'orbe !",
    "pause": 0.12,
    "cri": true,
-   "sous": "ORBE TOURBILLON !"
+   "sous": "TECHNIQUE DE L'ORBE !"
   },
   {
    "id": "r6",
    "qui": "daiki",
-   "texte": "Oh non ! Reviens, Sassouké ! Nooon !",
+   "texte": "Ah non, non ! Reviens, Sasuke ! Non !",
    "pause": 0.12,
    "cri": true,
-   "sous": "Oh non ! Reviens, Sasuke ! Nooon !"
+   "sous": "Ah non ! Reviens, Sasuke ! NOOON !"
   },
   {
    "id": "r7",
@@ -84,7 +85,7 @@
   {
    "id": "r11",
    "qui": "daiki",
-   "texte": "Nuvely. Trente-neuf quatre-vingt-dix. Le lien est dans la bio.",
+   "texte": "C'est le Nuvely. Trente-neuf quatre-vingt-dix. Le lien est dans la bio.",
    "pause": 0.12,
    "sous": "Nuvely 39,90.- Le lien est dans la bio.",
    "tenue": 1.4
@@ -180,14 +181,14 @@
  "musique": [],
  "voix": {
   "daiki": {
-   "edge": "fr-FR-RemyMultilingualNeural",
-   "debit": "+8%",
-   "pitch": "+12Hz"
+   "edge": "en-US-AndrewMultilingualNeural",
+   "debit": "+6%",
+   "pitch": "+6Hz"
   },
   "akira": {
-   "edge": "fr-FR-HenriNeural",
-   "debit": "-2%",
-   "pitch": "-2Hz"
+   "edge": "en-US-BrianMultilingualNeural",
+   "debit": "+0%",
+   "pitch": "-4Hz"
   }
  }
 }

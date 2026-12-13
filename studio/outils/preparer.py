@@ -31,6 +31,33 @@ def ecrire(f, a):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())
 
 
+def _ff(src, dst, af):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", af, "-ar", str(SR), "-ac", "1", dst], check=True)
+
+
+def crier(dst):
+    """Transforme une réplique en VRAI CRI (retour Dylan, 13/12/2026 : « il faut que le ton monte énormément ») :
+    voix montée de ~4 demi-tons, DERNIÈRE syllabe étirée ×2,4 avec une montée continue jusqu'à +9 demi-tons (« Nooooon ! »),
+    voix doublée (épaisseur), aigus poussés, compression forte, légère saturation, très fort."""
+    a = lire(dst); n = min(int(.36 * SR), int(len(a) * .4)); tmp = dst + ".c"
+    ecrire(tmp + "h.wav", a[:-n]); ecrire(tmp + "t.wav", a[-n:])
+    _ff(tmp + "h.wav", tmp + "H.wav", "anull")
+    _ff(tmp + "t.wav", tmp + "T.wav", "rubberband=tempo=0.5:formant=preserved")
+    h, q = lire(tmp + "H.wav"), lire(tmp + "T.wav"); K = 7; L = len(q) // K; x = int(.025 * SR); parts = []
+    for k in range(K):  # montée de hauteur continue sur la syllabe tenue
+        seg = q[max(0, k * L - x): (k + 1) * L + x if k < K - 1 else len(q)]; ecrire(tmp + "s.wav", seg)
+        _ff(tmp + "s.wav", tmp + "S.wav", f"rubberband=pitch={1 + .38 * k / (K - 1):.3f}:formant=preserved"); parts.append(lire(tmp + "S.wav"))
+    def lier(u, v):  # fondu enchaîné court (pas de clic)
+        m = min(x, len(u), len(v)); r = np.linspace(0, 1, m); return np.concatenate([u[:-m], u[-m:] * (1 - r) + v[:m] * r, v[m:]])
+    y = h
+    for pp in parts: y = lier(y, pp)
+    d = int(.014 * SR); y = y + .45 * np.concatenate([np.zeros(d), y[:-d]])  # doublage
+    y = y / (np.abs(y).max() + 1e-9) * .9; ecrire(tmp + "y.wav", y)
+    _ff(tmp + "y.wav", dst, "treble=g=6:f=2600,acompressor=threshold=-24dB:ratio=7:attack=3:release=90:makeup=3,asoftclip=type=tanh,loudnorm=I=-8.5:TP=-.4")
+    for e in "hHtTsSy": 
+        if os.path.exists(tmp + e + ".wav"): os.remove(tmp + e + ".wav")
+
+
 def voix(L, V, dst):
     """Génère une réplique en wav mono 44,1 kHz."""
     brut = dst + ".brut"
@@ -38,14 +65,18 @@ def voix(L, V, dst):
         subprocess.run(["say", "-v", V.get("say", "Thomas"), "-r", str(V.get("say_debit", 190)), "-o", brut + ".aiff", L["texte"]], check=True); src = brut + ".aiff"
     else:
         # « cri » : réplique criée (plus aiguë, plus rapide, plus forte) — retours Dylan : des gens qui crient à certains moments
-        cri = L.get("cri"); deb_ = L.get('debit', '+16%' if cri else V.get('debit', '+5%'))
-        pit = L.get('pitch') or (f"{int(V.get('pitch', '+0Hz').replace('Hz', '')) + 28:+d}Hz" if cri else V.get('pitch', '+0Hz'))
-        subprocess.run([EDGE, "--voice", V["edge"], f"--rate={deb_}", f"--pitch={pit}",
-                        "--text", L["texte"], "--write-media", brut + ".mp3"], check=True, capture_output=True); src = brut + ".mp3"
+        cri = L.get("cri"); deb_ = L.get('debit', '+10%' if cri else V.get('debit', '+5%'))
+        pit = L.get('pitch') or (f"{int(V.get('pitch', '+0Hz').replace('Hz', '')) + 36:+d}Hz" if cri else V.get('pitch', '+0Hz'))
+        for essai in range(4):  # le service coupe parfois : on réessaie
+            r = subprocess.run([EDGE, "--voice", V["edge"], f"--rate={deb_}", f"--pitch={pit}", "--text", L["texte"], "--write-media", brut + ".mp3"], capture_output=True)
+            if r.returncode == 0 and os.path.exists(brut + ".mp3") and os.path.getsize(brut + ".mp3") > 2000: break
+        else: raise RuntimeError("edge-tts : " + r.stderr.decode()[-300:])
+        src = brut + ".mp3"
     # silences de début/fin retirés, volume normalisé
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse," + ("loudnorm=I=-11:TP=-.8,acompressor=threshold=-14dB:ratio=4:makeup=2" if L.get("cri") else "loudnorm=I=-16:TP=-1.5"),
                     "-ar", str(SR), "-ac", "1", dst], check=True)
     os.remove(src)
+    if L.get("cri") and MOTEUR != "say": crier(dst)
 
 
 def segments(a, seuil=.02, mini=.12):
@@ -196,9 +227,9 @@ def preparer(script_path, refaire=False):
     for L in S["repliques"]:
         f = os.path.join(out, f"{L['id']}.wav"); V = VOIX[L["qui"]]
         cf = os.path.join(out, "cache.json"); c = json.load(open(cf)) if os.path.exists(cf) else {}
-        if refaire or not os.path.exists(f) or c.get(L["id"]) != [L["texte"], V, MOTEUR]:
+        if refaire or not os.path.exists(f) or c.get(L["id"]) != [L["texte"], V, MOTEUR, bool(L.get("cri"))]:
             print("voix", L["id"], L["qui"], ":", L["texte"]); voix(L, V, f); a = serrer(lire(f)); ecrire(f, a)
-            c[L["id"]] = [L["texte"], V, MOTEUR]; json.dump(c, open(cf, "w"))
+            c[L["id"]] = [L["texte"], V, MOTEUR, bool(L.get("cri"))]; json.dump(c, open(cf, "w"))
         a = lire(f); d = len(a) / SR; t += L.get("pause", .12)
         tl.append({**L, "debut": round(t, 3), "duree": round(d, 3), "fin": round(t + d, 3), "mots": mots(f, L.get("sous", L["texte"]), d), "env": env30(a, S.get("fps", 30))})
         t += d + L.get("tenue", 0)

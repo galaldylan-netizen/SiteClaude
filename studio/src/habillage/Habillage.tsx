@@ -35,7 +35,7 @@ export const Hook: React.FC<{ lignes: string[]; k: number; y?: number }> = ({ li
 
 // Onomatopée manga (Bangers) : jaillit, vibre, s'efface.
 export const Ono: React.FC<{ txt: string; x: number; y: number; k: number; taille?: number; col?: string; rot?: number }> = ({ txt, x, y, k, taille = 200, col = JAUNE, rot = -8 }) => {
-  if (k <= 0 || k > 1) return null; const sc = k < .12 ? .85 + 1.25 * k : 1 + .05 * (k - .12); // jaillit vite, reste net (pas de fondu)
+  if (k <= 0) return null; k = Math.min(k, 1); const sc = k < .12 ? .85 + 1.25 * k : 1 + .05 * (k - .12); // jaillit vite, reste net (pas de fondu)
   return <div style={{ position: 'absolute', left: Math.min(ZS.droite - taille * txt.length * .22, Math.max(ZS.gauche + taille * txt.length * .22, x)), top: Math.min(ZS.bas, Math.max(ZS.haut + taille * .5, y)), transform: `translate(-50%,-50%) rotate(${rot}deg) scale(${sc})`, fontFamily: 'BG', fontSize: taille, color: col, ...contour(taille * .09), whiteSpace: 'nowrap', textShadow: '0 0 0 #fff' }}>{txt}</div>;
 };
 
