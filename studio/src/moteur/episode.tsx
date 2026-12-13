@@ -19,7 +19,7 @@ export function repere(tl: Timeline) {
   return { R, deb, fin, mot, voix };
 }
 
-export type Plan<W> = { de: number; a: number; nom: string; image: (w: W, lt: number, t: number, cam: T.PerspectiveCamera, d: number) => void; habillage?: (lt: number, t: number, d: number) => React.ReactNode };
+export type Plan<W> = { de: number; a: number; nom: string; image: (w: W, lt: number, t: number, cam: T.PerspectiveCamera, d: number) => void; habillage?: (lt: number, t: number, d: number) => React.ReactNode; sansSousTitres?: (lt: number) => boolean };
 export const planA = <W,>(plans: Plan<W>[], t: number) => plans.find((p) => t >= p.de && t < p.a) || plans[plans.length - 1];
 
 export function Episode<W>({ id, construire, plans, global }: { id: string; construire: (s: T.Scene) => W; plans: (tl: Timeline) => Plan<W>[]; global?: (tl: Timeline, t: number) => React.ReactNode }) {
@@ -33,7 +33,7 @@ export function Episode<W>({ id, construire, plans, global }: { id: string; cons
     <Monde3D construire={construire} image={(w, tt, cam) => { const q = planA(P, tt); q.image(w, tt - q.de, tt, cam, q.a - q.de); }} />
     <AbsoluteFill>{pl.habillage?.(t - pl.de, t, pl.a - pl.de)}</AbsoluteFill>
     <AbsoluteFill>{global?.(tl, t)}</AbsoluteFill>
-    <SousTitres tl={tl} t={t} />
+    {!pl.sansSousTitres?.(t - pl.de) && <SousTitres tl={tl} t={t} />}
     <Audio src={staticFile(`episodes/${id}/mix.wav`)} />
   </AbsoluteFill>;
 }

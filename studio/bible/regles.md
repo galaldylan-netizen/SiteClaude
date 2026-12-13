@@ -1,0 +1,14 @@
+# Règles de production (validées par Dylan)
+- Ne JAMAIS écrire ni dire « Petitbourg » : dire « dans cette ville ».
+- Format 9:16, 1080 × 1920, 30 i/s, 30–60 s. Hook en moins de 2 s (texte en haut + action). Pas de générique.
+- Plans plutôt larges : Dylan a trouvé les vidéos « trop zoomées ». DEZOOM = 1,35 dans `moteur/Monde3D.tsx` ; viser les personnages entiers ou à mi-corps, les gros plans restent rares et courts.
+- Attention au cadre vertical : le champ horizontal est étroit (≈ 32°). Placer les personnages près de l'axe de la caméra.
+- Tout le texte à l'écran en JAUNE (#FFE135) avec contour noir : sous-titres mot à mot Montserrat 900, onomatopées Bangers.
+- Aucun flou (pas de profondeur de champ floue, pas de flou de mouvement). La « profondeur macro » est rendue par la lumière, la brume légère au loin et la composition, pas par du flou.
+- Couleurs vives, palette : beige, crème, vert sauge, terracotta, bleu pastel, brun chaud.
+- Prix écrit « 39,90.- » avec « 59,90.- » barré ; dit « trente-neuf quatre-vingt-dix ». Jamais « CHF », « € », « francs », « nonante ».
+- Aucune promesse santé ou médicale. Pas de tisane.
+- Nuvely toujours fidèle : forme papillon, dessus blanc matelassé (losanges + bouton), côtés maille noire, 60 × 30 × 12 cm. Produit 1–2 s par plan.
+- Personnages 100 % originaux. Aucun personnage, nom ou réplique d'une œuvre existante.
+- Narrateur : fr-CH-Fabrice (edge) / Thomas (say). Les voix doivent sonner humaines.
+- Avant d'envoyer : planche d'images + transcription Whisper du son final.

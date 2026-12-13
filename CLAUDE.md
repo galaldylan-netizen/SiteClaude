@@ -29,6 +29,21 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
 - Rythme dynamique : le produit reste 1–2 s à l'écran. Pas de « regarde-le bien ». Hook en moins de 2 s. Format 9:16, 25–35 s.
 - Voix : narrateur **fr-CH-Fabrice** (edge-tts), validé. Remy et Henri ont été refusés (« trop raide, fait IA »).
 - Toujours vérifier avant d'envoyer : planche d'images + transcription Whisper du son final. Sous-titres synchronisés sur la voix réelle.
+- **Ne jamais écrire ni dire « Petitbourg »** dans aucune vidéo : dire « dans cette ville » (demande de Dylan, 12/2026).
+- **Dézoomer** : Dylan a trouvé les vidéos postées « trop zoomées ». Plans plus larges partout (DEZOOM 1,65 dans `shonen/outils.js`, 1,35 dans le studio). Gros plans rares.
+- **Tout le texte à l'écran en jaune** (#FFE135, contour noir) : « ça capte l'attention ».
+
+## Studio vidéo `studio/` (Remotion + React + TS + Three.js) — créé le 13/12/2026
+- Brief de Dylan : « studio de production » d'épisodes verticaux 30–60 s, ville européenne miniature + personnages style manga, humour, codes TikTok, 100 % gratuit (aucune API payante, voix `say` de macOS ou équivalent gratuit).
+- Mode d'emploi : `studio/README.md`. Règles : `studio/bible/regles.md`. Plan de la ville : `studio/bible/ville.md`. Fiches : `studio/bible/personnages/`.
+- Casting : **Kaï** (héros, cheveux rouges, sweat vert sauge / pyjama bleu pastel), **Inès** (boulangère), **M. Albert** (pharmacien). Voix dans `bible/voix.json`.
+- Audio : `python outils/preparer.py src/episodes/<id>/script.json` (edge-tts dans le cloud car pas de `say` sous Linux ; `say` utilisé automatiquement sur Mac). Bruitages et musiques générés par code.
+- edge-tts dans le cloud : ajouter `/root/.ccr/ca-bundle.crt` au certifi du venv sinon erreur SSL.
+- Rendu : `npx remotion bundle` une fois, puis `remotion still|render <bundle> <Comp> --gl=swangle --browser-executable=/opt/pw-browsers/chromium_headless_shell`. Contrôle : `outils/planche.sh`.
+- Pièges : objets enfants de la chambre = coordonnées LOCALES (chambre décalée à x = 300) ; cadre vertical = champ horizontal étroit (≈ 32°), viser les personnages.
+- « Profondeur de champ macro » du brief ≠ règle « jamais de flou » : on garde zéro flou (profondeur par lumière + brume lointaine). À confirmer avec Dylan.
+- Épisode 1 « Soirée anime » (`ep01`, 38,7 s) : Kaï regarde des anime le soir, n'arrive pas à se caler sur son coussin plat, Inès et M. Albert lui conseillent le Nuvely.
+- En pause : 3 pubs comparatives dans la ville (`shonen/pub_voisins.js`, `pub_bus.js`, `pub_test.js` à écrire) — à reprendre, éventuellement dans le studio.
 
 ## Projets vidéo
 - `voix-ia/pub-nuvely/v5` : décor New York. Contient les histoires clans, voisin, course et maire.
