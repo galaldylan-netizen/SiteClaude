@@ -80,7 +80,7 @@ export const Ep11: React.FC = () => <Episode id="ep11" construire={construire} p
   plan(r2b, deb('r3') - .1, 'renifle', (w, lt, t, cam) => { raz(w, t); const G = w.C.geant; poser(G, 0, -46, 0); pose(G, 'debout', t); expr(G, 'malin', Math.sin(t * 12) > 0 ? 'petit' : 'ferme'); G.tete.quaternion.setFromEuler(new T.Euler(.45, Math.sin(t * 3) * .15, 0)); pince(w, G, 1);
     faceSur(w, 1, 22, -36, 40); camSet(cam, 3, 11, -31, 0, 18.5, -45, 50); }, (lt) => <Ono txt="SNIF SNIF" x={600} y={560} k={lt / 1.1} taille={130} />);
   // 3. « Soldats. On récupère l'oreiller. Et vous nettoierez après. » — la caserne : le capitaine impassible, seau et balai à ses pieds
-  plan(deb('r3') - .1, deb('r4') - .1, 'capitaine', (w, lt, t, cam, d) => { raz(w, t, [XC, 0, 0]); const ca = w.C.capitaine; poser(ca, XC + 1.2, 1.4, Math.PI - .3); pose(ca, 'hanches', t); parle(ca, 'capitaine', t, 'neutre');
+  plan(deb('r3') - .1, deb('r4') - .1, 'capitaine', (w, lt, t, cam, d) => { raz(w, t, [XC, 0, 0]); const ca = w.C.capitaine; poser(ca, XC + 1.2, 1.4, -.1); pose(ca, 'hanches', t); parle(ca, 'capitaine', t, 'neutre');
     const k = w.C.kai, sa = w.C.savante; poser(k, XC - 1.4, 3.0, 2.2); pose(k, 'debout', t); expr(k, 'determine'); cligne(k, t, 1); poser(sa, XC + 3.4, 2.8, -2.0); pose(sa, 'salut', t); expr(sa, 'joie'); cligne(sa, t, 2);
     faceSur(w, XC + .8, 2.2, 4, 6); const e = eio(p(lt, 0, d)); camSet(cam, XC + .8, 1.4, 6.0 - e * .7, XC + 1.1, 1.15, 1.4, 46); }, (lt) => <Puce txt="Le capitaine" y={1300} k={1} />);
   // 4a. « Les canons tirent. » — sur le rempart, les canons font feu sur le géant
