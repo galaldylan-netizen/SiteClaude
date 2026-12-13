@@ -65,6 +65,7 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
   - ep08 ninja `nuvely_ninjas_masques.mp4` (27,8 s) : forêt de géants `decors/foretninja.ts`, ninjas masqués à manteau noir + emblème croissant-nuage rouge ORIGINAL (options perso3d `manteau`, `masque`, `epaules`), clones, spirale → le ninja atterrit sur le Nuvely.
   - ep09 pirate `nuvely_festin_capitaine.mp4` (31,3 s) : festin sur le navire `decors/festin.ts`, roi des mers, ventre qui gonfle → bascule sur le trésor.
   - ep10 combattants `nuvely_trop_puissant.mp4` (31,2 s) : `decors/combat.ts` (plaines à pitons en strates, ville de dômes, chambre ronde x = 300, prairie à moutons, nuage d'or), aura dorée (dans Ep10), Kaï aux cheveux dorés (`castingGenre('combat')`, `C.kaiOr`) qui ne peut plus s'éteindre → le maître sort le Nuvely.
+- **Règle PERSONNAGES SECONDAIRES (Dylan, 13/12/2026)** : ils doivent avoir le CARACTÈRE et le rôle des persos de l'anime (ex. pirate : cuisinier dragueur, épéiste qui dort et se perd, navigatrice qui aime l'argent), pas des figurants génériques. Kaï garde son look mais reçoit des marqueurs du héros du genre (ex. petite cicatrice sous l'œil). Limite (pub commerciale) : pas de copie exacte des designs signatures (combo coiffure + couleur + accessoires d'un perso précis) ; on garde rôle, caractère, codes, avec un look propre.
 - En pause : 3 pubs comparatives dans la ville (`shonen/pub_voisins.js`, `pub_bus.js`, `pub_test.js` à écrire) — à reprendre, éventuellement dans le studio.
 
 ## Projets vidéo
