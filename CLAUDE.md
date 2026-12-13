@@ -52,6 +52,9 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
 - ep02 v2 : `voix-ia/rendu/nuvely_ville_fatiguee_v2.mp4` (29,9 s, Kaï).
 - **Règle fin de vidéo (Dylan, 13/12/2026)** : c'est le PERSONNAGE (Kaï) qui dit « Nuvely. Trente-neuf quatre-vingt-dix. Le lien est dans la bio. » à la fin de chaque vidéo (plus le narrateur).
 - Pub ninja `ep03` « Le village qui ne dort pas » (38,9 s) : Dylan a demandé « Konoha » et le démon renard « Kyûbi » (Naruto). Comme c'est une pub commerciale, j'ai gardé un univers ORIGINAL : « village caché », bandeau avec un emblème lune (`texEmbleme`), « démon renard à neuf queues » (folklore kitsune, `personnages/renard.ts`), décor `decors/village.ts`, `castingNinja`. Musique `ninja` + `tension` (originales).
+- **Règle ACCROCHE (Dylan, 13/12/2026)** : « les gens ne restent pas jusqu'à la fin ». Toujours : hook PERTINENT dès la 1re seconde (le perso crie / action en cours + texte qui crée une question, ex. « Il cherche son père… / … et il trouve ÇA ») ; un REBONDISSEMENT toutes les 3–5 s jusqu'à la toute fin (même après le produit) ; des personnages qui CRIENT à certains moments (`"cri": true` dans script.json → voix plus aiguë, rapide et forte dans preparer.py).
+- **Mode anime** (`personnages/anime.ts`, `animiser(c)`, `castingAnime`) : cel-shading, contours, yeux peints, menton en V. Dylan veut la qualité MAX et des décors très détaillés (`decors/aventure.ts` : île, forêt des géants, sommet, cabane).
+- Pub « chasseur » `ep04` (36,2 s, univers chasseur ORIGINAL inspiré du genre, sans noms ni persos de l'anime demandé) : Kaï crie « Papaaa ! » → carte → forêt + monstre → Inès « il dormait debout » → cabane vide, lettre + Nuvely → réveil → le père surgit « C'est MON oreiller ! » → prix. `voix-ia/rendu/nuvely_chasseur_pere.mp4`.
 - En pause : 3 pubs comparatives dans la ville (`shonen/pub_voisins.js`, `pub_bus.js`, `pub_test.js` à écrire) — à reprendre, éventuellement dans le studio.
 
 ## Projets vidéo

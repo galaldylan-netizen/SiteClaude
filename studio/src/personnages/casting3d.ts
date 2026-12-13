@@ -30,3 +30,15 @@ export function castingNinja(par) {
   C.foule = Array.from({ length: 8 }, (_, i) => perso(par, { peauHex: PEAUX[i % 5], irisHex: [0x3a2414, 0x2f6f9a, 0x2f8f5a][i % 3], haut: HAUTS[i], bas: 0x2a2f3a, chaussures: 0x1f1f1f, cheveux: COIF[i], cheveuxHex: [0x2a1a12, 0x1a1a1a, 0xe8c86a, 0x5a3a1a, 0xa0522d][i % 5], joues: i % 3 === 0, taille: .93 + rnd(i) * .12, bandeau: BD, jambieres: 0xe8e0d0 }));
   return C;
 }
+
+// Casting STYLE ANIME (cel-shading + contours + yeux peints) — aventure du « chasseur » Kaï.
+import { animiser } from './anime';
+export function castingAnime(par) {
+  const C: any = {};
+  const KAI = { peauHex: 0xf6c9a0, irisHex: 0xf0901a, cheveux: 'kaiA', cheveuxHex: 0xe8281e, sourcilsHex: 0xb01414, haut: 0x6fae92, sweat: 0x4f8f76, bas: 0x2f3a52, chaussures: 0xd8582a, sac: 0x9a6a3a, gants: 0x2f3a52, ceinture: 0x6a4a2a, pansement: true };
+  C.kai = animiser(perso(par, KAI));
+  C.pere = animiser(perso(par, { peauHex: 0xe8b48a, irisHex: 0xf0901a, cheveux: 'kaiA', cheveuxHex: 0xb81e16, sourcilsHex: 0x801010, haut: 0x5a4a3a, bas: 0x3a3a2a, chaussures: 0x4a3020, sac: 0x6a4a2a, gants: 0x3a2a1a, taille: 1.12, moustache: 0xb81e16 }));
+  C.ines = animiser(perso(par, { peauHex: 0xffd9bd, irisHex: 0x2f9f6a, haut: 0xd8643c, bas: 0x3a2a3a, chaussures: 0x2a2a2a, cheveux: 'carre', cheveuxHex: 0x6a3420, joues: true, ceinture: 0x5a3a2a }));
+  C.albert = animiser(perso(par, { peauHex: 0xecc2a0, irisHex: 0x5a3a1a, haut: 0xa9c8e8, bas: 0x3a3a4a, chaussures: 0x2a2a2a, blouse: true, cheveux: 'chauve', cheveuxHex: 0xd8d8d8, sourcilsHex: 0xb0b0b0, lunettes: true, moustache: 0xd0d0d0 }));
+  return C;
+}

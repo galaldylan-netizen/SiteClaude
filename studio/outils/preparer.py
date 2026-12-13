@@ -37,10 +37,13 @@ def voix(L, V, dst):
     if MOTEUR == "say":
         subprocess.run(["say", "-v", V.get("say", "Thomas"), "-r", str(V.get("say_debit", 190)), "-o", brut + ".aiff", L["texte"]], check=True); src = brut + ".aiff"
     else:
-        subprocess.run([EDGE, "--voice", V["edge"], f"--rate={L.get('debit', V.get('debit', '+5%'))}", f"--pitch={L.get('pitch', V.get('pitch', '+0Hz'))}",
+        # « cri » : réplique criée (plus aiguë, plus rapide, plus forte) — retours Dylan : des gens qui crient à certains moments
+        cri = L.get("cri"); deb_ = L.get('debit', '+16%' if cri else V.get('debit', '+5%'))
+        pit = L.get('pitch') or (f"{int(V.get('pitch', '+0Hz').replace('Hz', '')) + 28:+d}Hz" if cri else V.get('pitch', '+0Hz'))
+        subprocess.run([EDGE, "--voice", V["edge"], f"--rate={deb_}", f"--pitch={pit}",
                         "--text", L["texte"], "--write-media", brut + ".mp3"], check=True, capture_output=True); src = brut + ".mp3"
     # silences de début/fin retirés, volume normalisé
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse," + ("loudnorm=I=-11:TP=-.8,acompressor=threshold=-14dB:ratio=4:makeup=2" if L.get("cri") else "loudnorm=I=-16:TP=-1.5"),
                     "-ar", str(SR), "-ac", "1", dst], check=True)
     os.remove(src)
 

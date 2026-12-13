@@ -1,0 +1,304 @@
+{
+ "id": "ep04",
+ "titre": "Le chasseur qui cherchait son père",
+ "fps": 30,
+ "debut": 0.3,
+ "repliques": [
+  {
+   "id": "r0",
+   "qui": "kai",
+   "texte": "Papaaaa ! T'es où ?!",
+   "cri": true,
+   "pause": 0,
+   "sous": "*PAPAAAA !* T'es où ?!"
+  },
+  {
+   "id": "r1",
+   "qui": "narrateur",
+   "texte": "Son père, le plus grand chasseur du monde, a disparu. Un seul indice : une carte.",
+   "pause": 0.1
+  },
+  {
+   "id": "r2",
+   "qui": "kai",
+   "texte": "La forêt des géants ?! J'y vais !",
+   "cri": true,
+   "pause": 0.1,
+   "sous": "La forêt des géants ?! *J'y vais !*",
+   "tenue": 0.3
+  },
+  {
+   "id": "r3",
+   "qui": "narrateur",
+   "texte": "La forêt des géants.",
+   "pause": 0.1
+  },
+  {
+   "id": "r4",
+   "qui": "kai",
+   "texte": "Aaaah ! Un monstre !",
+   "cri": true,
+   "pause": 0.05,
+   "sous": "*AAAAH !* Un monstre !",
+   "tenue": 0.4
+  },
+  {
+   "id": "r5",
+   "qui": "narrateur",
+   "texte": "Trois jours sans dormir.",
+   "pause": 0.1,
+   "tenue": 0.3
+  },
+  {
+   "id": "r6",
+   "qui": "ines",
+   "texte": "Ton père ? Il est passé ici… il dormait debout !",
+   "pause": 0.15
+  },
+  {
+   "id": "r7",
+   "qui": "kai",
+   "texte": "Quoi ?! Le plus grand chasseur du monde ?!",
+   "cri": true,
+   "pause": 0.05,
+   "sous": "*QUOI ?!* Le plus grand chasseur du monde ?!"
+  },
+  {
+   "id": "r8",
+   "qui": "narrateur",
+   "texte": "Au sommet… sa cabane.",
+   "pause": 0.15
+  },
+  {
+   "id": "r9",
+   "qui": "kai",
+   "texte": "Papa ?!",
+   "cri": true,
+   "pause": 0.1,
+   "sous": "*PAPA ?!*",
+   "tenue": 0.6
+  },
+  {
+   "id": "r10",
+   "qui": "narrateur",
+   "texte": "Personne. Juste une lettre… et un oreiller.",
+   "pause": 0.05,
+   "tenue": 0.1
+  },
+  {
+   "id": "r11",
+   "qui": "pere",
+   "texte": "Kaï. Le vrai secret d'un grand chasseur… c'est le sommeil. Dors sur ça.",
+   "pause": 0.15,
+   "sous": "Kaï. Le vrai secret d'un grand chasseur… *c'est le sommeil.* Dors sur ça."
+  },
+  {
+   "id": "r12",
+   "qui": "narrateur",
+   "texte": "Forme papillon, dessus matelassé, côtés en maille.",
+   "pause": 0.1,
+   "tenue": 1.0
+  },
+  {
+   "id": "r13",
+   "qui": "kai",
+   "texte": "J'ai jamais aussi bien dormi !",
+   "cri": true,
+   "pause": 0.1,
+   "sous": "J'ai jamais aussi *bien dormi !*",
+   "tenue": 0.1
+  },
+  {
+   "id": "r14",
+   "qui": "pere",
+   "texte": "Hé ! C'est mon oreiller !",
+   "cri": true,
+   "pause": 0.1,
+   "sous": "*HÉ !* C'est MON oreiller !",
+   "tenue": 0.3
+  },
+  {
+   "id": "r15",
+   "qui": "kai",
+   "texte": "Nuvely. Trente-neuf quatre-vingt-dix. Le lien est dans la bio.",
+   "pause": 0.15,
+   "sous": "*Nuvely* 39,90.- Le lien est dans la bio.",
+   "tenue": 1.4
+  }
+ ],
+ "sons": [
+  {
+   "a": "r0-0.15",
+   "son": "impact",
+   "gain": 0.9
+  },
+  {
+   "a": "r0",
+   "son": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "a": "r1",
+   "son": "pop",
+   "gain": 0.4
+  },
+  {
+   "a": "r2>",
+   "son": "taiko",
+   "gain": 0.9
+  },
+  {
+   "a": "r2>",
+   "son": "impact",
+   "gain": 0.8
+  },
+  {
+   "a": "r3-0.1",
+   "son": "whoosh",
+   "gain": 0.7
+  },
+  {
+   "a": "r4-0.2",
+   "son": "rugit",
+   "gain": 0.9
+  },
+  {
+   "a": "r4",
+   "son": "impact",
+   "gain": 0.8
+  },
+  {
+   "a": "r5",
+   "son": "baille",
+   "gain": 0.5
+  },
+  {
+   "a": "r6",
+   "son": "pop",
+   "gain": 0.6
+  },
+  {
+   "a": "r7",
+   "son": "tilt",
+   "gain": 0.8
+  },
+  {
+   "a": "r7",
+   "son": "impact",
+   "gain": 0.6
+  },
+  {
+   "a": "r8",
+   "son": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "a": "r9-0.15",
+   "son": "clic",
+   "gain": 0.8
+  },
+  {
+   "a": "r9>",
+   "son": "chute",
+   "gain": 0.6
+  },
+  {
+   "a": "r10+1.0",
+   "son": "froisse",
+   "gain": 0.6
+  },
+  {
+   "a": "r11",
+   "son": "scintille",
+   "gain": 0.5
+  },
+  {
+   "a": "r11>",
+   "son": "froisse",
+   "gain": 0.6
+  },
+  {
+   "a": "r12",
+   "son": "scintille",
+   "gain": 1
+  },
+  {
+   "a": "r12+1.2",
+   "son": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "a": "r12+2.3",
+   "son": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "a": "r13-0.2",
+   "son": "ding",
+   "gain": 0.8
+  },
+  {
+   "a": "r14-0.2",
+   "son": "clic",
+   "gain": 0.9
+  },
+  {
+   "a": "r14",
+   "son": "impact",
+   "gain": 0.9
+  },
+  {
+   "a": "r15",
+   "son": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "a": "r15+2.2",
+   "son": "caisse",
+   "gain": 1
+  }
+ ],
+ "musique": [
+  {
+   "de": "r0-0.2",
+   "a": "r1",
+   "style": "epique",
+   "gain": 0.8
+  },
+  {
+   "de": "r1",
+   "a": "r2",
+   "style": "tension",
+   "gain": 0.6
+  },
+  {
+   "de": "r2",
+   "a": "r6",
+   "style": "epique",
+   "gain": 0.9
+  },
+  {
+   "de": "r6",
+   "a": "r8",
+   "style": "lofi",
+   "gain": 0.5
+  },
+  {
+   "de": "r8",
+   "a": "r11",
+   "style": "tension",
+   "gain": 0.8
+  },
+  {
+   "de": "r11",
+   "a": "r12",
+   "style": "lofi",
+   "gain": 0.6
+  },
+  {
+   "de": "r12",
+   "style": "epique",
+   "gain": 0.85
+  }
+ ]
+}

@@ -32,11 +32,11 @@ function cheveux(tete, o) { const hc = o.cheveuxHex ?? 0x3a2414, M = sm(hc, { ro
   const calotte = () => fur(dome(Mp), 21);
   // volume arrière + côtés (sans le devant) : carré, cheveux longs
   const arriere = (r, th, y, seed) => { const m = new T.Mesh(new T.SphereGeometry(r, 40, 24, Math.PI / 2 + 1.0, Math.PI * 2 - 2.0, 0, Math.PI * th), Mp); m.position.set(0, y, -.02); m.castShadow = true; H.add(m); fur(m, seed); return m; };
-  if (st === 'kai') { // coiffure manga : calotte qui dégage le front + grosses mèches pointues relevées vers l'arrière + frange en V
+  if (st === 'kai' || st === 'kaiA') { // coiffure manga : calotte qui dégage le front + grosses mèches pointues relevées vers l'arrière + frange en V
     const cap = new T.Mesh(new T.SphereGeometry(.322, 40, 20, 0, Math.PI * 2, 0, Math.PI * .44), Mp); cap.position.set(0, .26, -.01); cap.rotation.x = -.5; cap.scale.set(1.02, 1, 1.04); cap.castShadow = true; H.add(cap);
     const C0 = new T.Vector3(0, .26, -.01), UP = new T.Vector3(0, 1, 0), BK = new T.Vector3(0, 0, -1), Y = new T.Vector3(0, 1, 0);
-    const pique = (th, ph, len, r, kUp, kBk, courbe, plat = .5, versBas = false) => { // th : angle depuis le haut, ph : autour (0 = devant)
-      const n = new T.Vector3(Math.sin(th) * Math.sin(ph), Math.cos(th), Math.sin(th) * Math.cos(ph)); const p = C0.clone().addScaledVector(n, .29);
+    const pique = (th, ph, len, r, kUp, kBk, courbe, plat = .5, versBas = false, rad = .29) => { // th : angle depuis le haut, ph : autour (0 = devant)
+      const n = new T.Vector3(Math.sin(th) * Math.sin(ph), Math.cos(th), Math.sin(th) * Math.cos(ph)); const p = C0.clone().addScaledVector(n, rad);
       const d = n.clone().addScaledVector(UP, kUp).addScaledVector(BK, kBk).normalize(); const ref = versBas ? UP.clone().negate() : UP; let z = ref.clone().addScaledVector(d, -d.dot(ref)); if (z.lengthSq() < 1e-4) z = BK.clone(); z.normalize().negate();
       const x = new T.Vector3().crossVectors(d, z); const m4 = new T.Matrix4().makeBasis(x, d, z); const m = new T.Mesh(geoMeche(r, len, courbe, plat), M); m.quaternion.setFromRotationMatrix(m4); m.position.copy(p); m.castShadow = true; H.add(m); return m; };
     // couronne (vers le haut et l'arrière)
@@ -47,6 +47,14 @@ function cheveux(tete, o) { const hc = o.cheveuxHex ?? 0x3a2414, M = sm(hc, { ro
     [[1.5, 1.9, .2, .1], [1.5, -1.9, .2, .1], [1.55, 2.4, .22, .11], [1.55, -2.4, .22, .11], [1.6, 2.85, .24, .12], [1.6, -2.85, .24, .12], [1.6, Math.PI, .25, .12]].forEach(([th, ph, l, r]) => pique(th, ph, l, r, -1.2, .7, -.35, .5, true));
     // frange : mèches larges qui tombent sur le front en V, en dégageant les yeux
     [[.9, .48, .2, .13, -1.4, -.1, .5], [.85, .14, .23, .14, -1.6, -.15, .5], [.85, -.2, .21, .13, -1.6, -.15, .5], [.92, -.55, .19, .12, -1.4, -.1, .5], [1.05, .95, .17, .1, -1.2, -.2, .4], [1.05, -.95, .17, .1, -1.2, -.2, .4]].forEach(([th, ph, l, r, u, b, c]) => pique(th, ph, l, r, u, b, -c, .45, true));
+    if (st === 'kaiA') { // version ANIME : grosses pointes sauvages vers le haut et les côtés, frange pointue jusqu'aux sourcils, pattes devant les oreilles
+      if (st === 'kaiA') { cap.scale.set(1.04, .9, 1.06); cap.userData.sansEncre = true; }
+      [[.32, 0, .42, .15], [.36, .55, .4, .14], [.36, -.55, .4, .14], [.5, 1.15, .36, .13], [.5, -1.15, .36, .13]].forEach(([th, ph, l, r]) => pique(th, ph, l, r, 2.2, -.25, .5, .5, false, .3));
+      [[.1, 0, .5, .17, 1.6, .5, .9], [.3, .9, .48, .16, 1.3, .3, .8], [.3, -.9, .48, .16, 1.3, .3, .8], [.35, 2.0, .5, .16, 1.2, .9, .8], [.35, -2.0, .5, .16, 1.2, .9, .8], [.3, Math.PI, .52, .17, 1.0, 1.2, .8],
+       [.75, 1.4, .42, .15, .7, .2, .7], [.75, -1.4, .42, .15, .7, .2, .7], [.85, 2.3, .4, .15, .5, .9, .6], [.85, -2.3, .4, .15, .5, .9, .6], [.55, .45, .42, .15, 1.4, -.1, .8], [.55, -.45, .42, .15, 1.4, -.1, .8]].forEach(([th, ph, l, r, u, b, c]) => pique(th, ph, l, r, u, b, c, .55));
+      [[.62, 0, .34, .12], [.64, .3, .33, .12], [.64, -.3, .33, .12], [.7, .58, .31, .115], [.7, -.58, .31, .115], [.8, .85, .28, .105], [.8, -.85, .28, .105]].forEach(([th, ph, l, r], i) => pique(th + .04, ph, l * (i < 3 ? .58 : .68), r * 1.1, -2.8 - (i % 2) * .4, .15, -.35, .38, true, .322));
+      [[.42, .5, .4, .14], [.42, -.5, .4, .14], [.55, 1.05, .38, .13], [.55, -1.05, .38, .13]].forEach(([th, ph, l, r]) => pique(th, ph, l, r, 1.3, -.05, .7, .5, false, .31));
+      [[1.25, 1.3, .26, .09], [1.25, -1.3, .26, .09]].forEach(([th, ph, l, r]) => pique(th, ph, l, r, -2.0, -.1, -.3, .4, true)); }
     return H; }
   if (st === 'carre') { calotte(); arriere(.335, .66, .27, 22); return H; }
   if (st === 'chignon') { calotte(); arriere(.325, .5, .26, 22); const b = sph(H, .12, Mp, 0, .56, -.2); fur(b, 25); return H; }
@@ -88,6 +96,10 @@ export function perso(par, o: any) {
   if (o.blouse) { sph(torse, .31, sm(0xfbfbf8, { roughness: .8 }), 0, .26, 0, 1.03, 1.42, .74); rbox(torse, .14, .5, .02, .01, haut, 0, .45, .215); rbox(torse, .1, .06, .02, .01, sm(0x5a9fd0), .12, .44, .22); } // blouse + badge
   if (o.pyjama) for (let i = 0; i < 4; i++) { const r = new T.Mesh(new T.TorusGeometry(.29, .012, 8, 40), sm(o.pyjama)); r.position.set(0, .12 + i * .13, 0); r.rotation.x = Math.PI / 2; r.scale.set(1, .72, 1); torse.add(r); }
   cyl(torse, .07, .08, .12, peau, 0, .7, 0); // cou
+  if (o.sac) { const cu = sm(o.sac, { roughness: .8 }), sg = sm(0x3a2a1e, { roughness: .6 }); const sb = rbox(torse, .44, .48, .22, .07, cu, 0, .36, -.3); rbox(torse, .34, .16, .08, .04, sm(new T.Color(o.sac).multiplyScalar(.8).getHex()), 0, .26, -.43); // sac à dos + poche
+    rbox(torse, .46, .1, .24, .04, cu, 0, .63, -.3); [-1, 1].forEach((s) => { const br = rbox(torse, .06, .5, .03, .012, sg, s * .17, .4, .215); br.rotation.z = s * .08; cyl(torse, .018, .018, .03, sm(0xd8c070, { metalness: .6, roughness: .3 }), s * .17, .3, .235).rotation.x = Math.PI / 2; });
+    const rl = cyl(torse, .07, .07, .4, sm(0xb85a3a), 0, .68, -.3); rl.rotation.z = Math.PI / 2; } // sac de couchage roulé
+  if (o.ceinture) { const cb = sm(o.ceinture, { roughness: .6 }); [-1, 1].forEach((s) => rbox(bassin, .12, .14, .08, .03, cb, s * .2, .02, .2)); }
   // tête
   const tete = grp(torse, 0, .74, 0); sph(tete, .3, peau, 0, .25, 0, 1.0, 1.04, .94, 44);
   [-1, 1].forEach((s) => sph(tete, .06, peau, s * .29, .24, -.01, .55, 1, .8)); // oreilles
@@ -115,7 +127,7 @@ export function perso(par, o: any) {
   // bras
   const bras = [1, -1].map((s) => { const e = grp(torse, s * .36, .58, 0); sph(e, .11, haut, 0, 0, 0); caps(e, .085, .2, haut, 0, -.17, 0);
     const c = grp(e, 0, -.34, 0); caps(c, .075, .18, o.manches === 'courtes' ? peau : haut, 0, -.13, 0); if (o.manches !== 'courtes') cyl(c, .08, .08, .04, haut, 0, -.25, 0);
-    const main = sph(c, .075, peau, 0, -.32, .005, .9, 1.05, .75); sph(c, .03, peau, s * -.06, -.3, .03, 1, 1.4, 1); return { e, c, main }; });
+    const main = sph(c, .075, peau, 0, -.32, .005, .9, 1.05, .75); if (o.gants) { cyl(c, .082, .078, .09, sm(o.gants, { roughness: .8 }), 0, -.24, 0, 20); } sph(c, .03, peau, s * -.06, -.3, .03, 1, 1.4, 1); return { e, c, main }; });
   // jambes + baskets
   const jambes = [1, -1].map((s) => { const h = grp(bassin, s * .14, -.04, 0); caps(h, .105, .24, bas, 0, -.2, 0);
     const gn = grp(h, 0, -.44, 0); caps(gn, .09, .22, bas, 0, -.17, 0); rbox(gn, .17, .12, .3, .05, ch, 0, -.39, .05); if (o.jambieres) for (let i = 0; i < 3; i++) { const r = new T.Mesh(new T.TorusGeometry(.088, .016, 8, 28), sm(o.jambieres, { roughness: .9 })); r.position.set(0, -.12 - i * .07, 0); r.rotation.x = Math.PI / 2 + (i % 2 ? .12 : -.12); gn.add(r); } rbox(gn, .18, .04, .31, .02, semelle, 0, -.45, .05); return { h, g: gn }; });
@@ -129,10 +141,10 @@ const SOUR = { neutre: [0, 0], joie: [.02, .1], fatigue: [-.015, -.25], zombie: 
 export function exprPerso(c, ex, bo = 'ferme') { c.ex = ex; c.bo = bo; const [h, b] = PAUP[ex] || PAUP.neutre, [dy, rot] = SOUR[ex] || SOUR.neutre;
   c.yeux.forEach(({ ph, pb, sour, cerne, s }, i) => { ph.rotation.x = -Math.PI / 2 + cl(h, -.15, 1) * 2.95; pb.rotation.x = Math.PI / 2 - cl(b, 0, 1) * 1.6;
     sour.position.y = .395 + dy + (ex === 'malin' && i === 0 ? .03 : 0); sour.rotation.z = Math.PI / 2 + s * rot * (ex === 'malin' && i === 1 ? -1 : 1); cerne.visible = ex === 'fatigue' || ex === 'zombie' || ex === 'baille'; });
-  const k = ex === 'baille' ? 'baille' : bo === 'petit' ? 'petit' : bo === 'grand' ? (ex === 'joie' ? 'grand_sourire' : 'grand') : ex === 'joie' ? 'grand_sourire' : ex === 'malin' ? 'malin' : ex === 'choc' ? 'o' : ex === 'fatigue' || ex === 'zombie' ? 'triste' : ex === 'colere' ? 'plat' : ex === 'dort' ? 'petit' : 'sourire';
+  const k = ex === 'baille' ? 'baille' : bo === 'petit' ? 'petit' : bo === 'grand' ? (ex === 'joie' ? 'grand_sourire' : 'grand') : ex === 'joie' ? 'grand_sourire' : ex === 'malin' ? 'malin' : ex === 'choc' ? 'o' : ex === 'fatigue' || ex === 'zombie' || ex === 'triste' ? 'triste' : ex === 'determine' ? 'plat' : ex === 'colere' ? 'plat' : ex === 'dort' ? 'petit' : 'sourire';
   c.bm.map = texBouche(k); c.bm.needsUpdate = true; }
 // clignement (à appeler à chaque image, après l'expression)
-export function cligne(c, t, ph = 0) { const u = (t + ph * 1.7) % 3.3; if (u < .14 && c.ex !== 'dort') { const k = Math.sin(u / .14 * Math.PI); c.yeux.forEach(({ ph: P }) => { P.rotation.x = P.rotation.x + (1.45 - P.rotation.x) * k; }); } }
+export function cligne(c, t, ph = 0) { const u = (t + ph * 1.7) % 3.3; if (u < .14 && c.ex !== 'dort') { const k = Math.sin(u / .14 * Math.PI); if (c.cligneA) return c.cligneA(k); c.yeux.forEach(({ ph: P }) => { P.rotation.x = P.rotation.x + (1.45 - P.rotation.x) * k; }); } }
 
 // ---------- danse exagérée + twerk ----------
 const qa = new T.Quaternion(), qb = new T.Quaternion(), qI = new T.Quaternion();
