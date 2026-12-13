@@ -59,6 +59,12 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
   - ep05 `nuvely_pirates_tresor.mp4`, ep06 `nuvely_geant_murs.mp4`, ep07 `nuvely_carnet_genie_v2.mp4` (~34 s chacune).
   - ep07 v2 (demande de Dylan « on ne reconnaît pas Death Note ») : démon ORIGINAL qui croque une pomme derrière Kaï (`personnages/demon.ts`, crâne pâle à cornes, cape, ailes) dans le hook, « pourquoi », « évidemment » et le prix.
   - preparer.py : `"cri": true` et son `tonnerre`.
+- **Règle FIN (Dylan, 13/12/2026)** : toujours la même chute — quelqu'un tombe/s'endort sur le Nuvely → « J'ai bien dormi… c'était quoi ce truc ? » → Kaï dit le prix. Histoires FARFELUES, hook qui fait comprendre l'univers.
+- **Règle DÉCOR (Dylan)** : le décor est la priorité n°1 — le plus détaillé possible, en respectant les codes de l'anime (univers ORIGINAUX, sans noms ni designs copiés).
+- Série 3 pubs « genre anime » v2 (13/12/2026) :
+  - ep08 ninja `nuvely_ninjas_masques.mp4` (27,8 s) : forêt de géants `decors/foretninja.ts`, ninjas masqués à manteau noir + emblème croissant-nuage rouge ORIGINAL (options perso3d `manteau`, `masque`, `epaules`), clones, spirale → le ninja atterrit sur le Nuvely.
+  - ep09 pirate `nuvely_festin_capitaine.mp4` (31,3 s) : festin sur le navire `decors/festin.ts`, roi des mers, ventre qui gonfle → bascule sur le trésor.
+  - ep10 combattants `nuvely_trop_puissant.mp4` (31,2 s) : `decors/combat.ts` (plaines à pitons en strates, ville de dômes, chambre ronde x = 300, prairie à moutons, nuage d'or), aura dorée (dans Ep10), Kaï aux cheveux dorés (`castingGenre('combat')`, `C.kaiOr`) qui ne peut plus s'éteindre → le maître sort le Nuvely.
 - En pause : 3 pubs comparatives dans la ville (`shonen/pub_voisins.js`, `pub_bus.js`, `pub_test.js` à écrire) — à reprendre, éventuellement dans le studio.
 
 ## Projets vidéo

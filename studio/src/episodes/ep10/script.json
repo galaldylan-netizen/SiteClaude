@@ -1,0 +1,222 @@
+{
+ "id": "ep10",
+ "titre": "Trop puissant pour dormir",
+ "fps": 30,
+ "debut": 0.3,
+ "repliques": [
+  {
+   "id": "r0",
+   "qui": "kai",
+   "texte": "Aaaaah ! Puissance maximum !",
+   "pause": 0,
+   "cri": true,
+   "sous": "*AAAAAH !* Puissance *maximum !*"
+  },
+  {
+   "id": "r1",
+   "qui": "narrateur",
+   "texte": "Depuis sa transformation, Kaï brille. Jour et nuit.",
+   "pause": 0.12
+  },
+  {
+   "id": "r2",
+   "qui": "ines",
+   "texte": "Kaï ! Il est trois heures du matin ! Éteins-toi !",
+   "pause": 0.12,
+   "cri": true,
+   "sous": "Kaï ! Il est 3 h du matin ! *Éteins-toi !*"
+  },
+  {
+   "id": "r3",
+   "qui": "kai",
+   "texte": "J'essaie ! Mais je n'y arrive pas !",
+   "pause": 0.12,
+   "cri": true,
+   "sous": "J'essaie ! *Mais je n'y arrive pas !*"
+  },
+  {
+   "id": "r4",
+   "qui": "narrateur",
+   "texte": "Il a essayé de méditer…",
+   "pause": 0.12
+  },
+  {
+   "id": "r5",
+   "qui": "narrateur",
+   "texte": "…de compter les moutons…",
+   "pause": 0.5
+  },
+  {
+   "id": "r6",
+   "qui": "albert",
+   "texte": "Monte sur le nuage, petit !",
+   "pause": 0.4,
+   "cri": true,
+   "sous": "Monte sur *le nuage*, petit !"
+  },
+  {
+   "id": "r7",
+   "qui": "albert",
+   "texte": "Ton énergie déborde parce que ta tête repose mal.",
+   "pause": 0.12
+  },
+  {
+   "id": "r8",
+   "qui": "kai",
+   "texte": "Alors apprenez-moi la technique ultime !",
+   "pause": 0.12,
+   "cri": true,
+   "sous": "Alors apprenez-moi *la technique ultime !*"
+  },
+  {
+   "id": "r9",
+   "qui": "albert",
+   "texte": "La voici.",
+   "pause": 0.12,
+   "sous": "*La voici.*"
+  },
+  {
+   "qui": "narrateur",
+   "texte": "Forme papillon. Dessus matelassé. Côtés en maille.",
+   "pause": 0.12,
+   "sous": "*Forme papillon.* Dessus matelassé. Côtés en maille.",
+   "id": "r10"
+  },
+  {
+   "id": "r11",
+   "qui": "narrateur",
+   "texte": "Il pose la tête… et toute la ville s'éteint. Enfin.",
+   "pause": 0.12,
+   "sous": "Il pose la tête… et toute la ville *s'éteint.* Enfin."
+  },
+  {
+   "id": "r12",
+   "qui": "kai",
+   "texte": "J'ai bien dormi ! C'était quoi, ce truc ?",
+   "sous": "J'ai bien dormi ! *C'était quoi, ce truc ?*",
+   "cri": true,
+   "pause": 0.5
+  },
+  {
+   "id": "r13",
+   "qui": "kai",
+   "texte": "Nuvely. Trente-neuf quatre-vingt-dix. Le lien est dans la bio.",
+   "pause": 0.15,
+   "sous": "*Nuvely* 39,90.- Le lien est dans la bio.",
+   "tenue": 1.4
+  }
+ ],
+ "sons": [
+  {
+   "a": "0.1",
+   "son": "aura",
+   "gain": 1
+  },
+  {
+   "a": "r0>",
+   "son": "impact",
+   "gain": 0.9
+  },
+  {
+   "a": "r1",
+   "son": "aura",
+   "gain": 0.5
+  },
+  {
+   "a": "r2-0.1",
+   "son": "tilt",
+   "gain": 0.6
+  },
+  {
+   "a": "r3>",
+   "son": "aura",
+   "gain": 0.6
+  },
+  {
+   "a": "r4+0.9",
+   "son": "boom",
+   "gain": 1
+  },
+  {
+   "a": "r5",
+   "son": "boing",
+   "gain": 0.6
+  },
+  {
+   "a": "r5+0.4",
+   "son": "boing",
+   "gain": 0.5
+  },
+  {
+   "a": "r6-0.3",
+   "son": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "a": "r8>",
+   "son": "aura",
+   "gain": 0.6
+  },
+  {
+   "a": "r9",
+   "son": "scintille",
+   "gain": 0.9
+  },
+  {
+   "a": "r10",
+   "son": "scintille",
+   "gain": 0.8
+  },
+  {
+   "a": "r11+1",
+   "son": "chute",
+   "gain": 0.6
+  },
+  {
+   "a": "r11>",
+   "son": "ronfle",
+   "gain": 0.6
+  },
+  {
+   "a": "r13+2.2",
+   "son": "caisse",
+   "gain": 1
+  },
+  {
+   "a": "r12-0.2",
+   "son": "ding",
+   "gain": 0.6
+  }
+ ],
+ "musique": [
+  {
+   "de": "r0-0.2",
+   "a": "r2",
+   "style": "epique",
+   "gain": 0.85
+  },
+  {
+   "de": "r2",
+   "a": "r6",
+   "style": "joyeux",
+   "gain": 0.7
+  },
+  {
+   "de": "r6",
+   "a": "r10",
+   "style": "epique",
+   "gain": 0.8
+  },
+  {
+   "de": "r10",
+   "a": "r13",
+   "style": "lofi",
+   "gain": 0.55
+  },
+  {
+   "de": "r13",
+   "style": "epique",
+   "gain": 0.85
+  }
+ ]
+}

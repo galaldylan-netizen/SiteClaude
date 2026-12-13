@@ -131,6 +131,9 @@ def son(nom):
     if nom == "pouf": d = .5; t = tt(d); return _n(_bruit(m(d), 25) * _env(m(d), .003, .12), .55)  # nuage de fumée ninja
     if nom == "shuriken": d = .4; t = tt(d); return .25 * (_fm(3000 + 800 * np.sin(2 * np.pi * 30 * t)) * .4 + _bruit(m(d), 2)) * np.sin(np.pi * t / d) ** 2
     if nom == "taiko": d = .9; t = tt(d); return _n(_fm(95 * np.exp(-t * 4) + 55) * _env(m(d), .002, .25) + .3 * _bruit(m(d), 12) * _env(m(d), .001, .03), .9)
+    if nom == "aura": d = 2.2; t = tt(d); return _n((_bruit(m(d), 40) * (1 + .5 * np.sin(2 * np.pi * 11 * t)) + .6 * _fm(80 + 120 * t / d)) * np.minimum(t / .4, 1) * np.minimum((d - t) / .3, 1), .7)  # montée de puissance
+    if nom == "rayon": d = 1.6; t = tt(d); return _n((.8 * _fm(300 + 80 * np.sin(2 * np.pi * 7 * t)) + _bruit(m(d), 6)) * np.minimum(t / .08, 1) * np.exp(-t * 1.2), .8)  # rayon d'énergie
+    if nom == "vague": d = 2.0; t = tt(d); return _n(_bruit(m(d), 120) * np.sin(np.pi * t / d) ** 1.5, .7)  # grosse vague
     raise ValueError("bruitage inconnu : " + nom)
 
 

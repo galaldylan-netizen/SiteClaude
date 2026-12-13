@@ -1,0 +1,221 @@
+{
+ "id": "ep09",
+ "titre": "Le festin du capitaine",
+ "fps": 30,
+ "debut": 0.3,
+ "repliques": [
+  {
+   "id": "r0",
+   "qui": "kai",
+   "texte": "Encore de la viande !",
+   "pause": 0,
+   "cri": true,
+   "sous": "Encore de *la viande !*"
+  },
+  {
+   "id": "r1",
+   "qui": "narrateur",
+   "texte": "Sur le navire, le capitaine fête sa victoire. Il mange depuis six heures.",
+   "pause": 0.12
+  },
+  {
+   "id": "r2",
+   "qui": "albert",
+   "texte": "Capitaine ! Il n'y a plus rien dans la cuisine !",
+   "pause": 0.12,
+   "cri": true,
+   "sous": "Capitaine ! *Il n'y a plus rien* dans la cuisine !"
+  },
+  {
+   "id": "r3",
+   "qui": "kai",
+   "texte": "Alors pêchez-moi le roi des mers !",
+   "pause": 0.12,
+   "cri": true,
+   "sous": "Alors pêchez-moi *le roi des mers !*"
+  },
+  {
+   "id": "r4",
+   "qui": "narrateur",
+   "texte": "Ils l'ont pêché. Il l'a mangé.",
+   "pause": 0.12,
+   "sous": "Ils l'ont pêché. *Il l'a mangé.*"
+  },
+  {
+   "id": "r5",
+   "qui": "ines",
+   "texte": "Capitaine, votre ventre ! Il va exploser !",
+   "pause": 0.12,
+   "cri": true,
+   "sous": "Capitaine, votre ventre ! *Il va exploser !*"
+  },
+  {
+   "id": "r6",
+   "qui": "kai",
+   "texte": "Encore… une… bouchée…",
+   "pause": 0.12,
+   "debit": "-12%"
+  },
+  {
+   "id": "r7",
+   "qui": "narrateur",
+   "texte": "Le capitaine bascule en arrière…",
+   "pause": 0.12
+  },
+  {
+   "id": "r8",
+   "qui": "narrateur",
+   "texte": "…et tombe pile sur le trésor de l'équipage.",
+   "pause": 0.05,
+   "sous": "…et tombe pile *sur le trésor* de l'équipage."
+  },
+  {
+   "id": "r9",
+   "qui": "narrateur",
+   "texte": "Forme papillon. Dessus matelassé. Côtés en maille.",
+   "pause": 0.12,
+   "sous": "*Forme papillon.* Dessus matelassé. Côtés en maille."
+  },
+  {
+   "id": "r10",
+   "qui": "narrateur",
+   "texte": "Il s'endort en une seconde. Le ventre plein.",
+   "pause": 0.12,
+   "sous": "Il s'endort *en une seconde.* Le ventre plein."
+  },
+  {
+   "id": "r11",
+   "qui": "kai",
+   "texte": "J'ai bien dormi ! C'était quoi, ce truc ?",
+   "pause": 0.5,
+   "cri": true,
+   "sous": "J'ai bien dormi ! *C'était quoi, ce truc ?*"
+  },
+  {
+   "id": "r12",
+   "qui": "kai",
+   "texte": "Nuvely. Trente-neuf quatre-vingt-dix. Le lien est dans la bio.",
+   "pause": 0.15,
+   "sous": "*Nuvely* 39,90.- Le lien est dans la bio.",
+   "tenue": 1.4
+  }
+ ],
+ "sons": [
+  {
+   "a": "r0-0.1",
+   "son": "impact",
+   "gain": 0.8
+  },
+  {
+   "a": "r0>",
+   "son": "pop",
+   "gain": 0.6
+  },
+  {
+   "a": "r1+.8",
+   "son": "pop",
+   "gain": 0.5
+  },
+  {
+   "a": "r1+1.6",
+   "son": "pop",
+   "gain": 0.5
+  },
+  {
+   "a": "r2-0.1",
+   "son": "tilt",
+   "gain": 0.6
+  },
+  {
+   "a": "r3>",
+   "son": "vague",
+   "gain": 0.9
+  },
+  {
+   "a": "r4",
+   "son": "rugit",
+   "gain": 0.7
+  },
+  {
+   "a": "r4+1",
+   "son": "pop",
+   "gain": 0.8
+  },
+  {
+   "a": "r5-0.1",
+   "son": "boing",
+   "gain": 0.8
+  },
+  {
+   "a": "r6",
+   "son": "boing",
+   "gain": 0.6
+  },
+  {
+   "a": "r7",
+   "son": "chute",
+   "gain": 0.7
+  },
+  {
+   "a": "r8+0.6",
+   "son": "impact",
+   "gain": 0.8
+  },
+  {
+   "a": "r8+0.6",
+   "son": "froisse",
+   "gain": 1
+  },
+  {
+   "a": "r9",
+   "son": "scintille",
+   "gain": 0.8
+  },
+  {
+   "a": "r10>",
+   "son": "ronfle",
+   "gain": 0.8
+  },
+  {
+   "a": "r11-0.2",
+   "son": "ding",
+   "gain": 0.6
+  },
+  {
+   "a": "r12+2.2",
+   "son": "caisse",
+   "gain": 1
+  }
+ ],
+ "musique": [
+  {
+   "de": "r0-0.2",
+   "a": "r2",
+   "style": "joyeux",
+   "gain": 0.8
+  },
+  {
+   "de": "r2",
+   "a": "r5",
+   "style": "epique",
+   "gain": 0.8
+  },
+  {
+   "de": "r5",
+   "a": "r9",
+   "style": "tension",
+   "gain": 0.8
+  },
+  {
+   "de": "r9",
+   "a": "r12",
+   "style": "lofi",
+   "gain": 0.55
+  },
+  {
+   "de": "r12",
+   "style": "epique",
+   "gain": 0.85
+  }
+ ]
+}

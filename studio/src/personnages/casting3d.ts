@@ -61,6 +61,18 @@ export function castingGenre(par, genre) {
     C.albert = A({ peauHex: 0xecc2a0, irisHex: 0x5a3a1a, cheveux: 'chauve', cheveuxHex: 0xd8d8d8, sourcilsHex: 0xb0b0b0, lunettes: true, moustache: 0xd0d0d0, ...SOL });
     C.geant = A({ peauHex: 0xe8a888, irisHex: 0x3a2a1a, haut: 0xe0a080, bas: 0x6a4a3a, chaussures: 0xe0a080, cheveux: 'court', cheveuxHex: 0x3a2418, taille: 13 });
   }
+  if (genre === 'ninja') { // tenue de ninja orange à épaules sombres + bandeau à plaque ; ninjas masqués en long manteau noir à nuées rouges (emblème ORIGINAL)
+    const NJ = { ...KAI, haut: 0xf2861c, bas: 0xf2861c, chaussures: 0x1f2a44, epaules: 0x1c2233, bandeau: 0x1f2a44, bandeauR: .03, ceinture: 0x1c2233 };
+    C.kai = A(NJ); C.clones = [0, 1, 2, 3, 4, 5].map(() => A(NJ));
+    const MQ = (h, m, cheveux, ch, t = 1.06) => A({ peauHex: 0xe8c0a0, irisHex: 0x8a1a1a, haut: 0x15141a, bas: 0x15141a, chaussures: 0x15141a, manteau: 0x111016, masque: m, cheveux, cheveuxHex: ch, taille: t, gants: 0x15141a });
+    C.masques = [MQ(0, 0xc8141e, 'court', 0x1a1a22, 1.1), MQ(0, 0x6a2ad8, 'queue', 0x3a1a1a, 1.02), MQ(0, 0x1a8a5a, 'chauve', 0x1a1a1a, 1.14)];
+  }
+  if (genre === 'combat') { // kimono de combat orange, ceinture + poignets + bottes bleu nuit ; version « transformée » aux cheveux dorés
+    const GI = { haut: 0xf2861c, bas: 0xf2861c, chaussures: 0x1f2a5a, bottes: 0x1f2a5a, ceinture: 0x1f2a5a, gants: 0x1f2a5a, col: true, manches: 'courtes' };
+    C.kai = A({ ...KAI, ...GI }); C.kaiOr = A({ ...KAI, ...GI, cheveuxHex: 0xffd83a, sourcilsHex: 0xe0b020, irisHex: 0x2ad0c8 });
+    C.albert = A({ peauHex: 0xecc2a0, irisHex: 0x5a3a1a, haut: 0xd8b04a, manches: 'courtes', bas: 0xf0a030, short: true, chaussures: 0x8a5a2a, cheveux: 'chauve', cheveuxHex: 0xf4f4f4, sourcilsHex: 0xf4f4f4, lunettes: true, moustache: 0xf4f4f4, echarpe: 0xd8282a, taille: .9 });
+    C.ines = A({ peauHex: 0xffd9bd, irisHex: 0x2f9f6a, haut: 0xf0a0c0, bas: 0xf0a0c0, pyjama: 0xffffff, chaussures: 0xffffff, cheveux: 'bonnet', cheveuxHex: 0x6a3420, joues: true, bonnet: 0x8a6ad8 });
+  }
   if (genre === 'genie') {
     C.kai = A({ ...KAI, haut: 0x2a2f3c, bas: 0x2a2f3c, chaussures: 0x15151a, costume: 0x8a1a22 });
     C.albert = A({ peauHex: 0xecc2a0, irisHex: 0x5a3a1a, haut: 0x6a5a4a, bas: 0x3a3a3a, chaussures: 0x2a2a2a, trench: 0xc8b088, chapeau: 'feutre', feutre: 0x5a4a3a, cheveux: 'chauve', cheveuxHex: 0xd8d8d8, sourcilsHex: 0xb0b0b0, lunettes: true, moustache: 0xd0d0d0 });
