@@ -56,7 +56,8 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
 - **Mode anime** (`personnages/anime.ts`, `animiser(c)`, `castingAnime`) : cel-shading, contours, yeux peints, menton en V. Dylan veut la qualité MAX et des décors très détaillés (`decors/aventure.ts` : île, forêt des géants, sommet, cabane).
 - Pub « chasseur » `ep04` (36,2 s, univers chasseur ORIGINAL inspiré du genre, sans noms ni persos de l'anime demandé) : Kaï crie « Papaaa ! » → carte → forêt + monstre → Inès « il dormait debout » → cabane vide, lettre + Nuvely → réveil → le père surgit « C'est MON oreiller ! » → prix. `voix-ia/rendu/nuvely_chasseur_pere.mp4`.
 - **Pubs « genre anime »** (Dylan, 13/12/2026 : One Piece / L'Attaque des Titans / Death Note, « respecte les tenues » et « décors emblématiques ») : univers ORIGINAUX (pub commerciale), codes du genre seulement. `castingGenre(par, 'pirate'|'soldat'|'genie')` + options de `perso3d` (chapeau paille/feutre, harnais, lames, cape, costume, trench, echarpe, short, bottes). Décors : `decors/pirate.ts` (navire, tempête, île au trésor), `decors/murs.ts` (ville fortifiée, porte, canons, géant), `decors/nuitville.ts` (chambre, rue néon, toit sous la pluie).
-  - ep05 `nuvely_pirates_tresor.mp4`, ep06 `nuvely_geant_murs.mp4`, ep07 `nuvely_carnet_genie.mp4` (~34 s chacune).
+  - ep05 `nuvely_pirates_tresor.mp4`, ep06 `nuvely_geant_murs.mp4`, ep07 `nuvely_carnet_genie_v2.mp4` (~34 s chacune).
+  - ep07 v2 (demande de Dylan « on ne reconnaît pas Death Note ») : démon ORIGINAL qui croque une pomme derrière Kaï (`personnages/demon.ts`, crâne pâle à cornes, cape, ailes) dans le hook, « pourquoi », « évidemment » et le prix.
   - preparer.py : `"cri": true` et son `tonnerre`.
 - En pause : 3 pubs comparatives dans la ville (`shonen/pub_voisins.js`, `pub_bus.js`, `pub_test.js` à écrire) — à reprendre, éventuellement dans le studio.
 
