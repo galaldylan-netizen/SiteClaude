@@ -2,39 +2,249 @@
  "id": "ep02",
  "titre": "Tout le monde est fatigué",
  "fps": 30,
- "debut": 3.5,
+ "debut": 0.3,
  "repliques": [
-  {"id": "r1", "qui": "narrateur", "texte": "Dans cette ville, tout le monde se réveille fatigué…", "pause": 0},
-  {"id": "r2", "qui": "narrateur", "texte": "Même les chats.", "pause": 0.15, "tenue": 0.9},
-  {"id": "r3", "qui": "ines", "texte": "Trois cafés… et j'ai toujours sommeil.", "pause": 0.1},
-  {"id": "r4", "qui": "albert", "texte": "Mon oreiller est plus plat qu'une crêpe.", "pause": 0.15},
-  {"id": "r5", "qui": "narrateur", "texte": "Tous… sauf Kaï.", "pause": 0.2, "tenue": 0.5},
-  {"id": "r6", "qui": "ines", "texte": "Mais c'est quoi ton secret ?", "pause": 0.1},
-  {"id": "r7", "qui": "kai", "texte": "Je dors sur un Nuvely.", "sous": "Je dors sur un *Nuvely.*", "pause": 0.1},
-  {"id": "r8", "qui": "narrateur", "texte": "Forme papillon, dessus matelassé, côtés en maille.", "pause": 0.15},
-  {"id": "r9", "qui": "narrateur", "texte": "Le soir même, toute la ville a craqué.", "pause": 0.15, "tenue": 0.6},
-  {"id": "r10", "qui": "narrateur", "texte": "Et au réveil… c'est plus la même ville.", "pause": 0.2, "tenue": 1.6},
-  {"id": "r11", "qui": "narrateur", "texte": "Nuvely. Trente-neuf quatre-vingt-dix au lieu de cinquante-neuf quatre-vingt-dix. Lien en bio.", "sous": "*Nuvely.* 39,90.- au lieu de 59,90.- Lien en bio.", "pause": 0.1, "tenue": 1.4}
+  {
+   "id": "r0",
+   "qui": "narrateur",
+   "texte": "Dans cette ville…",
+   "pause": 0
+  },
+  {
+   "id": "r1",
+   "qui": "narrateur",
+   "texte": "…tout le monde se réveille fatigué.",
+   "sous": "Tout le monde se réveille fatigué…",
+   "pause": 3.55
+  },
+  {
+   "id": "r2",
+   "qui": "narrateur",
+   "texte": "Même les chats.",
+   "pause": 0.15,
+   "tenue": 0.9
+  },
+  {
+   "id": "r3",
+   "qui": "ines",
+   "texte": "Trois cafés… et j'ai toujours sommeil.",
+   "pause": 0.1
+  },
+  {
+   "id": "r4",
+   "qui": "albert",
+   "texte": "Mon oreiller est plat comme une crêpe.",
+   "pause": 0.15
+  },
+  {
+   "id": "r5",
+   "qui": "narrateur",
+   "texte": "Tous… sauf Kaï.",
+   "pause": 0.2,
+   "tenue": 0.5
+  },
+  {
+   "id": "r6",
+   "qui": "ines",
+   "texte": "Mais c'est quoi ton secret ?",
+   "pause": 0.1
+  },
+  {
+   "id": "r7",
+   "qui": "kai",
+   "texte": "Je dors sur un Nuvely.",
+   "sous": "Je dors sur un *Nuvely.*",
+   "pause": 0.1
+  },
+  {
+   "id": "r8",
+   "qui": "narrateur",
+   "texte": "Forme papillon, dessus matelassé, côtés en maille.",
+   "pause": 0.15
+  },
+  {
+   "id": "r9",
+   "qui": "narrateur",
+   "texte": "Le soir même, toute la ville a craqué.",
+   "pause": 0.15,
+   "tenue": 0.6
+  },
+  {
+   "id": "r10",
+   "qui": "narrateur",
+   "texte": "Et au réveil… c'est plus la même ville.",
+   "pause": 0.2,
+   "tenue": 1.6
+  },
+  {
+   "id": "r11",
+   "qui": "narrateur",
+   "texte": "Nuvely. Trente-neuf quatre-vingt-dix au lieu de cinquante-neuf quatre-vingt-dix. Lien en bio.",
+   "sous": "*Nuvely.* 39,90.- au lieu de 59,90.- Lien en bio.",
+   "pause": 0.1,
+   "tenue": 1.4
+  }
  ],
  "sons": [
-  {"a": "0.05", "son": "whoosh", "gain": 0.7},
-  {"a": "r1-0.08", "son": "scratch", "gain": 0.9},
-  {"a": "r1+1.2", "son": "baille", "gain": 0.8},
-  {"a": "r2", "son": "miaou"}, {"a": "r2>+0.2", "son": "miaou", "gain": 0.7}, {"a": "r2>+0.7", "son": "chute", "gain": 0.6},
-  {"a": "r3-0.05", "son": "whoosh", "gain": 0.6}, {"a": "r3>+0.05", "son": "baille", "gain": 0.6},
-  {"a": "r4", "son": "whoosh", "gain": 0.6}, {"a": "r4>", "son": "ronfle", "gain": 0.8},
-  {"a": "r5+0.6", "son": "boom", "gain": 0.7},
-  {"a": "r6", "son": "tilt"}, {"a": "r7>", "son": "ding"},
-  {"a": "r8", "son": "scintille"}, {"a": "r8+1.0", "son": "whoosh", "gain": 0.5}, {"a": "r8+2.0", "son": "whoosh", "gain": 0.5},
-  {"a": "r9", "son": "grillon"}, {"a": "r9+1.0", "son": "ronfle", "gain": 0.6}, {"a": "r9>+0.3", "son": "miaou", "gain": 0.5},
-  {"a": "r10>", "son": "impact", "gain": 0.7},
-  {"a": "r11+2.2", "son": "caisse"}
+  {
+   "a": "r0-0.25",
+   "son": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "a": "r0>+0.1",
+   "son": "boom",
+   "gain": 0.5
+  },
+  {
+   "a": "r1-0.12",
+   "son": "scratch",
+   "gain": 0.9
+  },
+  {
+   "a": "r1-0.05",
+   "son": "notif",
+   "gain": 0.9
+  },
+  {
+   "a": "r1+0.25",
+   "son": "notif",
+   "gain": 0.9
+  },
+  {
+   "a": "r1+0.55",
+   "son": "notif",
+   "gain": 0.9
+  },
+  {
+   "a": "r1>+0.05",
+   "son": "baille",
+   "gain": 0.8
+  },
+  {
+   "a": "r2",
+   "son": "miaou"
+  },
+  {
+   "a": "r2>+0.35",
+   "son": "chute",
+   "gain": 0.6
+  },
+  {
+   "a": "r2>+0.75",
+   "son": "pop",
+   "gain": 0.8
+  },
+  {
+   "a": "r3-0.05",
+   "son": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "a": "r3>+0.05",
+   "son": "baille",
+   "gain": 0.6
+  },
+  {
+   "a": "r4",
+   "son": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "a": "r4>",
+   "son": "ronfle",
+   "gain": 0.8
+  },
+  {
+   "a": "r5+0.6",
+   "son": "boom",
+   "gain": 0.7
+  },
+  {
+   "a": "r6",
+   "son": "tilt"
+  },
+  {
+   "a": "r7>",
+   "son": "ding"
+  },
+  {
+   "a": "r8",
+   "son": "scintille"
+  },
+  {
+   "a": "r8+1.0",
+   "son": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "a": "r8+2.0",
+   "son": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "a": "r9",
+   "son": "grillon"
+  },
+  {
+   "a": "r9+0.6",
+   "son": "clic",
+   "gain": 0.8
+  },
+  {
+   "a": "r9+1.0",
+   "son": "clic",
+   "gain": 0.8
+  },
+  {
+   "a": "r9+1.4",
+   "son": "ronfle",
+   "gain": 0.6
+  },
+  {
+   "a": "r9>+0.3",
+   "son": "ronfle",
+   "gain": 0.5
+  },
+  {
+   "a": "r10>",
+   "son": "impact",
+   "gain": 0.7
+  },
+  {
+   "a": "r11+2.2",
+   "son": "caisse"
+  }
  ],
  "musique": [
-  {"de": "0", "a": "r1", "style": "danse", "gain": 1.0},
-  {"de": "r1+0.3", "a": "r5", "style": "lofi", "gain": 0.8},
-  {"de": "r5+0.6", "a": "r9", "style": "danse", "gain": 0.6},
-  {"de": "r9", "a": "r10>", "style": "lofi", "gain": 0.6},
-  {"de": "r10>", "style": "danse", "gain": 0.85}
+  {
+   "de": "r0>",
+   "a": "r1",
+   "style": "danse",
+   "gain": 1.0
+  },
+  {
+   "de": "r1+0.3",
+   "a": "r5",
+   "style": "lofi",
+   "gain": 0.8
+  },
+  {
+   "de": "r5+0.6",
+   "a": "r9",
+   "style": "danse",
+   "gain": 0.6
+  },
+  {
+   "de": "r9",
+   "a": "r10>",
+   "style": "lofi",
+   "gain": 0.6
+  },
+  {
+   "de": "r10>",
+   "style": "danse",
+   "gain": 0.85
+  }
  ]
 }

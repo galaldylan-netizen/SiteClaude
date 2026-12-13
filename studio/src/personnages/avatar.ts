@@ -81,7 +81,7 @@ export function avatar(par, o: any) {
   const tex = {}; const c: any = { g, bassin, torse, tete, bras, jambes, fm, o, S, ex: 'neutre', bo: 'ferme', face: (ex, bo) => tex[ex + bo] || (tex[ex + bo] = visage(o, ex, bo)) };
   expr(c, 'neutre'); return c;
 }
-export function expr(c, ex, bo = 'ferme') { c.ex = ex; c.bo = bo; c.fm.map = c.face(ex, bo); c.fm.needsUpdate = true; }
+export function expr(c, ex, bo = 'ferme') { if (c.setExpr) return c.setExpr(ex, bo); c.ex = ex; c.bo = bo; c.fm.map = c.face(ex, bo); c.fm.needsUpdate = true; }
 export function bouche(c, amp) { expr(c, c.ex, amp < .12 ? 'ferme' : amp < .45 ? 'petit' : 'grand'); }
 export function poser(c, x, z, ry = 0, y = 0) { c.g.visible = true; c.g.position.set(x, y, z); c.g.rotation.set(0, ry, 0); }
 

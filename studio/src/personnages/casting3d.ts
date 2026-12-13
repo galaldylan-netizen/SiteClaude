@@ -1,0 +1,19 @@
+// @ts-nocheck
+// Casting « 3D soigné » : Kaï (cheveux rouges en pointes, yeux ambre, sweat vert sauge), Inès, M. Albert, habitants, chats en fourrure.
+import { perso, chat3d } from './perso3d';
+import { rnd } from '../moteur/outils3d';
+
+export function casting3d(par) {
+  const C: any = {};
+  const KAI = { peauHex: 0xf2c39a, irisHex: 0xe8901a, cheveux: 'kai', cheveuxHex: 0xe0302a, sourcilsHex: 0xa01818 };
+  C.kai = perso(par, { ...KAI, haut: 0x6fa58f, bas: 0xeee3cc, chaussures: 0xc8643c, sweat: 0x5a8f7a });
+  C.kaiPyj = perso(par, { ...KAI, haut: 0x9cc3e6, bas: 0x9cc3e6, chaussures: 0xf6efe0, pyjama: 0xf6efe0 });
+  C.ines = perso(par, { peauHex: 0xffd9bd, irisHex: 0x2f8f5a, haut: 0xc8643c, bas: 0x7a4426, chaussures: 0x5a3020, tablier: 0xf6efe0, cheveux: 'carre', cheveuxHex: 0x7a4426, joues: true, manches: 'courtes' });
+  C.albert = perso(par, { peauHex: 0xecc2a0, irisHex: 0x5a3a1a, haut: 0xa9c8e8, bas: 0x6b5a4a, chaussures: 0x3a2a1a, blouse: true, cheveux: 'chauve', cheveuxHex: 0xd8d8d8, sourcilsHex: 0xb0b0b0, lunettes: true, moustache: 0xd0d0d0 });
+  const PEAUX = [0xf2c39a, 0xc98b5e, 0x8a5a3a, 0xffd9bd, 0xe0a878], HAUTS = [0xe8433a, 0x3aa0e8, 0xffc93c, 0x4fc36b, 0x9b6ad8, 0xff8a3c, 0x2f4f8a, 0xf6efe0];
+  const COIF = ['court', 'afro', 'queue', 'casquette', 'bonnet', 'chignon', 'court', 'carre'];
+  C.foule = Array.from({ length: 8 }, (_, i) => perso(par, { peauHex: PEAUX[i % 5], irisHex: [0x3a2414, 0x2f6f9a, 0x2f8f5a][i % 3], haut: HAUTS[i], bas: [0x2f3a5a, 0x6b5a4a, 0x3a3a3a, 0xeee3cc][i % 4], chaussures: [0x2a2a2a, 0xf6efe0, 0xc8643c][i % 3],
+    cheveux: COIF[i], cheveuxHex: [0x2a1a12, 0x1a1a1a, 0xe8c86a, 0x5a3a1a, 0xa0522d][i % 5], casquette: [0xd9534f, 0x2f6fe0][i % 2], bonnet: [0x4a7bd0, 0xe8433a][i % 2], joues: i % 3 === 0, taille: .93 + rnd(i) * .12 }));
+  C.chats = [{ couleur: 0xf0a04a, ventre: 0xfff1dc, seed: 1 }, { couleur: 0x8a8a92, ventre: 0xd8d8dc, yeux: 0x7ad8ff, seed: 2 }, { couleur: 0x2a2a2e, ventre: 0xf6f6f6, seed: 3 }, { couleur: 0xf6efe0, ventre: 0xffffff, yeux: 0x5ac85a, seed: 4 }].map((o) => chat3d(par, o));
+  return C;
+}
