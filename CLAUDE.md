@@ -47,6 +47,9 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
 - Danse par capture de mouvement : `outils/pose.py` (MediaPipe, venv pose-env) → `outils/retarget.py` → `public/danses/danse1.json` (590 images à 30 i/s), appliquée avec `danse(c, D, image)`.
 - Musique : beat ORIGINAL `danse` (99 BPM) dans preparer.py. La chanson de la vidéo de référence est sous droits : ne pas l'intégrer ; Dylan peut ajouter le son tendance dans TikTok (bibliothèque musicale commerciale).
 - Pub « Tout le monde est fatigué » (`ep02`, 29,6 s) : Kaï danse 3,4 s → toute la ville fatiguée, même les chats → sauf Kaï → Nuvely → toute la ville danse.
+- **Personnages 3D v2** (`personnages/perso3d.ts`, `casting3d.ts`) — niveau des références TikTok de Dylan (créatures nocturnes, guirlandes) : yeux 3D + paupières, vraies mèches de cheveux (`cheveux` style kai/carre/chignon…), fesses qui rebondissent, chats en fourrure (shell fur de `lion.ts`, clé de cache partagée sinon timeout). Rendu avec `--timeout=120000`.
+- Retours Dylan sur ep02 : narrateur dit « Dans cette ville… » AVANT la danse ; danse fidèle à la référence (twerk) ; mouvements EXAGÉRÉS (`danseShow`, ex 1.4, twerkAmp 1.2) ; dodos et réveils DANS les maisons (`decors/chambres3d.ts`) ; jamais de chats dans l'eau ; chaque détail soigné (cheveux).
+- ep02 v2 : `voix-ia/rendu/nuvely_ville_fatiguee_v2.mp4` (29,9 s, Kaï).
 - En pause : 3 pubs comparatives dans la ville (`shonen/pub_voisins.js`, `pub_bus.js`, `pub_test.js` à écrire) — à reprendre, éventuellement dans le studio.
 
 ## Projets vidéo
