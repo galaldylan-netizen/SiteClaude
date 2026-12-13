@@ -128,8 +128,8 @@ export const Ep10: React.FC = () => <Episode id="ep10" construire={construire} p
   // 13. prix — en plein jour sur la place : Kaï pouce levé, Inès, le maître sur son nuage, le Nuvely qui flotte, les pitons au loin
   plan(deb('r13') - .1, tl.duree + 1, 'prix', (w, lt, t, cam) => { raz(w, t, false); const k = w.C.kai; poser(k, 0, 4, 0); pose(k, 'pouce', t); parle(k, 'kai', t, 'joie');
     const i = w.C.ines; poser(i, -1.3, 3.2, .3); pose(i, 'salut', t); expr(i, 'joie'); cligne(i, t, 1); surNuage(w, t, 1.5, 1.0, 3.0, -.4); pose(w.C.albert, 'pouce', t, 2);
-    w.NH.visible = true; w.NH.scale.setScalar(.34); w.NH.position.set(.75, 2.45 + Math.sin(t * 2.5) * .05, 4.6); w.NH.rotation.set(.75, Math.sin(lt) * .25, 0); w.cle.position.set(1.5, 4, 7.5); w.cle.target.position.set(.75, 2.3, 4.6); w.cle.intensity = 6;
-    faceSur(w, .3, 2.4, 6.6, 6); camSet(cam, -.1, 2.1, 10.4 - eo(p(lt, 0, 1.2)) * .5, 0, 1.6, 3.6, 46); },
+    w.NH.visible = true; w.NH.scale.setScalar(.34); w.NH.position.set(0, 2.95 + Math.sin(t * 2.5) * .05, 4.6); w.NH.rotation.set(.75, Math.sin(lt) * .25, 0); w.cle.position.set(1.5, 4, 7.5); w.cle.target.position.set(0, 2.7, 4.6); w.cle.intensity = 6;
+    faceSur(w, .3, 2.4, 6.6, 6); camSet(cam, -.1, 2.0, 10.6 - eo(p(lt, 0, 1.2)) * .4, 0, .95, 3.6, 46); },
     (lt, t) => <><Hook lignes={['NUVELY']} k={p(lt, 0, .3)} /><CartePrix k={p(lt, .9, 1.4)} t={t} y={1130} /></>);
   P[P.length - 1].sansSousTitres = (lt) => lt > .9;
   return P;

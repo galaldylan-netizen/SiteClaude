@@ -216,7 +216,8 @@ def preparer(script_path, refaire=False):
         ts = quand(s["a"]); b = son(s["son"]) * s.get("gain", 1); i = int(ts * SR); k = min(len(b), n - i)
         if i >= 0 and k > 0: fx[i:i + k] += b[:k]
         sons.append({"t": round(ts, 3), "son": s["son"]})
-    for m_ in S.get("musique", []):
+    # règle Dylan (13/12/2026) : PAS de musique de fond, il ajoute la sienne dans TikTok. Réactiver avec --musique.
+    for m_ in (S.get("musique", []) if "--musique" in sys.argv else []):
         a_, b_ = quand(m_["de"]), (quand(m_["a"]) if m_.get("a") else duree); s = musique(m_["style"], b_ - a_) * m_.get("gain", 1); i = int(a_ * SR); mu[i:i + len(s)] += s[:n - i]
     # la musique s'efface sous la voix (ducking)
     ve = np.convolve(np.abs(v), np.ones(SR // 10) / (SR // 10), "same"); duck = 1 - .5 * np.clip(ve / .05, 0, 1)

@@ -32,6 +32,9 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
 - **Ne jamais écrire ni dire « Petitbourg »** dans aucune vidéo : dire « dans cette ville » (demande de Dylan, 12/2026).
 - **Dézoomer** : Dylan a trouvé les vidéos postées « trop zoomées ». Plans plus larges partout (DEZOOM 1,65 dans `shonen/outils.js`, 1,35 dans le studio). Gros plans rares.
 - **Tout le texte à l'écran en jaune** (#FFE135, contour noir) : « ça capte l'attention ».
+- **PAS de musique de fond** (Dylan, 13/12/2026) : il ajoute la sienne dans TikTok. `preparer.py` ignore `musique` sauf avec `--musique`. Bruitages gardés.
+- **Texte qui ne clignote JAMAIS** : sous-titres par groupes (≤ 3 mots, ≤ 16 lettres, une ligne) sans animation, gardés pendant les pauses < 0,7 s ; hook et puces affichés nets dès la 1re image. **Aucun flash blanc / fondu / effet flou** (`Flash` désactivé). Vérifier à chaque vidéo (planche à 10 i/s sur le début).
+- **Zone sûre TikTok** (`ZS` dans `habillage/Habillage.tsx`) : texte entre y 280 et 1340, x 90–900 ; hook y 300, sous-titres 1180, puces ≤ 1320, carte prix y 900 → cadrer les visages AU-DESSUS de y ≈ 900 dans le plan prix.
 
 ## Studio vidéo `studio/` (Remotion + React + TS + Three.js) — créé le 13/12/2026
 - Brief de Dylan : « studio de production » d'épisodes verticaux 30–60 s, ville européenne miniature + personnages style manga, humour, codes TikTok, 100 % gratuit (aucune API payante, voix `say` de macOS ou équivalent gratuit).

@@ -36,7 +36,7 @@ function construire(s: T.Scene) {
 }
 function raz(w, t) { const C = w.C; [C.kai, ...C.clones, ...C.masques].forEach((c) => { c.g.visible = false; c.g.rotation.order = 'XYZ'; c.g.rotation.set(0, 0, 0); });
   w.foule.forEach((g) => (g.visible = false)); w.poufs.forEach((g) => (g.visible = false)); w.SP.visible = false; w.spl.intensity = 0;
-  w.NH.visible = false; w.NH.rotation.set(0, 0, 0); w.NH.scale.setScalar(.45); w.cle.intensity = 0; w.face.intensity = 0; w.V.animer(t); w.A.set('jour', [0, 1, -10]); w.A.ciel.visible = false; w.A.nuages.visible = false;
+  w.NH.visible = false; w.NH.rotation.order = 'XYZ'; w.NH.rotation.set(0, 0, 0); w.NH.scale.setScalar(.45); w.cle.intensity = 0; w.face.intensity = 0; w.V.animer(t); w.A.set('jour', [0, 1, -10]); w.A.ciel.visible = false; w.A.nuages.visible = false;
   w.V.foret.couvercle.rotation.x = -1.9; }
 const faceSur = (w, x, y, z, i = 6, c = 0xfff0e0) => { w.face.position.set(x, y, z); w.face.intensity = i; w.face.color.set(c); };
 const pouf = (w, i, x, y, z, k) => { if (k <= 0 || k >= 1) return; const g = w.poufs[i]; g.visible = true; g.position.set(x, y, z); g.scale.setScalar(.6 + k * 1.6); g.children.forEach((m) => (m.material.opacity = 1 - k)); };
@@ -54,15 +54,15 @@ export const Ep08: React.FC = () => <Episode id="ep08" construire={construire} p
   const trio = (w, t, ex = 'malin') => { w.C.masques.forEach((c, i) => { poser(c, -1.6 + i * 1.6, -1.2 - (i === 1 ? .5 : 0), 0); pose(c, i === 1 ? 'hanches' : 'garde', t, i); expr(c, ex); cligne(c, t, i); }); };
 
   // 0. HOOK — Kaï bondit à travers la forêt en criant, les trois ninjas masqués l'attendent sur le sentier
-  plan(0, deb('r1') - .1, 'hook', (w, lt, t, cam, d) => { raz(w, t); trio(w, t); const k = w.C.kai; const e = eo(p(lt, 0, 1.2));
-    poser(k, 2.0 - e * 2.0, 7 - e * 4.2, Math.PI + .25, .6 - e * .6 + Math.sin(e * Math.PI) * .4); pose(k, e < 1 ? 'saut' : 'garde', t); parle(k, 'kai', t, 'colere');
-    faceSur(w, 1.5, 3, .5, 6); camSet(cam, 2.0 - e * .3, 1.1, -.6, .8 - e * .8, 2.1 - e * .3, 5 - e * 2, 52); },
+  plan(0, deb('r1') - .1, 'hook', (w, lt, t, cam, d) => { raz(w, t); const k = w.C.kai; const e = eo(p(lt, 0, 1.0));
+    poser(k, -.6 + e * .6, -3 + e * 4.6, .1, Math.sin(e * Math.PI) * 1.6); pose(k, e < 1 ? 'saut' : 'garde', t); parle(k, 'kai', t, 'colere');
+    faceSur(w, .5, 2.6, 4.4, 7); camSet(cam, 1.1, 1.3, 6.2 - e * .5, -.2, 2.3 - e * .4, -6, 50); },
     (lt) => <><Hook lignes={HOOK} k={p(lt, .02, .25)} /><Vitesse k={lt < 1.1 ? .8 : 0} cy={900} /><Flash k={.7 - lt * 4} /></>);
   // 1. la forêt — panoramique depuis les hauteurs (grue qui descend), puis les trois ninjas masqués devant l'arbre sacré
   const r1b = mot('r1', 7);
   plan(deb('r1') - .1, r1b, 'foret', (w, lt, t, cam, d) => { raz(w, t); trio(w, t); const e = eio(p(lt, 0, d)); camSet(cam, 14 - e * 6, 22 - e * 15, 24 - e * 10, -2, 6 - e * 4, -12 + e * 8, 52); },
     (lt) => <Puce txt="La forêt du village caché" y={1480} k={p(lt, .2, .5)} />);
-  plan(r1b, deb('r2') - .1, 'masques', (w, lt, t, cam) => { raz(w, t); trio(w, t); faceSur(w, 0, 2.6, 1.8, 5); camSet(cam, .4, 1.4, 4.2 - lt * .3, 0, 1.6, -1.2, 46); },
+  plan(r1b, deb('r2') - .1, 'masques', (w, lt, t, cam) => { raz(w, t); trio(w, t); faceSur(w, 0, 2.6, 1.8, 5); camSet(cam, .2, 1.5, 5.6 - lt * .3, 0, 1.45, -1.2, 46); },
     (lt) => <Puce txt="Les ninjas masqués" y={1480} k={p(lt, .05, .35)} />);
   // 2. « Tu es trop faible, gamin ! » — le chef, en contre-plongée
   plan(deb('r2') - .1, deb('r3') - .1, 'faible', (w, lt, t, cam) => { raz(w, t); trio(w, t); const c = w.C.masques[1]; pose(c, 'pointe', t); parle(c, 'masque', t, 'malin');
@@ -79,7 +79,7 @@ export const Ep08: React.FC = () => <Episode id="ep08" construire={construire} p
     w.foule.forEach((g, i) => { const ta = T2 + (i % 10) * .04; if (lt < ta) return; g.visible = true; const a = (i / 30) * Math.PI * 1.1 - Math.PI * .05, r = 4.5 + (i % 3) * 1.6;
       const sur = i >= 24; if (sur) g.position.set(-6 + (i - 24) * 2.4, 10.7, -9 + (i - 24) * -.4); else g.position.set(Math.cos(a) * r * 1.2, 0, 2.6 + Math.sin(a) * r * .6 + 1);
       g.rotation.set(0, sur ? 0 : Math.PI + (rnd(i) - .5) * .6, 0); if (i < 8) pouf(w, 6 + i, g.position.x, g.position.y, g.position.z, (lt - ta) / .6); });
-    const e = eio(p(lt, T2 - .1, d)); camSet(cam, 1.5 + e * 5, 2.2 + e * 7, -3.5 - e * 4, 0, 1.4 + e * 2, 3 - e * 1, 46 + e * 8); },
+    const e = eio(p(lt, T2 - .1, d)); camSet(cam, 4.6 + e * 3, 2.0 + e * 6, -.4 - e * 3, 0, 1.4 + e * 1.5, 3.2, 46 + e * 8); },
     (lt) => { const T1 = w3[1] - w3[0], T2 = w3[2] - w3[0]; return <><Ono txt="POUF !" x={300} y={620} k={lt / .7} taille={130} /><Ono txt="×10" x={760} y={560} k={(lt - T1) / .8} taille={170} /><Ono txt="×50 !!" x={540} y={560} k={(lt - T2) / 1.2} taille={200} /></>; });
   // 5. « IMPOSSIBLE ! » — gros plan du chef masqué, zoom choc
   plan(deb('r5') - .1, deb('r6') - .1, 'impossible', (w, lt, t, cam) => { raz(w, t); trio(w, t, 'choc'); const c = w.C.masques[1]; pose(c, 'choc', t); parle(c, 'masque', t, 'choc');
@@ -95,11 +95,11 @@ export const Ep08: React.FC = () => <Episode id="ep08" construire={construire} p
   plan(deb('r7') - .1, r7b, 'impact', (w, lt, t, cam) => { raz(w, t); const c = w.C.masques[1]; const e = eo(p(lt, 0, .8)); poser(c, 0, -1.7 - e * 6, 0, e * 2.5); pose(c, 'choc', t); expr(c, 'choc'); c.g.rotation.x = -e * 1.4;
     const k = w.C.kai; poser(k, 0, .4, Math.PI); pose(k, 'lance', t); expr(k, 'determine'); w.SP.visible = lt < .25; w.SP.position.set(0, 1.4, -1.2); w.SP.scale.setScalar(2.5); w.spl.intensity = 30;
     camSet(cam, 2.4, 1.6, 2.6, 0, 1.9, -4, 50); }, (lt) => <><Flash k={1 - lt * 5} col="#bff0ff" /><Ono txt="BOUM !" x={540} y={700} k={lt / .7} taille={230} /></>);
-  plan(r7b, deb('r8') - .05, 'vol', (w, lt, t, cam, d) => { raz(w, t); const c = w.C.masques[1]; const u = p(lt, 0, d); const zz = -8 - u * 40; poser(c, 0, zz, 0, 5 + Math.sin(u * 3) * 1.0); pose(c, 'choc', t); expr(c, 'choc'); c.g.rotation.set(t * 9, 0, 0);
-    camSet(cam, 3.2, 6.2, zz + 5.5, 0, 5.6, zz - 1, 50); }, (lt) => <Vitesse k={.9} cy={900} />);
+  plan(r7b, deb('r8') - .05, 'vol', (w, lt, t, cam, d) => { raz(w, t); const c = w.C.masques[1]; const u = p(lt, 0, d); const zz = -8 - u * 40; poser(c, 0, zz, 0, 5 + Math.sin(u * 3) * 1.0); pose(c, 'choc', t); expr(c, 'choc'); c.g.rotation.set(0, Math.PI / 2, t * 5); faceSur(w, 2.5, 6.5, zz, 8);
+    camSet(cam, 4.2, 5.8, zz + 1.2, 0, 5.4, zz - .4, 50); }, (lt) => <Vitesse k={.9} cy={900} />);
   // 8. … et atterrit pile sur le trésor (le coffre ouvert, un Nuvely dedans) — BOING
   plan(deb('r8') - .05, deb('r9') - .1, 'atterrit', (w, lt, t, cam, d) => { raz(w, t); tresor(w, t); const c = w.C.masques[1]; const u = p(lt, .5, 1.0); allonge(c, 1.25 + (1 - u) * 9 + (u >= 1 ? Math.max(0, Math.sin((lt - 1.0) * 14) * .12 * Math.exp(-(lt - 1.0) * 4)) : 0)); expr(c, 'choc');
-    c.g.visible = lt > .5; w.cle.position.set(AX + 2, 5, AZ + 3); w.cle.target.position.set(AX, 1.2, AZ); w.cle.intensity = 5; camSet(cam, AX + 4.8, 2.6, AZ + 5.2, AX - .2, 2.2, AZ - .5, 46); },
+    c.g.visible = lt > .5; w.cle.position.set(AX + 2, 5, AZ + 3); w.cle.target.position.set(AX, 1.2, AZ); w.cle.intensity = 5; faceSur(w, AX + 1.2, 2.6, AZ + 1.6, 6); camSet(cam, AX + 3.2, 3.0, AZ + 2.6, AX + .6, 1.7, AZ - .5, 46); },
     (lt) => <><Flash k={(lt - 1.0) * -5 + 1 > 1 ? 0 : (1 - (lt - 1.0) * 5) * (lt > 1 ? 1 : 0)} /><Ono txt="BOING !" x={560} y={760} k={(lt - 1.0) / .8} taille={200} /></>);
   // 9. produit (1 à 2 s par plan) — dans le coffre, sous un rayon de lumière
   const pr = [deb('r9') - .1, mot('r9', 2), mot('r9', 4), deb('r10') - .1];
@@ -111,18 +111,18 @@ export const Ep08: React.FC = () => <Episode id="ep08" construire={construire} p
   plan(deb('r10') - .1, deb('r11') - .15, 'dort', (w, lt, t, cam, d) => { raz(w, t); tresor(w, t); const c = w.C.masques[1]; allonge(c); expr(c, 'dort');
     const k = w.C.kai; poser(k, AX - 1.06, AZ + 1.68, 2.4); pose(k, 'hanches', t); expr(k, 'choc'); cligne(k, t);
     w.C.clones.slice(0, 3).forEach((cc, i) => { poser(cc, AX + 1.97 + i * .5, AZ - .61 - i * .7, -1.2); pose(cc, 'debout', t, i); expr(cc, 'choc'); });
-    w.cle.position.set(AX + 2, 5, AZ + 3); w.cle.target.position.set(AX, 1.2, AZ); w.cle.intensity = 5; const e = eio(p(lt, 0, d)); camSet(cam, AX + 3.6 - e * .6, 2.9, AZ + 4.3 - e * .7, AX, 1.2, AZ, 46); },
+    w.cle.position.set(AX + 2, 5, AZ + 3); w.cle.target.position.set(AX, 1.2, AZ); w.cle.intensity = 5; faceSur(w, AX + 1.2, 2.6, AZ + 1.6, 6); const e = eio(p(lt, 0, d)); camSet(cam, AX + 3.2 - e * .4, 3.0, AZ + 2.6 - e * .3, AX + .6, 1.3, AZ - .5, 46); },
     (lt) => <><Ono txt="Zzz…" x={380} y={640} k={p(lt, .2, 1.6)} taille={160} /><Puce txt="Endormi en 1 seconde" y={1480} k={p(lt, .3, .6)} /></>);
   // 11. « J'ai bien dormi… C'était quoi, ce truc ? » — il se redresse, s'étire, regarde le Nuvely
   plan(deb('r11') - .15, deb('r12') - .1, 'reveil', (w, lt, t, cam) => { raz(w, t); w.NH.visible = true; const c = w.C.masques[1]; poser(c, AX + .6, AZ + .9, ARY + .6, .55); pose(c, 'assis', t); parle(c, 'masque', t, 'joie');
-    c.bras[1].e.quaternion.setFromEuler(new T.Euler(-.9, 0, .2)); c.g.updateMatrixWorld(true); const hp = new T.Vector3(); c.bras[1].c.getWorldPosition(hp); w.NH.position.set(hp.x, hp.y + .05, hp.z + .1); w.NH.rotation.set(.9, ARY + .6, 0); w.NH.scale.setScalar(.38);
-    faceSur(w, AX + 1.5, 2.6, AZ + 3, 6); camSet(cam, AX + 2.2, 1.6, AZ + 3.4, AX + .5, 1.4, AZ + .8, 42); }, (lt) => <Ono txt="?!" x={800} y={560} k={(lt - 1.2) / .9} taille={190} />);
+    const ry = ARY + .6, fx = Math.sin(ry), fz = Math.cos(ry), cx = AX + .6, cz = AZ + .9; w.NH.rotation.order = 'YXZ'; w.NH.position.set(cx + fx * .45, 1.45, cz + fz * .45); w.NH.rotation.set(1.1, ry, 0); w.NH.scale.setScalar(.34);
+    faceSur(w, cx + fx * 2, 2.6, cz + fz * 2, 7); camSet(cam, cx + fx * 3.4 - fz * .8, 1.9, cz + fz * 3.4 + fx * .8, cx, 1.55, cz, 44); }, (lt) => <Ono txt="?!" x={800} y={560} k={(lt - 1.2) / .9} taille={190} />);
   // 12. prix — Kaï, pouce levé, tous les clones derrière, le Nuvely qui flotte
   plan(deb('r12') - .1, tl.duree + 1, 'prix', (w, lt, t, cam) => { raz(w, t); const k = w.C.kai; poser(k, 0, 1.0, .1); pose(k, 'pouce', t); parle(k, 'kai', t, 'joie');
     w.C.clones.forEach((c, i) => { poser(c, (i % 2 ? 1 : -1) * (1.2 + Math.floor(i / 2) * .9), -.4 - Math.floor(i / 2) * .8, (i % 2 ? -.3 : .3)); pose(c, i % 3 ? 'pouce' : 'salut', t, i); expr(c, 'joie'); cligne(c, t, i); });
-    w.NH.visible = true; w.NH.scale.setScalar(.3); w.NH.position.set(-.85, 2.1 + Math.sin(t * 2.5) * .05, 1.6); w.NH.rotation.set(.75, Math.sin(lt) * .25, 0); w.cle.position.set(1.5, 4, 4); w.cle.target.position.set(.9, 2, 1.4); w.cle.intensity = 6;
-    faceSur(w, .5, 2.4, 3.2, 6); camSet(cam, .1, 2.0, 5.4 - eo(p(lt, 0, 1.2)) * .5, 0, 1.6, 0, 46); },
-    (lt, t) => <><Ono txt="POUF !" x={540} y={600} k={lt / .6} taille={120} /><Hook lignes={['NUVELY']} k={p(lt, 0, .3)} /><CartePrix k={p(lt, .9, 1.4)} t={t} y={1130} /></>);
+    w.NH.visible = true; w.NH.scale.setScalar(.36); w.NH.position.set(0, 2.62 + Math.sin(t * 2.5) * .05, 2.2); w.NH.rotation.set(1.15, Math.sin(lt) * .25, 0); w.cle.position.set(1.5, 4, 4); w.cle.target.position.set(0, 2.6, 2.2); w.cle.intensity = 6;
+    faceSur(w, .5, 2.4, 3.2, 6); camSet(cam, .1, 1.9, 6.0 - eo(p(lt, 0, 1.2)) * .4, 0, 1.05, 0, 46); },
+    (lt, t) => <><Ono txt="POUF !" x={540} y={600} k={lt / .6} taille={120} /><Hook lignes={['NUVELY']} k={p(lt, 0, .3)} /><CartePrix k={p(lt, .9, 1.4)} t={t} y={900} /></>);
   P[P.length - 1].sansSousTitres = (lt) => lt > .9;
   return P;
 }} />;
