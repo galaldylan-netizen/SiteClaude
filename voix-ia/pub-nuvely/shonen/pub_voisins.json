@@ -1,0 +1,69 @@
+[
+ {
+  "sc": "split_reveil",
+  "who": "narr",
+  "voix": "Même rue. Même réveil. Mais pas le même oreiller.",
+  "cap": "Pas le même *oreiller*",
+  "tts": "fr-CH-FabriceNeural",
+  "debit": "+6%",
+  "lead": 1.0,
+  "hold": 0.25
+ },
+ {
+  "sc": "tom_paf",
+  "who": "tom",
+  "voix": "Encore cinq petites minutes.",
+  "cap": "Encore *5 minutes*…",
+  "tts": "fr-FR-YvesNeural",
+  "debit": "+0%",
+  "hold": 1.1
+ },
+ {
+  "sc": "oreillers",
+  "who": "narr",
+  "voix": "Tom, lui, dort sur un oreiller tout plat. Kaï, sur un Nuvéli.",
+  "cap": "Kaï, sur un *Nuvely*",
+  "tts": "fr-CH-FabriceNeural",
+  "debit": "+6%",
+  "hold": 0.5
+ },
+ {
+  "sc": "bonk",
+  "who": "kai",
+  "voix": "Salut Tom !",
+  "cap": "Salut *Tom* !",
+  "tts": "fr-FR-RemyMultilingualNeural",
+  "debit": "+4%",
+  "pitch": "+12Hz",
+  "lead": 0.9,
+  "hold": 1.3
+ },
+ {
+  "sc": "question",
+  "who": "tom",
+  "voix": "Mais comment tu fais pour être en forme comme ça ?",
+  "cap": "Comment tu fais ?!",
+  "tts": "fr-FR-YvesNeural",
+  "debit": "+0%",
+  "hold": 0.2
+ },
+ {
+  "sc": "reponse",
+  "who": "kai",
+  "voix": "Je dors sur un Nuvéli.",
+  "cap": "Je dors sur un *Nuvely.*",
+  "tts": "fr-FR-RemyMultilingualNeural",
+  "debit": "+4%",
+  "pitch": "+12Hz",
+  "hold": 1.5
+ },
+ {
+  "sc": "prix",
+  "who": "narr",
+  "tts": "fr-CH-FabriceNeural",
+  "prix": true,
+  "voix": "Nuvéli. Trente-neuf quatre-vingt-dix. Le lien est en bio.",
+  "cap": "Nuvely 39,90.-",
+  "capw": "*Nuvely.* *39,90.-* Le lien est en bio."
+ }
+]

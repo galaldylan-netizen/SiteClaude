@@ -41,9 +41,14 @@ function dessinVisage(o, ex, bo) {
   if (ex === 'dort') { [-1, 1].forEach(s => { ferme(s, true); sourcil(s, -2, 4); }); }
   if (ex === 'joie') { [-1, 1].forEach(s => { ferme(s, false); sourcil(s, -6, -4); }); }
   if (ex === 'etoiles') { [-1, 1].forEach(s => { spirale(s); sourcil(s, -10, 6); }); }
+  if (ex === 'zombie') { [-1, 1].forEach(s => { oeil(s, .75, .55, .78); sourcil(s, -2, 14); g.strokeStyle = 'rgba(95,45,130,.75)'; g.lineWidth = 9; for (const dd of [28, 42]) { g.beginPath(); g.moveTo(cx + s * dx - 34, ey + dd); g.quadraticCurveTo(cx + s * dx, ey + dd + 16, cx + s * dx + 34, ey + dd - 4); g.stroke(); } }); }
+  if (o.cils && !['dort', 'joie', 'etoiles'].includes(ex)) [-1, 1].forEach(s => { const x = cx + s * dx; g.strokeStyle = ink; g.lineWidth = 6; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(x + s * (30 + k * 6), ey - 18 + k * 8); g.lineTo(x + s * (48 + k * 6), ey - 32 + k * 9); g.stroke(); } });
+  if (o.rides) { g.strokeStyle = 'rgba(140,80,60,.5)'; g.lineWidth = 4; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(cx - 60, ey - 100 - k * 16); g.quadraticCurveTo(cx, ey - 108 - k * 16, cx + 60, ey - 100 - k * 16); g.stroke(); } }
+  if (o.joues || ex === 'joie') { g.fillStyle = 'rgba(255,110,120,.35)'; [-1, 1].forEach(s => { g.beginPath(); g.ellipse(cx + s * 92, ey + 48, 30, 15, 0, 0, 7); g.fill(); }); }
   if (o.cicatrice) { g.strokeStyle = '#b04a4a'; g.lineWidth = 6; g.beginPath(); g.moveTo(cx + 36, ey - 80); g.lineTo(cx + 86, ey + 40); g.stroke(); for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(cx + 44 + k * 12, ey - 56 + k * 28); g.lineTo(cx + 64 + k * 12, ey - 62 + k * 28); g.stroke(); } }
   // nez
   g.strokeStyle = 'rgba(150,70,50,.65)'; g.lineWidth = 5; g.beginPath(); g.moveTo(cx + 4, vy(-.05)); g.lineTo(cx - 6, vy(-.085)); g.lineTo(cx + 4, vy(-.09)); g.stroke();
+  if (o.moustache) { g.fillStyle = o.moustache; g.beginPath(); g.moveTo(cx, vy(-.1)); g.quadraticCurveTo(cx - 50, vy(-.095), cx - 74, vy(-.15)); g.quadraticCurveTo(cx - 40, vy(-.125), cx, vy(-.13)); g.quadraticCurveTo(cx + 40, vy(-.125), cx + 74, vy(-.15)); g.quadraticCurveTo(cx + 50, vy(-.095), cx, vy(-.1)); g.fill(); }
   // bouche
   const my = vy(-.155); g.lineWidth = 6; g.strokeStyle = ink;
   if (bo === 'ferme') { g.beginPath(); if (ex === 'confiant' || ex === 'joie' || ex === 'dort') { g.moveTo(cx - 28, my - 2); g.quadraticCurveTo(cx + 4, my + 10, cx + 34, my - 10); } else if (ex === 'colere') { g.fillStyle = '#fff'; g.fillRect(cx - 34, my - 10, 68, 22); g.strokeRect(cx - 34, my - 10, 68, 22); g.moveTo(cx - 34, my + 1); g.lineTo(cx + 34, my + 1); } else { g.moveTo(cx - 24, my); g.lineTo(cx + 24, my); } g.stroke(); }
@@ -69,7 +74,10 @@ function perso(id, o) {
   const poit = mk(new T.CylinderGeometry(.28 * larg, .2 * larg, .58, 22), haut, 0, .32, 0, torse, .022); poit.scale.z = .72;
   if (o.revers) [-1, 1].forEach(s => { const r = box(.06, .4, .03, TM(o.revers), s * .07 * larg, .45, .19 * larg, torse, .012); r.rotation.z = s * .45; });
   const ceint = mk(new T.TorusGeometry(.215 * larg, .045, 10, 28), TM(o.ceinture), 0, .07, 0, torse, .015); ceint.rotation.x = Math.PI / 2; ceint.scale.y = .74;
-  [-1, 1].forEach(s => { const q = box(.05, .2, .03, TM(o.ceinture), s * .05, -.04, .17 * larg, torse, .012); q.rotation.z = s * .3; });
+  if (o.noeud !== false) [-1, 1].forEach(s => { const q = box(.05, .2, .03, TM(o.ceinture), s * .05, -.04, .17 * larg, torse, .012); q.rotation.z = s * .3; });
+  if (o.jupe) { const j = mk(new T.CylinderGeometry(.22 * larg, .36 * larg, .42, 24), TM(o.jupe), 0, -.2, 0, hanches, .02); j.scale.z = .8; }
+  if (o.tablier) { const tb = box(.42 * larg, .62, .03, TM(o.tablier), 0, .05, .2 * larg, torse, .012); box(.22, .2, .03, TM(o.tablier), 0, .44, .205 * larg, torse, .01); }
+  if (o.capuche) { const cp = mk(new T.TorusGeometry(.16, .07, 10, 24), TM(o.capuche), 0, .64, -.05, torse, .015); cp.rotation.x = Math.PI / 2 + .3; }
   if (o.pecs) [-1, 1].forEach(s => { const pc = sph(.13 * larg, haut, s * .1 * larg, .45, .1 * larg, torse, 14, .015); pc.scale.set(1, .7, .5); });
   const bras = [-1, 1].map(s => { const sh = new T.Group(); sh.position.set(s * .31 * larg, .55, 0); torse.add(sh); sph(.1 * larg, haut, 0, 0, 0, sh, 14, .018);
     capsule(.075 * larg, .2, o.manches === false ? peau : haut, sh, -.16); const cou = new T.Group(); cou.position.y = -.34; sh.add(cou);
@@ -79,7 +87,7 @@ function perso(id, o) {
   const tete = new T.Group(); tete.position.y = .7; torse.add(tete); const hd = new T.Group(); hd.position.y = .27; tete.add(hd);
   const fm = new T.MeshToonMaterial({ gradientMap: GRAD, color: 0xd6d6d6 }); const crane = mk(TETE_GEO, fm, 0, 0, 0, hd, .02); crane.scale.set(1, 1, .95);
   [-1, 1].forEach(s => { const e = sph(.05, peau, s * .195, -.01, -.02, hd, 10, .012); e.scale.set(.45, 1, .75); });
-  if (o.cheveux) o.cheveux(hd, TM(o.cheveuxHex));
+  if (o.cheveux) o.cheveux(hd, TM(o.cheveuxHex), o);
   if (o.bandeau) { const b = mk(new T.TorusGeometry(.205, .03, 8, 40), TM(o.bandeau), 0, .11, -.005, hd, .014); b.rotation.x = Math.PI / 2 - .12; b.scale.set(1, 1, 1);
     [-1, 1].forEach(s => { const q = box(.05, .32, .02, TM(o.bandeau), s * .05, -.02, -.22, hd, .01); q.rotation.set(.5, 0, s * .35); }); }
   const tex = {}; const face = (ex, bo) => tex[ex + bo] || (tex[ex + bo] = dessinVisage(o, ex, bo));
@@ -99,6 +107,17 @@ function cheveuxPics(hd, mat) {
   [[-.13, .15, .13, -.4], [-.04, .17, .16, -.12], [.06, .17, .16, .18], [.15, .14, .12, .45]].forEach(([x, y, z, a]) => { const m = mk(new T.ConeGeometry(.06, .22, 10), mat, x, y, z, hd, .012); m.rotation.set(Math.PI - .45, 0, a); });
 }
 function cheveuxRase(hd, mat) { }
+function baseCheveux(hd, mat, sc = 1) { const b = mk(new T.SphereGeometry(.218, 28, 18), mat, 0, .075, -.045, hd, .018); b.scale.set(1.04 * sc, 1, 1.06 * sc); return b; }
+function frange(hd, mat, n = 5, l = .2) { for (let i = 0; i < n; i++) { const x = -.15 + i * .3 / (n - 1); const m = mk(new T.ConeGeometry(.06, l, 10), mat, x, .16, .14 - Math.abs(x) * .3, hd, .012); m.rotation.set(Math.PI - .5, 0, x * 2.2); } }
+function cheveuxCourts(hd, mat) { baseCheveux(hd, mat); frange(hd, mat, 5, .18);
+  [[.1, .27, -.02], [-.08, .28, .0], [0, .26, -.12], [.16, .2, -.1], [-.15, .22, -.08]].forEach(([x, y, z], i) => { const m = mk(new T.ConeGeometry(.05, .14, 8), mat, x, y, z, hd, .012); m.rotation.set(-.4 + i * .2, 0, x * 3); }); }
+function cheveuxQueue(hd, mat) { baseCheveux(hd, mat); frange(hd, mat, 6, .22);
+  const q = mk(new T.CapsuleGeometry(.075, .34, 6, 12), mat, 0, .05, -.3, hd, .014); q.rotation.x = .5; sph(.05, TM(0xff5a8a), 0, .17, -.24, hd, 10, .01);
+  [-1, 1].forEach(s => { const m = mk(new T.CapsuleGeometry(.05, .2, 6, 10), mat, s * .2, -.04, .02, hd, .012); }); }
+function cheveuxChignon(hd, mat) { baseCheveux(hd, mat); frange(hd, mat, 4, .14); sph(.11, mat, 0, .27, -.12, hd, 16, .014);
+  const fl = mk(new T.TorusGeometry(.21, .035, 8, 32), TM(0xffffff), 0, .1, 0, hd, .01); fl.rotation.x = Math.PI / 2 - .3; }
+function cheveuxVieux(hd, mat) { const c = mk(new T.TorusGeometry(.19, .055, 10, 30, Math.PI * 1.25), mat, 0, .0, -.02, hd, .014); c.rotation.set(Math.PI / 2, 0, -Math.PI * .125 + Math.PI / 2 + Math.PI);
+  const b = mk(new T.CylinderGeometry(.2, .22, .06, 24), TM(0x1f3a8a), 0, .24, -.03, hd, .014); b.rotation.x = -.25; sph(.03, TM(0x1f3a8a), 0, .28, -.04, hd, 8, .01); }
 
 // ---------- poses ----------
 const POSE0 = c => { c.jambes.forEach(j => { j.hip.rotation.set(0, 0, 0); j.genou.rotation.set(0, 0, 0); }); c.bras.forEach((b, i) => { b.sh.rotation.set(0, 0, (i ? 1 : -1) * .12); b.cou.rotation.set(0, 0, 0); }); c.torse.rotation.set(0, 0, 0); c.tete.rotation.set(0, 0, 0); c.hanches.position.y = .98; c.hanches.rotation.set(0, 0, 0); };
@@ -119,6 +138,17 @@ function pose(c, k, t = 0, ph = 0) {
   if (k === 'pouce') { BR.sh.rotation.set(-1.1, 0, .3); BR.cou.rotation.set(-1.3, 0, 0); BL.sh.rotation.z = -.15; c.tete.rotation.z = .08; }
   if (k === 'assis') { L.hip.rotation.set(-1.45, 0, -.35); L.genou.rotation.x = .9; Rt.hip.rotation.set(-1.45, 0, .35); Rt.genou.rotation.x = .9; c.hanches.position.y = .22; c.torse.rotation.x = -.15 + s * .05; c.torse.rotation.z = Math.sin(t * 5) * .08;
     BL.sh.rotation.set(-.4, 0, -.5); BR.sh.rotation.set(-.4, 0, .5); BL.cou.rotation.x = -.4; BR.cou.rotation.x = -.4; c.tete.rotation.z = Math.sin(t * 5 + 1) * .15; }
+  if (k === 'marche' || k === 'court' || k === 'zombie') { const v = k === 'court' ? 11 : k === 'zombie' ? 4 : 7, a = k === 'court' ? .75 : .45, w = Math.sin(t * v + ph);
+    L.hip.rotation.x = w * a; Rt.hip.rotation.x = -w * a; L.genou.rotation.x = Math.max(0, -Math.cos(t * v + ph)) * a * 1.4; Rt.genou.rotation.x = Math.max(0, Math.cos(t * v + ph)) * a * 1.4;
+    c.hanches.position.y = .98 - Math.abs(Math.cos(t * v + ph)) * (k === 'court' ? .06 : .025);
+    if (k === 'zombie') { BL.sh.rotation.set(-1.35, 0, -.08); BR.sh.rotation.set(-1.35, 0, .08); c.torse.rotation.set(.32, 0, Math.sin(t * 2) * .06); c.tete.rotation.set(.3, 0, Math.sin(t * 2.3) * .15); }
+    else { BL.sh.rotation.x = -w * a * 1.1; BR.sh.rotation.x = w * a * 1.1; BL.cou.rotation.x = k === 'court' ? -1.3 : -.25; BR.cou.rotation.x = k === 'court' ? -1.3 : -.25; c.torse.rotation.x = k === 'court' ? .18 : .03; } }
+  if (k === 'etire') { BL.sh.rotation.set(0, 0, -2.6); BR.sh.rotation.set(0, 0, 2.6); BL.cou.rotation.z = .5; BR.cou.rotation.z = -.5; c.torse.rotation.x = -.15; c.tete.rotation.x = -.2; }
+  if (k === 'frappe') { BR.sh.rotation.set(-2.6 + b * 0, 0, .2); BR.cou.rotation.x = -.3; c.torse.rotation.set(.15, -.2, 0); }
+  if (k === 'salut') { BR.sh.rotation.set(0, 0, 2.5); BR.cou.rotation.z = -.4 + Math.sin(t * 12) * .35; BL.sh.rotation.z = -.15; }
+  if (k === 'attrape') { BL.sh.rotation.set(-1.5, 0, -.35); BR.sh.rotation.set(-1.5, 0, .35); BL.cou.rotation.x = -.3; BR.cou.rotation.x = -.3; c.torse.rotation.x = .1; L.hip.rotation.set(-.5, 0, -.2); L.genou.rotation.x = .6; c.hanches.position.y = .9; }
+  if (k === 'lache') { BL.sh.rotation.set(-1.0, 0, -.9); BR.sh.rotation.set(-1.0, 0, .9); BL.cou.rotation.x = -.2; BR.cou.rotation.x = -.2; c.torse.rotation.x = -.1; c.tete.rotation.x = -.2; }
+  if (k === 'comptoir') { BL.sh.rotation.set(-.7, 0, -.1); BR.sh.rotation.set(-.7, 0, .1); BL.cou.rotation.x = -.6; BR.cou.rotation.x = -.6; }
   if (k === 'rire') { BL.sh.rotation.set(-.3, 0, -.6); BL.cou.rotation.x = -1.6; BR.sh.rotation.set(-.3, 0, .6); BR.cou.rotation.x = -1.6; c.torse.rotation.x = -.2 + b * .03; c.tete.rotation.x = -.3; }
   if (k === 'tient') { BL.sh.rotation.set(-1.15, 0, -.1); BL.cou.rotation.set(-.55, 0, 0); BR.sh.rotation.set(-1.15, 0, .1); BR.cou.rotation.set(-.55, 0, 0); }
   if (k === 'brandit') { BL.sh.rotation.set(0, 0, -2.9); BR.sh.rotation.set(0, 0, 2.9); BL.cou.rotation.z = .2; BR.cou.rotation.z = -.2; c.torse.rotation.x = -.08; c.tete.rotation.x = -.1; L.hip.rotation.z = -.14; Rt.hip.rotation.z = .14; }
@@ -141,4 +171,13 @@ const P = {
     yeux: '#ffb020', yeux2: '#ff7a10', sourcils: '#7a1018', cheveux: cheveuxPics, cheveuxHex: 0xe8323c, bandeau: 0xfdfcf7, taille: 1 }),
   brutus: perso('brutus', { peau: '#e9b58c', peauHex: 0xe9b58c, haut: 0x4a2a7a, bas: 0x1f1b2e, ceinture: 0xffc21a, manches: false, col: false, pecs: true, poignets: 0xffc21a, bottes: 0x2a2238,
     yeux: '#c02a2a', yeux2: '#7a1010', sourcils: '#2a1a12', brut: true, cicatrice: true, cheveux: cheveuxRase, carrure: 1.38, taille: 1.16 }),
+  // habitants de Petitbourg (vie normale)
+  tom: perso('tom', { peau: '#f6c6a0', peauHex: 0xf3bf96, haut: 0xff8a2a, bas: 0x2f5fb0, ceinture: 0x2a4f9a, noeud: false, poignets: 0xff8a2a, bottes: 0xfdfcf7, capuche: 0xff8a2a,
+    yeux: '#3a7bd5', yeux2: '#1f4f9a', sourcils: '#4a2a12', cheveux: cheveuxCourts, cheveuxHex: 0x6b3d1c }),
+  lea: perso('lea', { peau: '#ffd6b8', peauHex: 0xffcfae, haut: 0xff5a8a, bas: 0xffd6b8, jupe: 0x7b4fd6, ceinture: 0x7b4fd6, noeud: false, poignets: 0xff5a8a, bottes: 0x7b4fd6, cils: true,
+    yeux: '#2fb39a', yeux2: '#147a73', sourcils: '#2a2a7a', cheveux: cheveuxQueue, cheveuxHex: 0x4a5fe0, taille: .93 }),
+  gerard: perso('gerard', { peau: '#efc0a0', peauHex: 0xecb894, haut: 0x6b8f3a, bas: 0x6b5a4a, ceinture: 0x3a2a1a, noeud: false, poignets: 0x6b8f3a, bottes: 0x3a2a1a, moustache: '#e8e8e8', rides: true,
+    yeux: '#7a5a3a', yeux2: '#4a3a2a', sourcils: '#d8d8d8', cheveux: cheveuxVieux, cheveuxHex: 0xe8e8e8, carrure: 1.1, taille: .95 }),
+  rosa: perso('rosa', { peau: '#f3c2a0', peauHex: 0xf0bb96, haut: 0xff9fb8, bas: 0xf3c2a0, jupe: 0x8a4a2a, ceinture: 0x8a4a2a, noeud: false, poignets: 0xff9fb8, bottes: 0x5a3a2a, tablier: 0xffffff, cils: true, joues: true,
+    yeux: '#8a4a1a', yeux2: '#5a2a0a', sourcils: '#5a2a0a', cheveux: cheveuxChignon, cheveuxHex: 0x8a3a1a, carrure: 1.15 }),
 };

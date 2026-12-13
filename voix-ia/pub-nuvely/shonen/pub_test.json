@@ -1,0 +1,78 @@
+[
+ {
+  "sc": "test_hook",
+  "who": "kai",
+  "voix": "J'ai testé deux oreillers. Une nuit chacun.",
+  "cap": "*2 oreillers*. 1 nuit chacun.",
+  "tts": "fr-FR-RemyMultilingualNeural",
+  "debit": "+4%",
+  "pitch": "+12Hz",
+  "lead": 0.2,
+  "hold": 0.2
+ },
+ {
+  "sc": "nuit1",
+  "who": "narr",
+  "voix": "Nuit numéro un : un oreiller classique.",
+  "cap": "Nuit 1 : oreiller *classique*",
+  "tts": "fr-CH-FabriceNeural",
+  "debit": "+6%",
+  "hold": 1.2
+ },
+ {
+  "sc": "matin1",
+  "who": "narr",
+  "voix": "Au réveil… catastrophe.",
+  "cap": "*catastrophe.*",
+  "tts": "fr-CH-FabriceNeural",
+  "debit": "+6%",
+  "hold": 1.5
+ },
+ {
+  "sc": "nuit2",
+  "who": "narr",
+  "voix": "Nuit numéro deux : un Nuvéli.",
+  "cap": "Nuit 2 : un *Nuvely*",
+  "tts": "fr-CH-FabriceNeural",
+  "debit": "+6%",
+  "hold": 1.5
+ },
+ {
+  "sc": "matin2",
+  "who": "narr",
+  "voix": "Et au réveil…",
+  "cap": "Et au *réveil*…",
+  "tts": "fr-CH-FabriceNeural",
+  "debit": "+6%",
+  "hold": 1.8
+ },
+ {
+  "sc": "rosa",
+  "who": "rosa",
+  "voix": "Mais t'as fait quoi cette nuit ?!",
+  "cap": "T'as fait *quoi* ?!",
+  "tts": "fr-CH-ArianeNeural",
+  "debit": "+6%",
+  "pitch": "+6Hz",
+  "hold": 0.15
+ },
+ {
+  "sc": "verdict",
+  "who": "kai",
+  "voix": "J'ai juste changé d'oreiller.",
+  "cap": "J'ai juste changé *d'oreiller.*",
+  "tts": "fr-FR-RemyMultilingualNeural",
+  "debit": "+4%",
+  "pitch": "+12Hz",
+  "hold": 1.4
+ },
+ {
+  "sc": "prix",
+  "who": "narr",
+  "tts": "fr-CH-FabriceNeural",
+  "prix": true,
+  "voix": "Nuvéli. Trente-neuf quatre-vingt-dix. Le lien est en bio.",
+  "cap": "Nuvely 39,90.-",
+  "capw": "*Nuvely.* *39,90.-* Le lien est en bio."
+ }
+]

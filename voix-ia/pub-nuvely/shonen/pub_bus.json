@@ -1,0 +1,78 @@
+[
+ {
+  "sc": "bus_hook",
+  "who": "narr",
+  "voix": "À cet arrêt de bus, tout le monde a mal dormi… sauf un.",
+  "cap": "*sauf un*",
+  "tts": "fr-CH-FabriceNeural",
+  "debit": "+6%",
+  "lead": 0.3,
+  "hold": 0.9
+ },
+ {
+  "sc": "lea_or",
+  "who": "lea",
+  "voix": "Moi, mon oreiller est beaucoup trop haut.",
+  "cap": "*beaucoup trop haut*",
+  "tts": "fr-FR-YvetteNeural",
+  "debit": "+4%",
+  "hold": 0.9
+ },
+ {
+  "sc": "gerard_or",
+  "who": "gerard",
+  "voix": "Le mien, il est plat comme une crêpe.",
+  "cap": "Plat comme une *crêpe*",
+  "tts": "fr-BE-GerardNeural",
+  "debit": "-6%",
+  "pitch": "-4Hz",
+  "hold": 0.9
+ },
+ {
+  "sc": "tom_or",
+  "who": "tom",
+  "voix": "Et le mien est plein de bosses.",
+  "cap": "plein de *bosses*",
+  "tts": "fr-FR-YvesNeural",
+  "debit": "+0%",
+  "hold": 0.9
+ },
+ {
+  "sc": "kai_or",
+  "who": "kai",
+  "voix": "Moi ? Je dors sur un Nuvéli.",
+  "cap": "Je dors sur un *Nuvely.*",
+  "tts": "fr-FR-RemyMultilingualNeural",
+  "debit": "+4%",
+  "pitch": "+12Hz",
+  "hold": 1.5
+ },
+ {
+  "sc": "lendemain",
+  "who": "narr",
+  "voix": "Le lendemain matin…",
+  "cap": "Le *lendemain* matin…",
+  "tts": "fr-CH-FabriceNeural",
+  "debit": "+6%",
+  "lead": 0.5,
+  "hold": 1.4
+ },
+ {
+  "sc": "tous",
+  "who": "lea",
+  "voix": "On a tous pris le même !",
+  "cap": "On a tous pris *le même* !",
+  "tts": "fr-FR-YvetteNeural",
+  "debit": "+4%",
+  "hold": 0.6
+ },
+ {
+  "sc": "prix",
+  "who": "narr",
+  "tts": "fr-CH-FabriceNeural",
+  "prix": true,
+  "voix": "Nuvéli. Trente-neuf quatre-vingt-dix. Le lien est en bio.",
+  "cap": "Nuvely 39,90.-",
+  "capw": "*Nuvely.* *39,90.-* Le lien est en bio."
+ }
+]
