@@ -29,7 +29,7 @@ def main():
         texte = lignes[n - 1]["voix"]
         brut = f"{out}/l{n}_brut.mp3"
         L = lignes[n - 1]  # voix et débit propres à la ligne (personnages), sinon ceux par défaut
-        cmd = [EDGE, "--voice", L.get("tts", VOIX), f"--rate={L.get('debit', DEBIT)}", "--text", texte, "--write-media", brut]
+        cmd = [EDGE, "--voice", L.get("tts", VOIX), f"--rate={L.get('debit', DEBIT)}", f"--pitch={L.get('pitch', '+0Hz')}", "--text", texte, "--write-media", brut]
         if proxy: cmd[1:1] = ["--proxy", proxy]
         for essai in range(5):  # le service coupe parfois : on réessaie
             r = subprocess.run(cmd, capture_output=True)

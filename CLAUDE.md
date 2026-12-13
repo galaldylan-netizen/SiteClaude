@@ -36,6 +36,12 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
   - Épisode 1 « Conseil municipal extraordinaire » livré.
   - Épisode 2 « Opération Sommeil » : style Mii validé par Dylan, **sans flou**, couleurs vives, haute qualité (suréchantillonnage, CRF 15).
   - Idées pour la suite : « Le plan Orange », « Le colis disparu ».
+- `voix-ia/pub-nuvely/shonen` : univers anime shōnen ORIGINAL (pas de Dragon Ball : ni persos, ni noms, ni répliques). Pub « Le combat » (Kaï vs Brutus).
+  - Ce sont des **publicités autonomes**, jamais « épisode 1/2 ».
+  - Nuvely de référence : `shonen/nuvely.js` (dessus blanc matelassé losanges + bouton, côtés maille NOIRE, 60×30×12 cm, échancrures douces). L'ancien modèle « os » est abandonné.
+  - Rendu cel-shading : `T.ColorManagement.legacyMode = false` (sinon couleurs pastel) ; épaisseur des contours en *uniform* (sinon three.js réutilise le même shader pour toutes les épaisseurs).
+  - Codes TikTok appliqués : action < 1 s, hook texte en haut, sous-titres Montserrat 900 mot à mot (y≈1180), onomatopées Bangers, impact frames, jauge d'énergie, carte prix + « LIEN EN BIO ».
+  - Construire : `python3 shonen/construire.py dossier_voix sortie.mp4 [t1,t2 aperçu]` (réutilise `petitbourg/rendre.js`).
 - TTS : `voix-ia/tts_edge.py`. Rendus dans `voix-ia/rendu/` (non versionné).
 
 ## Vidéo de référence « city-stade » (TikTok TrendTrack, analysée le 12/12/2026)

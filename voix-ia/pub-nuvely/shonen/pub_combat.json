@@ -1,0 +1,99 @@
+[
+ {
+  "id": "c1",
+  "sc": "coup",
+  "who": "brutus",
+  "tts": "fr-BE-GerardNeural",
+  "debit": "-4%",
+  "pitch": "-22Hz",
+  "voix": "Trois jours sans dormir… Tu es déjà fini.",
+  "cap": "*3 jours* sans dormir"
+ },
+ {
+  "id": "c2",
+  "sc": "baille",
+  "who": "narr",
+  "tts": "fr-CH-FabriceNeural",
+  "debit": "+6%",
+  "voix": "Le plus fort de Petitbourg… battu par la fatigue.",
+  "cap": "battu par la *fatigue*"
+ },
+ {
+  "id": "c3",
+  "sc": "promesse",
+  "who": "kai",
+  "tts": "fr-FR-RemyMultilingualNeural",
+  "debit": "+4%",
+  "pitch": "+12Hz",
+  "voix": "Il me faut… une vraie nuit.",
+  "cap": "une *vraie nuit*"
+ },
+ {
+  "id": "c4",
+  "sc": "dodo",
+  "who": "narr",
+  "tts": "fr-CH-FabriceNeural",
+  "debit": "+6%",
+  "voix": "Cette nuit-là, il dort sur un Nuvéli.",
+  "cap": "il dort sur un *Nuvely*"
+ },
+ {
+  "id": "c5",
+  "sc": "reveil",
+  "who": "narr",
+  "tts": "fr-CH-FabriceNeural",
+  "debit": "+6%",
+  "voix": "Et au réveil…",
+  "cap": "Et au *réveil*…"
+ },
+ {
+  "id": "c6",
+  "sc": "round2",
+  "who": "kai",
+  "tts": "fr-FR-RemyMultilingualNeural",
+  "debit": "+0%",
+  "pitch": "+8Hz",
+  "voix": "Revanche.",
+  "cap": "*Revanche.*"
+ },
+ {
+  "id": "c7",
+  "sc": "ko",
+  "who": "brutus",
+  "tts": "fr-BE-GerardNeural",
+  "debit": "+10%",
+  "pitch": "-15Hz",
+  "voix": "Impossible !",
+  "cap": "*Impossible !*"
+ },
+ {
+  "id": "c8",
+  "sc": "secret",
+  "who": "brutus",
+  "tts": "fr-BE-GerardNeural",
+  "debit": "+0%",
+  "pitch": "-22Hz",
+  "voix": "C'est quoi ton secret ?!",
+  "cap": "Ton *secret* ?!"
+ },
+ {
+  "id": "c9",
+  "sc": "reponse",
+  "who": "kai",
+  "tts": "fr-FR-RemyMultilingualNeural",
+  "debit": "+4%",
+  "pitch": "+12Hz",
+  "voix": "Une bonne nuit. Sur un Nuvéli.",
+  "cap": "Sur un *Nuvely.*"
+ },
+ {
+  "id": "c10",
+  "sc": "prix",
+  "who": "narr",
+  "tts": "fr-CH-FabriceNeural",
+  "prix": true,
+  "voix": "Nuvéli. Trente-neuf quatre-vingt-dix. Le lien est en bio.",
+  "cap": "Nuvely 39,90.-",
+  "capw": "*Nuvely.* *39,90.-* Le lien est en bio."
+ }
+]
