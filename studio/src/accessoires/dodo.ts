@@ -33,10 +33,10 @@ export function dormirSur(NH, c, o: { x: number; z: number; ry?: number; sol?: n
   for (let it = 0; it < 6; it++) {
     c.g.rotation.set(-Math.PI / 2 + a, ry, 0); c.g.position.set(0, 0, 0); c.g.updateMatrixWorld(true);
     // décale pour que la tête soit au-dessus du centre du Nuvely (un peu vers le haut du crâne → la nuque reste au bord)
-    c.tete.getWorldPosition(V); c.g.position.set(o.x - V.x + dx * .12 * s, 0, o.z - V.z + dz * .12 * s); c.g.updateMatrixWorld(true);
+    BX.setFromObject(c.tete).getCenter(V); c.g.position.set(o.x - V.x + dx * .12 * s, 0, o.z - V.z + dz * .12 * s); c.g.updateMatrixWorld(true);
     // le dos/les talons reposent sur le support
     const corps = BX.setFromObject(c.g).min.y; c.g.position.y = sol - corps; c.g.updateMatrixWorld(true);
-    const bas = BX.setFromObject(c.tete).min.y; c.tete.getWorldPosition(V);
+    const bas = BX.setFromObject(c.tete).min.y; BX.getCenter(V);
     const L = Math.max(.5, Math.hypot(V.x - c.g.position.x, V.z - c.g.position.z));
     a += (dessus - bas) / L * .9; a = Math.max(0, Math.min(.6, a));
   }

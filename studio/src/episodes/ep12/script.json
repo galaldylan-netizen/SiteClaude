@@ -1,0 +1,191 @@
+{
+ "id": "ep12",
+ "titre": "Les deux rivaux de la vallée",
+ "fps": 30,
+ "debut": 0.3,
+ "repliques": [
+  {
+   "id": "r0",
+   "qui": "daiki",
+   "texte": "Akiraaaa ! Akiraaa !",
+   "pause": 0,
+   "sous": "AKIRAAA !"
+  },
+  {
+   "id": "r1",
+   "qui": "akira",
+   "texte": "Daïkiii !",
+   "pause": 0.12,
+   "cri": true,
+   "sous": "DAIKIII !"
+  },
+  {
+   "id": "r2",
+   "qui": "narrateur",
+   "texte": "Dans la vallée des deux statues, ces deux rivaux se battent depuis trois jours.",
+   "pause": 0.12
+  },
+  {
+   "id": "r3",
+   "qui": "akira",
+   "texte": "Tch. Tu es toujours aussi faible, Daïki.",
+   "pause": 0.12,
+   "sous": "Tch. Tu es toujours aussi faible, Daiki."
+  },
+  {
+   "id": "r4",
+   "qui": "daiki",
+   "texte": "Je n'abandonne jamais ! Jamais !",
+   "pause": 0.12,
+   "cri": true
+  },
+  {
+   "id": "r5",
+   "qui": "daiki",
+   "texte": "Orbe tourbillon !",
+   "pause": 0.12,
+   "cri": true,
+   "sous": "ORBE TOURBILLON !"
+  },
+  {
+   "id": "r6",
+   "qui": "daiki",
+   "texte": "Oh non ! Reviens, Akira ! Nooooon !",
+   "pause": 0.12,
+   "cri": true
+  },
+  {
+   "id": "r7",
+   "qui": "narrateur",
+   "texte": "Akira traverse toute la vallée… et atterrit pile sur un Nuvely.",
+   "pause": 0.12
+  },
+  {
+   "id": "r8",
+   "qui": "narrateur",
+   "texte": "Forme papillon. Dessus matelassé. Côtés en maille.",
+   "pause": 0.12
+  },
+  {
+   "id": "r9",
+   "qui": "narrateur",
+   "texte": "Trois jours sans dormir. Il s'endort en une seconde.",
+   "pause": 0.12
+  },
+  {
+   "id": "r10",
+   "qui": "akira",
+   "texte": "J'ai bien dormi… C'était quoi, ce truc ?",
+   "pause": 0.12,
+   "debit": "-6%"
+  },
+  {
+   "id": "r11",
+   "qui": "daiki",
+   "texte": "Nuvely. Trente-neuf quatre-vingt-dix. Le lien est dans la bio.",
+   "pause": 0.12,
+   "sous": "Nuvely 39,90.- Le lien est dans la bio.",
+   "tenue": 1.4
+  }
+ ],
+ "sons": [
+  {
+   "a": "r0-0.2",
+   "son": "whoosh",
+   "gain": 0.8
+  },
+  {
+   "a": "r1-0.1",
+   "son": "shuriken",
+   "gain": 0.8
+  },
+  {
+   "a": "r1>",
+   "son": "impact",
+   "gain": 0.9
+  },
+  {
+   "a": "r2",
+   "son": "vague",
+   "gain": 0.5
+  },
+  {
+   "a": "r3>",
+   "son": "tilt",
+   "gain": 0.5
+  },
+  {
+   "a": "r4>",
+   "son": "aura",
+   "gain": 0.8
+  },
+  {
+   "a": "r5-0.2",
+   "son": "aura",
+   "gain": 0.8
+  },
+  {
+   "a": "r5>",
+   "son": "rayon",
+   "gain": 1
+  },
+  {
+   "a": "r5>+0.3",
+   "son": "boom",
+   "gain": 1
+  },
+  {
+   "a": "r6",
+   "son": "whoosh",
+   "gain": 0.9
+  },
+  {
+   "a": "r7+0.4",
+   "son": "whoosh",
+   "gain": 0.8
+  },
+  {
+   "a": "r7>-0.3",
+   "son": "froisse",
+   "gain": 1
+  },
+  {
+   "a": "r7>-0.3",
+   "son": "boing",
+   "gain": 0.6
+  },
+  {
+   "a": "r8",
+   "son": "scintille",
+   "gain": 0.8
+  },
+  {
+   "a": "r9>",
+   "son": "ronfle",
+   "gain": 0.7
+  },
+  {
+   "a": "r10-0.2",
+   "son": "ding",
+   "gain": 0.6
+  },
+  {
+   "a": "r11+2.2",
+   "son": "caisse",
+   "gain": 1
+  }
+ ],
+ "musique": [],
+ "voix": {
+  "daiki": {
+   "edge": "fr-FR-RemyMultilingualNeural",
+   "debit": "+8%",
+   "pitch": "+12Hz"
+  },
+  "akira": {
+   "edge": "fr-FR-HenriNeural",
+   "debit": "-2%",
+   "pitch": "-2Hz"
+  }
+ }
+}

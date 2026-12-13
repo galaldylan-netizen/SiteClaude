@@ -70,6 +70,11 @@ export function castingGenre(par, genre) {
     const MQ = (h, m, cheveux, ch, t = 1.06) => A({ peauHex: 0xe8c0a0, irisHex: 0x8a1a1a, haut: 0x15141a, bas: 0x15141a, chaussures: 0x15141a, manteau: 0x111016, masque: m, cheveux, cheveuxHex: ch, taille: t, gants: 0x15141a });
     C.masques = [MQ(0, 0xc8141e, 'court', 0x1a1a22, 1.1), MQ(0, 0x6a2ad8, 'queue', 0x3a1a1a, 1.02), MQ(0, 0x1a8a5a, 'chauve', 0x1a1a1a, 1.14)];
   }
+  if (genre === 'rivaux') { // deux ninjas rivaux ORIGINAUX : Daiki (blond en pointes, tenue noire à épaules orange, bruyant, n'abandonne jamais)
+    // et Akira (cheveux noirs en queue, tunique indigo à col montant, corde violette, regard rouge, froid et hautain)
+    C.daiki = A({ peauHex: 0xf6c9a0, irisHex: 0x2a8ad8, cheveux: 'kaiA', cheveuxHex: 0xffd23a, sourcilsHex: 0xe0a820, haut: 0x1f2433, bas: 0x1f2433, epaules: 0xf2861c, ceinture: 0xf2861c, chaussures: 0x2a2a2a, bandeau: 0x1f2a44, bandeauR: .03, jambieres: 0xf6efe0, pansement: true });
+    C.akira = A({ peauHex: 0xf4d8c0, irisHex: 0xc81e2a, cheveux: 'queue', cheveuxHex: 0x16161e, sourcilsHex: 0x16161e, haut: 0x3a3f6a, col: true, bas: 0x2a2a32, ceinture: 0x7a4ab8, chaussures: 0x2a2a2a, gants: 0x2a2a32, bandeau: 0x1f2a44, jambieres: 0xe8e0d0, taille: 1.03 });
+  }
   if (genre === 'combat') { // kimono de combat orange, ceinture + poignets + bottes bleu nuit ; version « transformée » aux cheveux dorés
     const GI = { haut: 0xf2861c, bas: 0xf2861c, chaussures: 0x1f2a5a, bottes: 0x1f2a5a, ceinture: 0x1f2a5a, gants: 0x1f2a5a, col: true, manches: 'courtes' };
     C.kai = A({ ...KAI, ...GI }); C.kaiOr = A({ ...KAI, ...GI, cheveuxHex: 0xffd83a, sourcilsHex: 0xe0b020, irisHex: 0x2ad0c8 });
