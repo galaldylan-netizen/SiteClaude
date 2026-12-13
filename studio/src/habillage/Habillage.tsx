@@ -14,19 +14,19 @@ export const JAUNE = '#FFE135'; // tout le texte en jaune (retour Dylan : capte 
 // Zone sûre TikTok (1080 × 1920) : rien d'important au-dessus de y ≈ 260 (onglets), sous y ≈ 1400 (légende), ni à droite de x ≈ 900 (boutons).
 export const ZS = { haut: 280, bas: 1340, gauche: 90, droite: 900 };
 const ponct = (m: string) => /^[\s!?.,…:;«»"'-]*$/.test(m.replace(/\*/g, ''));
-// Sous-titres : groupes de 3 mots maximum affichés d'un bloc, SANS animation, et gardés à l'écran pendant les courtes pauses
-// (aucun clignotement mot à mot, aucun trou entre deux répliques proches).
-export const SousTitres: React.FC<{ tl: Timeline; t: number; y?: number }> = ({ tl, t, y = 1180 }) => {
+// Sous-titres : une PHRASE entière (≤ 7 mots, sinon coupée en deux moitiés) affichée d'un bloc sur 1–2 lignes, SANS animation,
+// gardée pendant les pauses < 0,7 s → le texte ne change que toutes les 1,5–3 s (règle Dylan : aucun texte qui clignote).
+export const SousTitres: React.FC<{ tl: Timeline; t: number; y?: number }> = ({ tl, t, y = 1150 }) => {
   const rs = tl.repliques; let r = rs.find((r) => t >= r.debut - .05 && t <= r.fin + .12);
   if (!r) { const prec = [...rs].reverse().find((q) => q.fin <= t), suiv = rs.find((q) => q.debut > t); if (prec && suiv && suiv.debut - prec.fin < .7) r = prec; else return null; }
   const mots = r.mots.filter((m) => !ponct(m.m)); if (!mots.length) return null;
   const rt = t - r.debut; let i = mots.findIndex((m) => rt < m.f); if (i < 0) i = mots.length - 1;
-  const txt = mots.map((m) => m.m.replace(/\*/g, '').toUpperCase()); const grp: number[] = []; let g0 = 0, n = 0, L = 0; // groupes gloutons : ≤ 3 mots et ≤ 16 lettres
-  txt.forEach((m, j) => { if (n && (n >= 3 || L + 1 + m.length > 16)) { g0 = j; n = 0; L = 0; } grp.push(g0); n++; L += (L ? 1 : 0) + m.length; });
-  const bloc = txt.filter((_, j) => grp[j] === grp[i]).join(' ');
-  const taille = Math.min(96, Math.floor(1120 / Math.max(6, bloc.length))); // une seule ligne, toujours dans la zone sûre
-  return <div style={{ position: 'absolute', left: ZS.gauche, right: 1080 - ZS.droite, top: y - 70, textAlign: 'center' }}>
-    <span style={{ fontFamily: 'MS', fontWeight: 900, fontSize: taille, color: JAUNE, letterSpacing: 1, ...contour(Math.round(taille * .24)), lineHeight: 1.15, whiteSpace: 'nowrap' }}>{bloc}</span></div>;
+  const txt = mots.map((m) => m.m.replace(/\*/g, '').toUpperCase()); const ph: number[][] = []; let cur: number[] = [];
+  txt.forEach((m, j) => { cur.push(j); if (/[.!?…]$/.test(m) || j === txt.length - 1) { ph.push(cur); cur = []; } });
+  const blocs: number[][] = []; ph.forEach((p) => { if (p.length <= 7) blocs.push(p); else { const h = Math.ceil(p.length / 2); blocs.push(p.slice(0, h), p.slice(h)); } });
+  const bloc = (blocs.find((b) => b.includes(i)) || blocs[blocs.length - 1]).map((j) => txt[j]).join(' ');
+  return <div style={{ position: 'absolute', left: ZS.gauche, right: 1080 - ZS.droite, top: y - 60, textAlign: 'center' }}>
+    <span style={{ fontFamily: 'MS', fontWeight: 900, fontSize: 62, color: JAUNE, letterSpacing: 1, ...contour(15), lineHeight: 1.15 }}>{bloc}</span></div>;
 };
 
 // Hook natif TikTok : bandeaux jaunes en haut, dans la zone sûre, affichés NETS dès la première image (pas d'apparition animée).

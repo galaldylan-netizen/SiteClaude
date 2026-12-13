@@ -33,7 +33,8 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
 - **Dézoomer** : Dylan a trouvé les vidéos postées « trop zoomées ». Plans plus larges partout (DEZOOM 1,65 dans `shonen/outils.js`, 1,35 dans le studio). Gros plans rares.
 - **Tout le texte à l'écran en jaune** (#FFE135, contour noir) : « ça capte l'attention ».
 - **PAS de musique de fond** (Dylan, 13/12/2026) : il ajoute la sienne dans TikTok. `preparer.py` ignore `musique` sauf avec `--musique`. Bruitages gardés.
-- **Texte qui ne clignote JAMAIS** : sous-titres par groupes (≤ 3 mots, ≤ 16 lettres, une ligne) sans animation, gardés pendant les pauses < 0,7 s ; hook et puces affichés nets dès la 1re image. **Aucun flash blanc / fondu / effet flou** (`Flash` désactivé). Vérifier à chaque vidéo (planche à 10 i/s sur le début).
+- **Texte qui ne clignote JAMAIS** (redit le 13/12/2026 : les groupes de 3 mots clignotaient encore) : sous-titres = PHRASE entière (≤ 7 mots, sinon coupée en 2), 1–2 lignes, sans animation, gardés pendant les pauses < 0,7 s ; hook et puces affichés nets dès la 1re image. **Aucun flash blanc / fondu / effet flou** (`Flash` désactivé). Vérifier à chaque vidéo (planche à 10 i/s sur le début).
+- **Oreiller à l'échelle du personnage** (Dylan) : Nuvely = 0,5 × taille du perso (géant taille 13 → Nuvely géant), la tête posée DESSUS (mesurer avec Box3).
 - **Zone sûre TikTok** (`ZS` dans `habillage/Habillage.tsx`) : texte entre y 280 et 1340, x 90–900 ; hook y 300, sous-titres 1180, puces ≤ 1320, carte prix y 900 → cadrer les visages AU-DESSUS de y ≈ 900 dans le plan prix.
 
 ## Studio vidéo `studio/` (Remotion + React + TS + Three.js) — créé le 13/12/2026

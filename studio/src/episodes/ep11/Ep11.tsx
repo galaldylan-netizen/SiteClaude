@@ -34,21 +34,22 @@ function construire(s: T.Scene) {
   const face = new T.PointLight(0xfff0e0, 0, 8, 1.4); s.add(face);
   return { A, V, K, C, NH, fils, fumees, banc, cle, face };
 }
-const UP = new T.Vector3(0, 1, 0), VV = new T.Vector3(), HP = new T.Vector3();
+const UP = new T.Vector3(0, 1, 0), VV = new T.Vector3(), HP = new T.Vector3(), BX = new T.Box3();
 function tendre(m, a, b) { const A = new T.Vector3(...a), B = new T.Vector3(...b); m.visible = true; m.scale.set(1, A.distanceTo(B), 1); m.position.copy(A).add(B).multiplyScalar(.5); m.quaternion.setFromUnitVectors(UP, VV.copy(B).sub(A).normalize()); }
 function raz(w, t, cible = [0, HM, -60]) { const C = w.C; [C.kai, C.savante, C.capitaine, C.geant, C.ines, C.albert].forEach((c) => { c.g.visible = false; c.g.rotation.order = 'XYZ'; c.g.rotation.set(0, 0, 0); c.g.scale.setScalar(c.S); c.g.position.y = 0; });
   w.NH.visible = false; w.NH.rotation.order = 'XYZ'; w.NH.rotation.set(0, 0, 0); w.NH.scale.setScalar(.5); w.fils.forEach((f) => (f.visible = false)); w.fumees.forEach((f) => (f.visible = false));
-  w.cle.intensity = 0; w.face.intensity = 0; w.V.horde.visible = false; w.V.animer(t); w.K.animer(t); w.K.menage.visible = true; w.A.set('jour', cible); w.A.ciel.visible = false; w.A.nuages.visible = false; }
+  w.cle.intensity = 0; w.cle.distance = 14; w.face.intensity = 0; w.V.horde.visible = false; w.V.animer(t); w.K.animer(t); w.K.menage.visible = true; w.A.set('jour', cible); w.A.ciel.visible = false; w.A.nuages.visible = false; }
 const faceSur = (w, x, y, z, i = 6) => { w.face.position.set(x, y, z); w.face.intensity = i; };
 const sur = (c, x, z, ry) => poser(c, x, z, ry, HM); // sur le chemin de ronde
 // le Nuvely pincé entre deux doigts du géant
-const pince = (w, G, i = 0, sc = .9) => { G.g.updateMatrixWorld(true); G.bras[i].c.getWorldPosition(HP); w.NH.visible = true; w.NH.scale.setScalar(sc); w.NH.position.copy(HP); w.NH.position.y -= 1.2; w.NH.rotation.set(1.3, 0, .3); };
+// règle Dylan : l'oreiller est à l'échelle du personnage → pour le géant (taille 13), un Nuvely géant (0,5 × 13)
+const NUV = .5; const pince = (w, G, i = 0) => { G.g.updateMatrixWorld(true); G.bras[i].c.getWorldPosition(HP); w.NH.visible = true; w.NH.scale.setScalar(NUV * G.S); w.NH.position.copy(HP); w.NH.position.y -= .2 * G.S; w.NH.rotation.set(1.3, 0, .3); };
 // le géant endormi : à genoux dehors, la tête couchée sur le rempart, la joue sur le Nuvely
 let NX = 0, NZ = -100; const RT = 4.1; // rayon de la tête du géant (taille 13)
 const couche = (w, t, ex = 'dort', u = 1) => { const G = w.C.geant; G.g.visible = true; pose(G, 'debout', 0); expr(G, ex, ex === 'dort' ? 'sourire' : 'ferme'); G.g.position.set(-8, 0, -84); G.g.rotation.set((-Math.PI / 2 + .06) * u, 0, 0);
   G.tete.quaternion.setFromEuler(new T.Euler(0, .55 * u, 0)); G.g.updateMatrixWorld(true); G.tete.getWorldPosition(HP); NX = HP.x; NZ = HP.z;
-  if (u >= 1) { G.g.position.y += .14 + RT - HP.y; } else G.g.position.y = 0;
-  w.NH.visible = true; w.NH.scale.setScalar(.5); w.NH.position.set(NX, 0, NZ); w.NH.rotation.set(0, Math.PI / 2, 0); return G; };
+  w.NH.visible = true; w.NH.scale.setScalar(NUV * G.S); w.NH.position.set(NX, 0, NZ); w.NH.rotation.set(0, Math.PI / 2, 0); w.NH.updateMatrixWorld(true); const haut = BX.setFromObject(w.NH).max.y;
+  G.g.position.y = u >= 1 ? haut - .3 + RT - HP.y : 0; return G; };
 
 export const Ep11: React.FC = () => <Episode id="ep11" construire={construire} plans={(tl) => {
   const { deb, fin, mot, voix } = repere(tl);
@@ -57,7 +58,7 @@ export const Ep11: React.FC = () => <Episode id="ep11" construire={construire} p
   const sh = (t, k) => Math.sin(t * 1.7) * k + Math.sin(t * 2.9 + 1) * k * .6;
   const HOOK = ['Ce géant a franchi le mur…', '… pour voler ÇA'];
   // le géant qui marche dans la grand-rue en tenant l'oreiller en l'air
-  const geantRue = (w, t, z, ry = Math.PI, ex = 'joie') => { const G = w.C.geant; poser(G, 0, z, ry); pose(G, 'marche', t * .6); expr(G, ex); cligne(G, t, 3); G.bras[0].e.quaternion.setFromEuler(new T.Euler(-2.6, 0, .25)); pince(w, G, 0, 1.4); return G; };
+  const geantRue = (w, t, z, ry = Math.PI, ex = 'joie') => { const G = w.C.geant; poser(G, 0, z, ry); pose(G, 'marche', t * .6); expr(G, ex); cligne(G, t, 3); G.bras[0].e.quaternion.setFromEuler(new T.Euler(-2.6, 0, .25)); pince(w, G, 0); return G; };
 
   // 0. HOOK — Kaï vole au-dessus des toits, câbles tendus, et poursuit le géant qui s'enfuit avec l'oreiller
   plan(0, deb('r1') - .05, 'hook', (w, lt, t, cam, d) => { raz(w, t); const G = geantRue(w, t, -40 - lt * 2); const k = w.C.kai, e = eo(p(lt, 0, d)); poser(k, 2 - e * 1, -14 - e * 5, Math.PI + .1, 13 + Math.sin(lt * 4) * .4); pose(k, 'saut', t); parle(k, 'kai', t, 'colere'); k.g.rotation.x = -.35;
@@ -76,7 +77,7 @@ export const Ep11: React.FC = () => <Episode id="ep11" construire={construire} p
   plan(deb('r2') - .1, r2b, 'savante', (w, lt, t, cam) => { raz(w, t); geantRue(w, t, -46, .25, 'joie'); const sa = w.C.savante; sur(sa, 1, -67.6, .5); pose(sa, 'brandit', t); parle(sa, 'savante', t, 'joie');
     faceSur(w, 2.4, HM + 2.4, -65, 8); camSet(cam, 3.4, HM + 1.6, -64.6, .6, HM + 1.6, -68, 44); }, (lt) => <Ono txt="!!" x={760} y={560} k={lt / 1.2} taille={170} />);
   // 2b. « … il renifle leurs lits ! » — le géant à genoux, le nez collé à la fenêtre d'une chambre
-  plan(r2b, deb('r3') - .1, 'renifle', (w, lt, t, cam) => { raz(w, t); const G = w.C.geant; poser(G, 0, -46, 0); pose(G, 'debout', t); expr(G, 'malin', Math.sin(t * 12) > 0 ? 'petit' : 'ferme'); G.tete.quaternion.setFromEuler(new T.Euler(.45, Math.sin(t * 3) * .15, 0)); pince(w, G, 1, 1.4);
+  plan(r2b, deb('r3') - .1, 'renifle', (w, lt, t, cam) => { raz(w, t); const G = w.C.geant; poser(G, 0, -46, 0); pose(G, 'debout', t); expr(G, 'malin', Math.sin(t * 12) > 0 ? 'petit' : 'ferme'); G.tete.quaternion.setFromEuler(new T.Euler(.45, Math.sin(t * 3) * .15, 0)); pince(w, G, 1);
     faceSur(w, 1, 22, -36, 40); camSet(cam, 3, 11, -31, 0, 18.5, -45, 50); }, (lt) => <Ono txt="SNIF SNIF" x={600} y={560} k={lt / 1.1} taille={130} />);
   // 3. « Soldats. On récupère l'oreiller. Et vous nettoierez après. » — la caserne : le capitaine impassible, seau et balai à ses pieds
   plan(deb('r3') - .1, deb('r4') - .1, 'capitaine', (w, lt, t, cam, d) => { raz(w, t, [XC, 0, 0]); const ca = w.C.capitaine; poser(ca, XC + 1.2, 1.4, Math.PI - .3); pose(ca, 'hanches', t); parle(ca, 'capitaine', t, 'neutre');
@@ -99,10 +100,10 @@ export const Ep11: React.FC = () => <Episode id="ep11" construire={construire} p
     const k = w.C.kai; sur(k, 3, -68.4, Math.PI + .3); pose(k, 'choc', t); expr(k, 'choc'); camSet(cam, 22, 26, -84, -6, 4, -96, 50); }, (lt) => <Ono txt="BOING !" x={560} y={620} k={(lt - 1.3) / .8} taille={190} />);
   // 7. produit (1 à 2 s par plan) — l'oreiller sous la joue du géant endormi
   const pr = [deb('r7') - .1, mot('r7', 2), mot('r7', 4), deb('r8') - .1];
-  const prod = (w, t) => { raz(w, t); couche(w, t); w.cle.position.set(NX + 3, 3, NZ + 2); w.cle.target.position.set(NX, .1, NZ); w.cle.intensity = 9; };
-  plan(pr[0], pr[1], 'p_papillon', (w, lt, t, cam) => { prod(w, t); camSet(cam, NX + 2.6, 1.1 - lt * .05, NZ + .4, NX, .3, NZ, 40); }, (lt) => <Puce txt="Forme papillon" y={1300} k={1} />);
-  plan(pr[1], pr[2], 'p_dessus', (w, lt, t, cam) => { prod(w, t); camSet(cam, NX + 1.6 - lt * .1, .45, NZ + 1.4, NX, .12, NZ, 36); }, (lt) => <Puce txt="Dessus matelassé" y={1300} k={1} />);
-  plan(pr[2], pr[3], 'p_maille', (w, lt, t, cam) => { prod(w, t); camSet(cam, NX + 1.5, .25, NZ - 1.0 + lt * .1, NX, .1, NZ, 34); }, (lt) => <Puce txt="Côtés en maille" y={1300} k={1} />);
+  const prod = (w, t) => { raz(w, t); couche(w, t); w.cle.position.set(NX + 14, 14, NZ + 6); w.cle.target.position.set(NX, 2, NZ); w.cle.distance = 60; w.cle.intensity = 10; };
+  plan(pr[0], pr[1], 'p_papillon', (w, lt, t, cam) => { prod(w, t); camSet(cam, NX + 20, 7 - lt * .3, NZ + 3, NX, 3, NZ, 44); }, (lt) => <Puce txt="Forme papillon" y={1300} k={1} />);
+  plan(pr[1], pr[2], 'p_dessus', (w, lt, t, cam) => { prod(w, t); camSet(cam, NX + 7 - lt * .5, 4.5, NZ - 13, NX, 2.0, NZ, 42); }, (lt) => <Puce txt="Dessus matelassé" y={1300} k={1} />);
+  plan(pr[2], pr[3], 'p_maille', (w, lt, t, cam) => { prod(w, t); camSet(cam, NX - 9, 1.6, NZ - 9 + lt * .4, NX, 1.4, NZ, 42); }, (lt) => <Puce txt="Côtés en maille" y={1300} k={1} />);
   // 8a. « Il s'endort en une seconde. » — le géant ronfle, Kaï et la scientifique sur le rempart, bouche bée
   const r8b = mot('r8', 5) - .05;
   plan(deb('r8') - .1, r8b, 'dort', (w, lt, t, cam, d) => { raz(w, t); couche(w, t); const k = w.C.kai, sa = w.C.savante; sur(k, 2.5, -68.4, Math.PI - .4); pose(k, 'hanches', t); expr(k, 'choc'); cligne(k, t); sur(sa, 4.2, -68.2, Math.PI - .2); pose(sa, 'brandit', t); expr(sa, 'joie'); cligne(sa, t, 2);
