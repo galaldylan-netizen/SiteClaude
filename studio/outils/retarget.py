@@ -43,21 +43,34 @@ W = comble(np.array([np.array(f["w"])[:, :3] if f["w"] else np.full((33, 3), np.
 I = comble(np.array([np.array(f["i"]) if f["i"] else np.full((33, 2), np.nan) for f in F], float))
 W = lisse(W); I = lisse(I, 1.2)
 W = W * np.array([1, -1, -1])  # MediaPipe (x droite, y bas, z vers la caméra négatif) → three.js
-BAS = np.array([0, -1, 0.]); out = []
+BAS = np.array([0, -1, 0.]); out = []; Ls = []
 asp = float(sys.argv[3]) if len(sys.argv) > 3 else 576 / 1024
 for k in range(len(W)):
     P = W[k]; mh = (P[23] + P[24]) / 2; ms = (P[11] + P[12]) / 2; dos = ms - mh
-    Qh = qmat(P[23] - P[24], dos); Qc = qmat(P[11] - P[12], dos)
+    # bassin : quasi vertical (le dos penché vient du torse) → la cambrure / le twerk restent visibles
+    Qh = qmat(P[23] - P[24], n(n(dos) * .3 + np.array([0, .7, 0]))); Qc = qmat(P[11] - P[12], dos)
     me = (P[7] + P[8]) / 2; Qt = qmat(P[7] - P[8], me - ms + .25 * n(P[0] - me))
     r = {"bassin": Qh, "torse": qmul(qinv(Qh), Qc), "tete": qmul(qinv(Qc), Qt)}
     for nom, (a, b, c), Qp in (("brasG", (11, 13, 15), Qc), ("brasD", (12, 14, 16), Qc), ("jambeG", (23, 25, 27), Qh), ("jambeD", (24, 26, 28), Qh)):
         q1 = qfrom(BAS, qrot(qinv(Qp), P[b] - P[a])); Q1 = qmul(Qp, q1)
         q2 = qfrom(BAS, qrot(qinv(Q1), P[c] - P[b])); r[nom + "1"] = q1; r[nom + "2"] = q2
     # déplacement du bassin (vu dans l'image), converti en mètres via la longueur du dos
-    hi = (I[k, 23] + I[k, 24]) / 2; si = (I[k, 11] + I[k, 12]) / 2; L = np.linalg.norm((hi - si) * [asp, 1]); m = np.linalg.norm(dos) / max(L, 1e-6)
-    r["pos"] = [hi[0] * asp * m, -hi[1] * m, 0]
+    hi = (I[k, 23] + I[k, 24]) / 2; si = (I[k, 11] + I[k, 12]) / 2; Ls.append(np.linalg.norm((hi - si) * [asp, 1]) / max(np.linalg.norm(dos), 1e-6))
+    r["pos"] = [hi[0] * asp, -hi[1], 0]
     out.append({k2: [round(float(x), 4) for x in v] for k2, v in r.items()})
+# tête : MediaPipe estime mal l'inclinaison (oreilles) → on retire la pose moyenne et on amortit
+def slerp1(q, k):  # interpolation entre identité et q
+    q = q if q[3] >= 0 else -q; a = np.arccos(np.clip(q[3], -1, 1))
+    if a < 1e-6: return np.array([0, 0, 0, 1.])
+    ax = q[:3] / np.sin(a); return np.array([*(ax * np.sin(a * k)), np.cos(a * k)])
+Tm = np.mean([o["tete"] if o["tete"][3] >= 0 else [-x for x in o["tete"]] for o in out], 0); Tm = Tm / np.linalg.norm(Tm)
+for o in out: o["tete"] = [round(float(x), 4) for x in slerp1(qmul(qinv(Tm), np.array(o["tete"])), .55)]
+# échelle image → mètres : une seule valeur robuste (médiane), sinon les images où le dos est vu en raccourci explosent
+m = 1 / np.median(Ls); Pz = np.array([o["pos"] for o in out]) * m
+from numpy.lib.stride_tricks import sliding_window_view as sw
+for c in (0, 1): Pz[:, c] = np.median(sw(np.pad(Pz[:, c], 3, mode="edge"), 7), 1)  # filtre médian anti-sauts
+for o, q in zip(out, Pz): o["pos"] = [float(q[0]), float(q[1]), 0]
 p0 = np.mean([o["pos"] for o in out], 0)
-for o in out: o["pos"] = [round(o["pos"][0] - p0[0], 4), round(o["pos"][1] - p0[1], 4), 0]
+for o in out: o["pos"] = [round(o["pos"][0] - p0[0], 4), round(float(np.clip(o["pos"][1] - p0[1], -.4, .25)), 4), 0]
 json.dump({"fps": d["fps"], "images": out}, open(sys.argv[2], "w"))
 print(len(out), "images →", sys.argv[2])

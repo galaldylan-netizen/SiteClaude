@@ -115,7 +115,11 @@ export function pose(c, k, t = 0, ph = 0) {
 export function danse(c, D, i, amp = 1) { const f = D.images[Math.max(0, Math.min(D.images.length - 1, Math.floor(i)))]; const q = (o, v) => o.quaternion.set(v[0], v[1], v[2], v[3]);
   q(c.bassin, f.bassin); q(c.torse, f.torse); q(c.tete, f.tete); q(c.bras[0].e, f.brasG1); q(c.bras[0].c, f.brasG2); q(c.bras[1].e, f.brasD1); q(c.bras[1].c, f.brasD2);
   q(c.jambes[0].h, f.jambeG1); q(c.jambes[0].g, f.jambeG2); q(c.jambes[1].h, f.jambeD1); q(c.jambes[1].g, f.jambeD2);
-  c.bassin.position.set(f.pos[0] * amp, .94 + f.pos[1] * amp, 0); }
+  c.bassin.position.set(f.pos[0] * amp, .94 + f.pos[1] * amp, 0);
+  // pieds au sol : on mesure le pied le plus bas après la pose et on recale le bassin (ni flottement, ni pieds dans le sol)
+  c.g.updateMatrixWorld(true); const v = new T.Vector3(); let bas = Infinity;
+  c.jambes.forEach((j) => { v.set(0, c.piedY ?? -.48, .04); j.g.localToWorld(v); bas = Math.min(bas, v.y); });
+  c.bassin.position.y -= (bas - c.g.position.y) / (c.g.scale.y || 1); c.g.updateMatrixWorld(true); }
 
 // ---------- chats (fatigués, eux aussi) ----------
 export function chat(par, o: any) { const g = grp(par); const pel = pm(o.couleur), b = pm(o.ventre ?? o.couleur);
