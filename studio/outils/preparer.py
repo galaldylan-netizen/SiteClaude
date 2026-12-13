@@ -127,6 +127,7 @@ def son(nom):
     if nom == "miaou": d = .7; t = tt(d); f0 = 520 + 380 * np.sin(np.pi * t / d) ** 1.5; return .22 * (_fm(f0) + .5 * _fm(2 * f0) + .25 * _fm(3 * f0)) * np.sin(np.pi * t / d) ** .6 * (1 + .3 * np.sin(2 * np.pi * 6 * t))  # miaou bâillé
     if nom == "baille": d = 1.0; t = tt(d); f0 = 260 - 90 * t / d; return _n((_fm(f0) + .6 * _fm(2 * f0) + .3 * _bruit(m(d), 6)) * np.sin(np.pi * t / d) ** 1.2, .22)  # bâillement « haaa »
     if nom == "rugit": d = 1.8; t = tt(d); f0 = 70 + 40 * np.sin(np.pi * t / d); return _n((_fm(f0) + .8 * _fm(2.01 * f0) + .5 * _fm(3.02 * f0)) * (1 + .6 * _bruit(m(d), 30)) * (.7 + .3 * np.sin(2 * np.pi * 23 * t)) * np.sin(np.pi * t / d) ** .5 + .5 * _bruit(m(d), 6) * np.sin(np.pi * t / d), .95)  # rugissement du démon renard
+    if nom == "tonnerre": d = 2.4; t = tt(d); return _n(_bruit(m(d), 3) * (np.exp(-t * 2.2) + .5 * np.exp(-((t - .35) * 6) ** 2)) + .8 * _fm(42 + 10 * np.exp(-t)) * np.exp(-t * 1.5), .95)  # coup de tonnerre
     if nom == "pouf": d = .5; t = tt(d); return _n(_bruit(m(d), 25) * _env(m(d), .003, .12), .55)  # nuage de fumée ninja
     if nom == "shuriken": d = .4; t = tt(d); return .25 * (_fm(3000 + 800 * np.sin(2 * np.pi * 30 * t)) * .4 + _bruit(m(d), 2)) * np.sin(np.pi * t / d) ** 2
     if nom == "taiko": d = .9; t = tt(d); return _n(_fm(95 * np.exp(-t * 4) + 55) * _env(m(d), .002, .25) + .3 * _bruit(m(d), 12) * _env(m(d), .001, .03), .9)

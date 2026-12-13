@@ -31,5 +31,12 @@
   "pitch": "-12Hz",
   "say": "Thomas",
   "say_debit": 165
+ },
+ "rival": {
+  "edge": "fr-FR-YvesNeural",
+  "debit": "-2%",
+  "pitch": "-22Hz",
+  "say": "Thomas",
+  "say_debit": 170
  }
 }

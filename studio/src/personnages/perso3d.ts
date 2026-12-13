@@ -82,7 +82,8 @@ let EMB; export function texEmbleme() { return EMB || (EMB = canvasTex(256, 100,
   x.beginPath(); x.arc(118, 50, 32, Math.PI * .35, Math.PI * 1.65); x.arc(134, 44, 26, Math.PI * 1.5, Math.PI * .5, true); x.closePath(); x.stroke();
   x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 6 : 15; x.lineTo(160 + Math.cos(a) * r, 38 + Math.sin(a) * r); } x.closePath(); x.stroke(); })); }
 // ---------- personnage ----------
-export function perso(par, o: any) {
+let c_cape = null;
+export function perso(par, o: any) { c_cape = null;
   const g = grp(par); const peau = sm(o.peauHex, { roughness: .55 }), haut = sm(o.haut, { roughness: .85 }), bas = sm(o.bas, { roughness: .85 }), ch = sm(o.chaussures ?? 0x2a2a2a, { roughness: .6 }), semelle = sm(0xf4f1ea, { roughness: .7 });
   // bassin + fessier (groupe à part pour le rebond du twerk)
   const bassin = grp(g, 0, .94, 0); sph(bassin, .26, bas, 0, .0, 0, 1.06, .7, .82);
@@ -100,6 +101,25 @@ export function perso(par, o: any) {
     rbox(torse, .46, .1, .24, .04, cu, 0, .63, -.3); [-1, 1].forEach((s) => { const br = rbox(torse, .06, .5, .03, .012, sg, s * .17, .4, .215); br.rotation.z = s * .08; cyl(torse, .018, .018, .03, sm(0xd8c070, { metalness: .6, roughness: .3 }), s * .17, .3, .235).rotation.x = Math.PI / 2; });
     const rl = cyl(torse, .07, .07, .4, sm(0xb85a3a), 0, .68, -.3); rl.rotation.z = Math.PI / 2; } // sac de couchage roulé
   if (o.ceinture) { const cb = sm(o.ceinture, { roughness: .6 }); [-1, 1].forEach((s) => rbox(bassin, .12, .14, .08, .03, cb, s * .2, .02, .2)); }
+  // ---------- TENUES DE GENRE (créations originales) ----------
+  if (o.echarpe) { const em = sm(o.echarpe, { roughness: .85 }); const r = new T.Mesh(new T.TorusGeometry(.268, .05, 10, 40), em); r.rotation.x = Math.PI / 2; r.scale.set(1, .82, 1); r.position.y = .09; r.castShadow = true; bassin.add(r);
+    sph(bassin, .06, em, .17, .08, .17, 1, .8, .7); [0, 1].forEach((i) => { const q = caps(bassin, .035, .16, em, .17 + i * .04, -.07, .18); q.rotation.z = .15 + i * .25; }); } // écharpe nouée (pirate)
+  if (o.col) { [-1, 1].forEach((s) => { const c = rbox(torse, .1, .2, .02, .01, haut, s * .1, .58, .2); c.rotation.z = s * -.5; }); } // chemise ouverte (col en V)
+  if (o.costume) { const ch = sm(0xf8f8f4, { roughness: .6 }), cr = sm(o.costume, { roughness: .45 }); sph(torse, .09, ch, 0, .5, .19, 1.0, 1.9, .35); // plastron blanc
+    rbox(torse, .06, .3, .02, .01, cr, 0, .4, .275).rotation.x = -.1; rbox(torse, .075, .055, .03, .012, cr, 0, .575, .262); // cravate + nœud
+    [-1, 1].forEach((s) => { const rv = rbox(torse, .075, .32, .022, .01, sm(new T.Color(o.haut).multiplyScalar(.82).getHex(), { roughness: .5 }), s * .105, .48, .245); rv.rotation.set(-.12, 0, s * .32); });
+    [.22, .32].forEach((y) => sph(torse, .016, sm(0x15151a, { roughness: .3 }), .03, y, .228)); const pc = rbox(torse, .08, .02, .02, .005, ch, -.16, .5, .22); pc.rotation.z = .05; } // boutons + pochette
+  if (o.trench) { const tm = sm(o.trench, { roughness: .8 }); sph(torse, .315, tm, 0, .3, 0, 1.03, 1.25, .76); const jupe = new T.Mesh(new T.CylinderGeometry(.28, .37, .55, 28, 1, true), sm(o.trench, { roughness: .8, side: T.DoubleSide })); jupe.position.y = -.22; jupe.scale.z = .82; jupe.castShadow = true; bassin.add(jupe);
+    const cb = sm(new T.Color(o.trench).multiplyScalar(.7).getHex(), { roughness: .6 }); const r = new T.Mesh(new T.TorusGeometry(.3, .025, 8, 36), cb); r.rotation.x = Math.PI / 2; r.scale.set(1, .78, 1); r.position.y = .08; bassin.add(r);
+    [-1, 1].forEach((s) => { const c = rbox(torse, .14, .24, .025, .01, tm, s * .12, .58, .2); c.rotation.set(-.2, 0, s * -.4); }); } // imper de détective
+  if (o.harnais) { const hm = sm(o.harnais, { roughness: .55 }), mt = sm(0xaab2bc, { metalness: .75, roughness: .28 }), mf = sm(0x4a4f58, { metalness: .6, roughness: .4 });
+    [-1, 1].forEach((s) => { const b = rbox(torse, .045, .62, .02, .008, hm, s * .1, .36, .222); b.rotation.z = s * .3; const d = rbox(torse, .045, .5, .02, .008, hm, s * .14, .4, -.21); d.rotation.z = s * -.15; });
+    rbox(torse, .52, .045, .02, .008, hm, 0, .2, .2); cyl(torse, .03, .03, .02, mt, 0, .36, .232).rotation.x = Math.PI / 2; // boucle centrale
+    [-1, 1].forEach((s) => { const bx = rbox(bassin, .11, .17, .56, .03, mt, s * .34, -.1, -.04); bx.rotation.x = .25; for (let i = 0; i < 4; i++) rbox(bassin, .118, .02, .02, .005, mf, s * .34, -.1 + .05 - i * .03 + (i - 1.5) * .02, .14 - i * .12).rotation.x = .25; // fourreaux de lames
+      const cn = cyl(bassin, .05, .05, .26, mt, s * .16, .05, -.27, 16); cn.rotation.z = Math.PI / 2; cn.position.x = s * .14; }); // bouteilles de gaz
+    const mg = grp(bassin, 0, -.05, -.24); rbox(mg, .22, .1, .1, .03, mf, 0, 0, 0); [-1, 1].forEach((s) => cyl(mg, .035, .035, .06, mt, s * .14, 0, 0, 12).rotation.z = Math.PI / 2); } // dévidoir des grappins
+  if (o.cape) { const cm = sm(o.cape, { roughness: .85, side: T.DoubleSide }); const cg = new T.PlaneGeometry(.66, .78, 8, 8), P = cg.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); P.setZ(i, -Math.cos(x * 4) * .06 - (.39 - y) * .12); } cg.computeVertexNormals();
+    const cp = new T.Mesh(cg, cm); cp.position.set(0, .3, -.25); cp.castShadow = true; torse.add(cp); const cc = new T.Mesh(new T.TorusGeometry(.2, .03, 8, 30, Math.PI), cm); cc.position.set(0, .66, -.02); cc.rotation.x = -Math.PI / 2 + .2; torse.add(cc); c_cape = cp; } // cape courte
   // tête
   const tete = grp(torse, 0, .74, 0); sph(tete, .3, peau, 0, .25, 0, 1.0, 1.04, .94, 44);
   [-1, 1].forEach((s) => sph(tete, .06, peau, s * .29, .24, -.01, .55, 1, .8)); // oreilles
@@ -118,7 +138,11 @@ export function perso(par, o: any) {
   if (o.joues) [-1, 1].forEach((s) => { const j = sph(tete, .045, sm(0xff8a8a, { transparent: true, opacity: .35, roughness: .9 }), s * .17, .17, .24, 1.2, .7, .3); });
   if (o.lunettes) { const lm = sm(0x3a2a1a, { roughness: .4 }); [-1, 1].forEach((s) => { const r = new T.Mesh(new T.TorusGeometry(.07, .009, 8, 28), lm); r.position.set(s * .11, .3, .29); tete.add(r); }); cyl(tete, .008, .008, .07, lm, 0, .31, .29).rotation.z = Math.PI / 2; }
   if (o.moustache) [-1, 1].forEach((s) => { const m = sph(tete, .05, sm(o.moustache, { roughness: .8 }), s * .045, .145, .28, 1.4, .5, .6); m.rotation.z = s * -.35; });
-  if (o.cheveux) cheveux(tete, o);
+  if (o.cheveux) { if (o.chapeau) { const hc = grp(tete, 0, .3, 0), hh = grp(hc, 0, -.3, 0); cheveux(hh, o); hc.scale.set(1.04, .62, 1.04); } else cheveux(tete, o); }
+  if (o.chapeau === 'paille') { const pm = sm(0xf2d07a, { roughness: .9 }), pd = sm(0xd8ae52, { roughness: .9 }); const hg = grp(tete, 0, .5, -.03); hg.rotation.x = -.16; hg.rotation.z = .06;
+    const brim = new T.Mesh(new T.CylinderGeometry(.6, .62, .022, 48), pm); brim.castShadow = true; hg.add(brim); [.38, .46, .54].forEach((r) => { const ri = new T.Mesh(new T.TorusGeometry(r, .006, 6, 48), pd); ri.rotation.x = Math.PI / 2; ri.position.y = .013; hg.add(ri); }); // bord tressé
+    cyl(hg, .3, .34, .2, pm, 0, .1, 0, 36); sph(hg, .3, pm, 0, .2, 0, 1, .28, 1); cyl(hg, .345, .345, .075, sm(0xd8282a, { roughness: .7 }), 0, .045, 0, 36); hg.userData.chapeau = true; } // chapeau de paille + ruban rouge
+  if (o.chapeau === 'feutre') { const fm = sm(o.feutre ?? 0x4a3a2a, { roughness: .8 }); const hg = grp(tete, 0, .6, -.02); hg.rotation.x = -.1; cyl(hg, .45, .46, .02, fm, 0, 0, 0, 40); cyl(hg, .27, .31, .24, fm, 0, .12, 0, 32); cyl(hg, .315, .315, .06, sm(0x1a1a1a), 0, .04, 0, 32); }
   if (o.bandeau) { const BR = o.bandeauR ?? 0, bd = grp(tete, 0, .365 + BR * .4, -.03 + BR); bd.rotation.x = -.21; const tissu = sm(o.bandeau, { roughness: .8, side: T.DoubleSide });
     const anneau = new T.Mesh(new T.CylinderGeometry(1, 1, 1, 56, 1, true), tissu); anneau.scale.set(.315 + BR, .085, .3 + BR); anneau.castShadow = true; bd.add(anneau);
     const plaque = rbox(bd, .2, .082, .022, .01, sm(0xc9ced6, { roughness: .25, metalness: .85 }), 0, 0, .3 + BR); // plaque de métal
@@ -127,12 +151,16 @@ export function perso(par, o: any) {
   // bras
   const bras = [1, -1].map((s) => { const e = grp(torse, s * .36, .58, 0); sph(e, .11, haut, 0, 0, 0); caps(e, .085, .2, haut, 0, -.17, 0);
     const c = grp(e, 0, -.34, 0); caps(c, .075, .18, o.manches === 'courtes' ? peau : haut, 0, -.13, 0); if (o.manches !== 'courtes') cyl(c, .08, .08, .04, haut, 0, -.25, 0);
-    const main = sph(c, .075, peau, 0, -.32, .005, .9, 1.05, .75); if (o.gants) { cyl(c, .082, .078, .09, sm(o.gants, { roughness: .8 }), 0, -.24, 0, 20); } sph(c, .03, peau, s * -.06, -.3, .03, 1, 1.4, 1); return { e, c, main }; });
+    const main = sph(c, .075, peau, 0, -.32, .005, .9, 1.05, .75);
+    if (o.lames) { const lm = sm(0xe6edf4, { metalness: .9, roughness: .12 }), pg = sm(0x3a3d44, { metalness: .5, roughness: .4 }); const L = grp(c, 0, -.33, .02); L.rotation.x = Math.PI / 2 - .25; rbox(L, .07, .2, .08, .02, pg, 0, -.02, 0); const bl = rbox(L, .022, 1.0, .085, .004, lm, 0, .58, 0); rbox(L, .024, .02, .09, .002, pg, 0, .3, 0); }
+    if (o.gants) { cyl(c, .082, .078, .09, sm(o.gants, { roughness: .8 }), 0, -.24, 0, 20); } sph(c, .03, peau, s * -.06, -.3, .03, 1, 1.4, 1); return { e, c, main }; });
   // jambes + baskets
   const jambes = [1, -1].map((s) => { const h = grp(bassin, s * .14, -.04, 0); caps(h, .105, .24, bas, 0, -.2, 0);
-    const gn = grp(h, 0, -.44, 0); caps(gn, .09, .22, bas, 0, -.17, 0); rbox(gn, .17, .12, .3, .05, ch, 0, -.39, .05); if (o.jambieres) for (let i = 0; i < 3; i++) { const r = new T.Mesh(new T.TorusGeometry(.088, .016, 8, 28), sm(o.jambieres, { roughness: .9 })); r.position.set(0, -.12 - i * .07, 0); r.rotation.x = Math.PI / 2 + (i % 2 ? .12 : -.12); gn.add(r); } rbox(gn, .18, .04, .31, .02, semelle, 0, -.45, .05); return { h, g: gn }; });
+    const gn = grp(h, 0, -.44, 0); caps(gn, .09, .22, o.short ? peau : bas, 0, -.17, 0); if (o.short) { const ou = new T.Mesh(new T.TorusGeometry(.1, .025, 8, 24), bas); ou.rotation.x = Math.PI / 2; ou.position.y = .02; gn.add(ou); }
+    if (o.bottes) { caps(gn, .1, .2, sm(o.bottes, { roughness: .5 }), 0, -.22, 0); }
+    if (o.harnais) [0, 1].forEach((i) => { const r = new T.Mesh(new T.TorusGeometry(.11, .012, 6, 24), sm(o.harnais, { roughness: .55 })); r.rotation.x = Math.PI / 2; r.position.y = -.1 - i * .12; r.scale.setScalar(1.02); h.add(r); }); rbox(gn, .17, .12, .3, .05, ch, 0, -.39, .05); if (o.jambieres) for (let i = 0; i < 3; i++) { const r = new T.Mesh(new T.TorusGeometry(.088, .016, 8, 28), sm(o.jambieres, { roughness: .9 })); r.position.set(0, -.12 - i * .07, 0); r.rotation.x = Math.PI / 2 + (i % 2 ? .12 : -.12); gn.add(r); } rbox(gn, .18, .04, .31, .02, semelle, 0, -.45, .05); return { h, g: gn }; });
   g.scale.setScalar(o.taille || 1);
-  const c: any = { g, bassin, torse, tete, bras, jambes, fesses, yeux, bm, o, S: o.taille || 1, piedY: -.47, ex: 'neutre', bo: 'ferme' };
+  const c: any = { g, bassin, torse, tete, bras, jambes, fesses, yeux, bm, o, cape: c_cape, S: o.taille || 1, piedY: -.47, ex: 'neutre', bo: 'ferme' };
   c.setExpr = (ex, bo) => exprPerso(c, ex, bo); exprPerso(c, 'neutre'); return c;
 }
 // expressions : neutre, joie, fatigue, zombie, dort, baille, choc, colere, malin ; bouche : ferme / petit / grand (synchro labiale)
