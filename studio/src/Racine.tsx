@@ -8,6 +8,7 @@ import { Ep04 } from './episodes/ep04/Ep04';
 import { TestGenres } from './compositions/TestGenres';
 import { Ep05 } from './episodes/ep05/Ep05';
 import { Ep06 } from './episodes/ep06/Ep06';
+import { Ep07 } from './episodes/ep07/Ep07';
 import { TestBlocs } from './compositions/TestBlocs';
 import { TestPerso } from './compositions/TestPerso';
 import { TestAnime } from './compositions/TestAnime';
@@ -29,5 +30,6 @@ export const Racine: React.FC = () => <>
   <Composition id="Ep04" component={Ep04} durationInFrames={1140} {...V} calculateMetadata={metaEpisode('ep04')} />
   <Composition id="Ep05" component={Ep05} durationInFrames={1050} {...V} calculateMetadata={metaEpisode('ep05')} />
   <Composition id="Ep06" component={Ep06} durationInFrames={1030} {...V} calculateMetadata={metaEpisode('ep06')} />
+  <Composition id="Ep07" component={Ep07} durationInFrames={1020} {...V} calculateMetadata={metaEpisode('ep07')} />
   <Composition id="TestGenres" component={TestGenres} durationInFrames={360} {...V} />
 </>;

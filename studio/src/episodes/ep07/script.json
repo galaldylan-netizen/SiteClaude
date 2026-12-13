@@ -1,0 +1,266 @@
+{
+ "id": "ep07",
+ "titre": "Le carnet",
+ "fps": 30,
+ "debut": 0.3,
+ "repliques": [
+  {
+   "id": "r0",
+   "qui": "kai",
+   "texte": "Tout ce que j'écris dans ce carnet… arrive.",
+   "pause": 0,
+   "debit": "-4%",
+   "sous": "Tout ce que j'écris dans ce carnet… *arrive.*"
+  },
+  {
+   "id": "r1",
+   "qui": "kai",
+   "texte": "Alors j'écris : ce soir… je dors parfaitement.",
+   "pause": 0.15,
+   "debit": "-2%",
+   "sous": "Alors j'écris : ce soir… *je dors parfaitement.*"
+  },
+  {
+   "id": "r2",
+   "qui": "narrateur",
+   "texte": "Minuit. Deux heures. Quatre heures.",
+   "pause": 0.2
+  },
+  {
+   "id": "r3",
+   "qui": "kai",
+   "texte": "Pourquoi ça ne marche pas ?!",
+   "cri": true,
+   "pause": 0.15,
+   "sous": "*Pourquoi ça ne marche pas ?!*",
+   "tenue": 0.2
+  },
+  {
+   "id": "r4",
+   "qui": "narrateur",
+   "texte": "Trois nuits blanches. Puis un détective arrive en ville.",
+   "pause": 0.15
+  },
+  {
+   "id": "r5",
+   "qui": "albert",
+   "texte": "Je cherche quelqu'un qui ne dort plus depuis trois nuits.",
+   "pause": 0.15
+  },
+  {
+   "id": "r6",
+   "qui": "kai",
+   "texte": "Il m'a trouvé…",
+   "pause": 0.15,
+   "debit": "-10%"
+  },
+  {
+   "id": "r7",
+   "qui": "albert",
+   "texte": "C'est toi, Kaï. Tes cernes t'ont trahi.",
+   "pause": 0.1,
+   "sous": "C'est toi, Kaï. *Tes cernes t'ont trahi.*"
+  },
+  {
+   "id": "r8",
+   "qui": "kai",
+   "texte": "Vous ne pouvez rien prouver !",
+   "cri": true,
+   "pause": 0.15
+  },
+  {
+   "id": "r9",
+   "qui": "albert",
+   "texte": "Je ne viens pas t'arrêter. Je viens te donner ça.",
+   "pause": 0.15,
+   "sous": "Je ne viens pas t'arrêter. *Je viens te donner ça.*"
+  },
+  {
+   "id": "r10",
+   "qui": "narrateur",
+   "texte": "Forme papillon, dessus matelassé, côtés en maille.",
+   "pause": 0.1,
+   "tenue": 0.3
+  },
+  {
+   "id": "r11",
+   "qui": "narrateur",
+   "texte": "Cette nuit-là, Kaï dort. Sans le carnet.",
+   "pause": 0.1,
+   "tenue": 0.3
+  },
+  {
+   "id": "r12",
+   "qui": "albert",
+   "texte": "Attends… c'était écrit dans ton carnet ?!",
+   "cri": true,
+   "pause": 0.15,
+   "sous": "Attends… *c'était écrit dans ton carnet ?!*"
+  },
+  {
+   "id": "r13",
+   "qui": "kai",
+   "texte": "Évidemment.",
+   "pause": 0.2,
+   "debit": "-8%",
+   "sous": "*Évidemment.*",
+   "tenue": 0.3
+  },
+  {
+   "id": "r14",
+   "qui": "kai",
+   "texte": "Nuvely. Trente-neuf quatre-vingt-dix. Le lien est dans la bio.",
+   "pause": 0.15,
+   "sous": "*Nuvely* 39,90.- Le lien est dans la bio.",
+   "tenue": 1.4
+  }
+ ],
+ "sons": [
+  {
+   "a": "r0-0.25",
+   "son": "tonnerre",
+   "gain": 0.7
+  },
+  {
+   "a": "r0+1.5",
+   "son": "froisse",
+   "gain": 0.5
+  },
+  {
+   "a": "r1",
+   "son": "froisse",
+   "gain": 0.6
+  },
+  {
+   "a": "r2",
+   "son": "clic",
+   "gain": 0.8
+  },
+  {
+   "a": "r2+1.0",
+   "son": "clic",
+   "gain": 0.8
+  },
+  {
+   "a": "r2+2.0",
+   "son": "clic",
+   "gain": 0.8
+  },
+  {
+   "a": "r3-0.1",
+   "son": "tonnerre",
+   "gain": 1
+  },
+  {
+   "a": "r3",
+   "son": "impact",
+   "gain": 0.8
+  },
+  {
+   "a": "r4",
+   "son": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "a": "r5",
+   "son": "pop",
+   "gain": 0.4
+  },
+  {
+   "a": "r6",
+   "son": "tilt",
+   "gain": 0.6
+  },
+  {
+   "a": "r7",
+   "son": "impact",
+   "gain": 0.6
+  },
+  {
+   "a": "r8",
+   "son": "tonnerre",
+   "gain": 0.8
+  },
+  {
+   "a": "r9",
+   "son": "scintille",
+   "gain": 0.5
+  },
+  {
+   "a": "r10",
+   "son": "scintille",
+   "gain": 1
+  },
+  {
+   "a": "r10+1.2",
+   "son": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "a": "r10+2.3",
+   "son": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "a": "r11",
+   "son": "baille",
+   "gain": 0.5
+  },
+  {
+   "a": "r12-0.2",
+   "son": "impact",
+   "gain": 0.9
+  },
+  {
+   "a": "r12",
+   "son": "tilt",
+   "gain": 0.7
+  },
+  {
+   "a": "r13",
+   "son": "ding",
+   "gain": 0.6
+  },
+  {
+   "a": "r14",
+   "son": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "a": "r14+2.2",
+   "son": "caisse",
+   "gain": 1
+  }
+ ],
+ "musique": [
+  {
+   "de": "r0-0.2",
+   "a": "r3",
+   "style": "tension",
+   "gain": 0.8
+  },
+  {
+   "de": "r3",
+   "a": "r9",
+   "style": "tension",
+   "gain": 0.9
+  },
+  {
+   "de": "r9",
+   "a": "r12",
+   "style": "lofi",
+   "gain": 0.6
+  },
+  {
+   "de": "r12",
+   "a": "r14",
+   "style": "tension",
+   "gain": 0.85
+  },
+  {
+   "de": "r14",
+   "style": "epique",
+   "gain": 0.85
+  }
+ ]
+}

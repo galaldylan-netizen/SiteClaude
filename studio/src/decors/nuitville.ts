@@ -60,7 +60,7 @@ function zoneChambre(par) { const Z = grp(par, 0, 0, 0); const R: any = { g: Z }
   R.ampoule = sph(la, .05, 0xfff0c0, .2, .5, 0, 1, 1, 1, 0, 8); R.ampoule.material = lum(0xfff0c0); R.lampe = new T.SpotLight(0xffd8a0, 6, 4, .9, .5, 1.5); R.lampe.position.set(-2.6 - .1, 1.3, -.25); R.lampe.target.position.set(-2.45, .78, -.6); Z.add(R.lampe, R.lampe.target);
   // le CARNET (ouvert sur le bureau) : couverture + 2 pages
   const ca = grp(bu, .05, .795, -.55); R.carnet = ca; ca.rotation.y = -.2; box(ca, .44, .02, .62, new T.MeshToonMaterial({ map: texCouverture() }), 0, 0, 0, .006);
-  R.page = plan(ca, .42, .3, new T.MeshToonMaterial({ map: texPage() }), 0, .013, 0); R.page.rotation.set(-Math.PI / 2, 0, -Math.PI / 2); R.page.scale.set(1.4, 1.95, 1);
+  R.page = plan(ca, .42, .3, new T.MeshToonMaterial({ map: texPage() }), 0, .013, 0); R.page.rotation.set(-Math.PI / 2, 0, Math.PI / 2); R.page.scale.set(1.4, 1.4, 1);
   R.stylo = cyl(bu, .008, .008, .16, 0x1a1a1a, .15, .81, -.4, 6, 0); R.stylo.rotation.set(Math.PI / 2, 0, .6);
   [[.2, -.85, .14, 0x8a2a2a], [.2, -.85, .28, 0x2a5a8a], [.2, -.85, .4, 0xe8c86a]].forEach(([x, z, y, c], i) => box(bu, .3, .1, .4, c, x, .76 + y - .06, z, .01)); const tasse = cyl(bu, .045, .04, .1, 0xf6f2ea, .3, .82, .2, 10, .008);
   const ch = grp(Z, -1.8, 0, -.8); ch.rotation.y = Math.PI / 2; box(ch, .5, .08, .5, 0x1a1a22, 0, .48, 0, .01); box(ch, .5, .6, .06, 0x1a1a22, 0, .82, -.25, .01); cyl(ch, .03, .03, .45, 0x6a6a72, 0, .24, 0, 6, 0); R.chaise = ch;
