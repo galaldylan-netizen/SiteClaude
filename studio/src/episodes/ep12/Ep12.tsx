@@ -73,14 +73,14 @@ export const Ep12: React.FC = () => <Episode id="ep12" construire={construire} p
     poser(dk, -.55 - k * 1.4, C0.z, Math.PI / 2, C0.y); pose(dk, 'lance', t); expr(dk, 'colere'); poser(ak, .55 + k * 1.4, C0.z, -Math.PI / 2, C0.y); pose(ak, 'lance', t); expr(ak, 'determine');
     w.onde.visible = k < .4; w.onde.position.copy(C0).add(new T.Vector3(0, 1.3, 0)); w.onde.rotation.set(0, 0, 0); w.onde.scale.setScalar(.5 + (.4 - k) * 5);
     faceSur(w, 0, C0.y + 2, C0.z + 4, 8); camSet(cam, sh(t * 4, .08), C0.y + 1.2, C0.z + 7.5, 0, C0.y + 1.1, C0.z, 48); },
-    (lt) => <><Ono txt="CLASH !" x={540} y={560} k={(lt % .45) / .45} taille={170} /><Puce txt="Depuis 3 jours !" y={1300} k={1} /></>);
+    (lt) => <Ono txt="CLASH !" x={540} y={560} k={(lt % .45) / .45} taille={170} />);
   // 3. « Tch. Tu es toujours aussi faible, Daiki. » — Akira, debout sur la tête de sa statue, hautain ; puis Daiki à genoux sur l'autre, essoufflé
   const r3b = mot('r3', 3) - .05;
   plan(deb('r3') - .1, r3b, 'tch', (w, lt, t, cam) => { raz(w, t); const ak = w.C.akira; surB(w, ak, -Math.PI / 2 + .35, 'hanches', t); parle(ak, 'akira', t, 'malin'); const v = w.V.teteB;
     faceSur(w, v.x - 2.5, v.y + 2.2, v.z + 2, 7); camSet(cam, v.x - 4.4, v.y + 1.6, v.z + 2.4, v.x, v.y + 1.75, v.z, 44); }, (lt) => <Ono txt="Tch." x={780} y={560} k={lt / .6} taille={150} />);
   plan(r3b, deb('r4') - .1, 'genou', (w, lt, t, cam) => { raz(w, t); const dk = w.C.daiki; surA(w, dk, Math.PI / 2 - .35, 'garde', t); expr(dk, 'fatigue'); cligne(dk, t); const v = w.V.teteA;
     const ak = w.C.akira; surB(w, ak, -Math.PI / 2, 'hanches', t); parle(ak, 'akira', t, 'malin');
-    faceSur(w, v.x + 2.5, v.y + 2, v.z + 2, 7); camSet(cam, v.x + 4.2, v.y + .9, v.z + 2.2, v.x, v.y + 1.2, v.z, 46); }, (lt) => <Puce txt="Naruto, à bout de forces" y={1300} k={1} />);
+    faceSur(w, v.x + 2.5, v.y + 2, v.z + 2, 7); camSet(cam, v.x + 4.2, v.y + .9, v.z + 2.2, v.x, v.y + 1.2, v.z, 46); }, undefined);
   // 4. « Je n'abandonne jamais ! Jamais ! » — il se relève, poing serré, contre-plongée
   plan(deb('r4') - .1, deb('r5') - .1, 'jamais', (w, lt, t, cam) => { raz(w, t); const dk = w.C.daiki; surA(w, dk, Math.PI / 2 - .3, lt < .3 ? 'genou' : 'garde', t); parle(dk, 'daiki', t, 'determine'); const v = w.V.teteA;
     faceSur(w, v.x + 2, v.y + 1.5, v.z + 2, 8); camSet(cam, v.x + 3.6 + sh(t, .04), v.y + .9, v.z + 1.9, v.x, v.y + 1.6, v.z, 46); }, (lt) => <><Vitesse k={.5} cy={760} /><Puce txt="Il n'abandonne JAMAIS" y={1300} k={1} /></>);
