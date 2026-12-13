@@ -78,9 +78,9 @@
   },
   {
    "id": "r11",
-   "qui": "narrateur",
-   "texte": "Nuvely. Trente-neuf quatre-vingt-dix au lieu de cinquante-neuf quatre-vingt-dix. Lien en bio.",
-   "sous": "*Nuvely.* 39,90.- au lieu de 59,90.- Lien en bio.",
+   "qui": "kai",
+   "texte": "Nuvely. Trente-neuf quatre-vingt-dix. Le lien est dans la bio.",
+   "sous": "*Nuvely* 39,90.- Le lien est dans la bio.",
    "pause": 0.1,
    "tenue": 1.4
   }

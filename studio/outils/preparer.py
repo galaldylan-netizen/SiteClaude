@@ -123,6 +123,10 @@ def son(nom):
     if nom == "scratch": d = .45; t = tt(d); return _n(_bruit(m(d), 4) * (.6 + .4 * np.sin(2 * np.pi * 9 * t)) * _env(m(d), .002, .25) + .5 * _fm(700 * np.abs(np.sin(2 * np.pi * 4.5 * t)) + 150) * _env(m(d), .002, .25), .55)  # disque rayé
     if nom == "miaou": d = .7; t = tt(d); f0 = 520 + 380 * np.sin(np.pi * t / d) ** 1.5; return .22 * (_fm(f0) + .5 * _fm(2 * f0) + .25 * _fm(3 * f0)) * np.sin(np.pi * t / d) ** .6 * (1 + .3 * np.sin(2 * np.pi * 6 * t))  # miaou bâillé
     if nom == "baille": d = 1.0; t = tt(d); f0 = 260 - 90 * t / d; return _n((_fm(f0) + .6 * _fm(2 * f0) + .3 * _bruit(m(d), 6)) * np.sin(np.pi * t / d) ** 1.2, .22)  # bâillement « haaa »
+    if nom == "rugit": d = 1.8; t = tt(d); f0 = 70 + 40 * np.sin(np.pi * t / d); return _n((_fm(f0) + .8 * _fm(2.01 * f0) + .5 * _fm(3.02 * f0)) * (1 + .6 * _bruit(m(d), 30)) * (.7 + .3 * np.sin(2 * np.pi * 23 * t)) * np.sin(np.pi * t / d) ** .5 + .5 * _bruit(m(d), 6) * np.sin(np.pi * t / d), .95)  # rugissement du démon renard
+    if nom == "pouf": d = .5; t = tt(d); return _n(_bruit(m(d), 25) * _env(m(d), .003, .12), .55)  # nuage de fumée ninja
+    if nom == "shuriken": d = .4; t = tt(d); return .25 * (_fm(3000 + 800 * np.sin(2 * np.pi * 30 * t)) * .4 + _bruit(m(d), 2)) * np.sin(np.pi * t / d) ** 2
+    if nom == "taiko": d = .9; t = tt(d); return _n(_fm(95 * np.exp(-t * 4) + 55) * _env(m(d), .002, .25) + .3 * _bruit(m(d), 12) * _env(m(d), .001, .03), .9)
     raise ValueError("bruitage inconnu : " + nom)
 
 
@@ -161,6 +165,19 @@ def musique(style, duree):
             poser(.07 * np.sin(2 * np.pi * ch[0] / 2 * t) * _env(len(t), .003, .15), tb)
             if style == "epique": poser(.3 * np.sin(2 * np.pi * np.cumsum(120 * np.exp(-t * 30) + 45) / SR) * _env(len(t), .001, .1), tb)
             if k % 2: poser(.04 * _bruit(int(.05 * SR), 2) * _env(int(.05 * SR), .0005, .015), tb)
+    elif style == "ninja":  # thème ORIGINAL : pincements pentatoniques (type koto) + taikos, 120 BPM
+        b = 60 / 120; gam = [293.7, 349.2, 392.0, 440.0, 523.3, 587.3]; motif = [0, 2, 3, 2, 4, 3, 2, 0, 1, 2, 5, 4, 3, 2, 3, 0]
+        for k in range(int(duree / b) + 1):
+            tb = k * b; t = np.arange(int(.5 * SR)) / SR
+            f = gam[motif[k % 16]] * (2 if (k // 16) % 2 else 1); poser(.1 * (np.sin(2 * np.pi * f * t) + .5 * np.sin(4 * np.pi * f * t)) * _env(len(t), .001, .12), tb + (b / 2 if k % 4 == 3 else 0))
+            if k % 2 == 0: poser(.32 * _fm(95 * np.exp(-t * 5) + 50) * _env(len(t), .002, .18), tb)
+            if k % 4 == 3: poser(.2 * _fm(140 * np.exp(-t * 6) + 70) * _env(len(t), .002, .1), tb + b / 2)
+            poser(.03 * _bruit(int(.04 * SR), 2) * _env(int(.04 * SR), .0005, .01), tb + b / 2)
+            if k % 8 == 0: poser(.05 * np.sin(2 * np.pi * gam[0] / 2 * np.arange(int(4 * b * SR)) / SR) * _env(int(4 * b * SR), .3, 1.2), tb)
+    elif style == "tension":  # nappe grave + battement de cœur (suspense)
+        for k in range(int(duree / .8) + 1):
+            t = np.arange(int(.2 * SR)) / SR; poser(.3 * _fm(55 * np.exp(-t * 8) + 40) * _env(len(t), .002, .06), k * .8); poser(.22 * _fm(50 * np.exp(-t * 8) + 38) * _env(len(t), .002, .06), k * .8 + .22)
+        o += .04 * np.sin(2 * np.pi * 73.4 * t0) * (1 + .5 * np.sin(2 * np.pi * .3 * t0)) + .02 * np.sin(2 * np.pi * 110.3 * t0)
     f = int(.4 * SR); o[:f] *= np.linspace(0, 1, f); o[-f:] *= np.linspace(1, 0, f)
     return o
 

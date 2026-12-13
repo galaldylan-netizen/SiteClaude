@@ -3,6 +3,7 @@ import { Fumee } from './compositions/Fumee';
 import { TestVille } from './compositions/TestVille';
 import { Ep01 } from './episodes/ep01/Ep01';
 import { Ep02 } from './episodes/ep02/Ep02';
+import { Ep03 } from './episodes/ep03/Ep03';
 import { TestBlocs } from './compositions/TestBlocs';
 import { TestPerso } from './compositions/TestPerso';
 import { TestLion } from './compositions/TestLion';
@@ -18,4 +19,5 @@ export const Racine: React.FC = () => <>
   <Composition id="TestDanse" component={TestDanse} durationInFrames={600} {...V} />
   <Composition id="Ep01" component={Ep01} durationInFrames={900} {...V} calculateMetadata={metaEpisode('ep01')} />
   <Composition id="Ep02" component={Ep02} durationInFrames={900} {...V} calculateMetadata={metaEpisode('ep02')} />
+  <Composition id="Ep03" component={Ep03} durationInFrames={1170} {...V} calculateMetadata={metaEpisode('ep03')} />
 </>;

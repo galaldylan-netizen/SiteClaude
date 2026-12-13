@@ -50,6 +50,8 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
 - **Personnages 3D v2** (`personnages/perso3d.ts`, `casting3d.ts`) — niveau des références TikTok de Dylan (créatures nocturnes, guirlandes) : yeux 3D + paupières, vraies mèches de cheveux (`cheveux` style kai/carre/chignon…), fesses qui rebondissent, chats en fourrure (shell fur de `lion.ts`, clé de cache partagée sinon timeout). Rendu avec `--timeout=120000`.
 - Retours Dylan sur ep02 : narrateur dit « Dans cette ville… » AVANT la danse ; danse fidèle à la référence (twerk) ; mouvements EXAGÉRÉS (`danseShow`, ex 1.4, twerkAmp 1.2) ; dodos et réveils DANS les maisons (`decors/chambres3d.ts`) ; jamais de chats dans l'eau ; chaque détail soigné (cheveux).
 - ep02 v2 : `voix-ia/rendu/nuvely_ville_fatiguee_v2.mp4` (29,9 s, Kaï).
+- **Règle fin de vidéo (Dylan, 13/12/2026)** : c'est le PERSONNAGE (Kaï) qui dit « Nuvely. Trente-neuf quatre-vingt-dix. Le lien est dans la bio. » à la fin de chaque vidéo (plus le narrateur).
+- Pub ninja `ep03` « Le village qui ne dort pas » (38,9 s) : Dylan a demandé « Konoha » et le démon renard « Kyûbi » (Naruto). Comme c'est une pub commerciale, j'ai gardé un univers ORIGINAL : « village caché », bandeau avec un emblème lune (`texEmbleme`), « démon renard à neuf queues » (folklore kitsune, `personnages/renard.ts`), décor `decors/village.ts`, `castingNinja`. Musique `ninja` + `tension` (originales).
 - En pause : 3 pubs comparatives dans la ville (`shonen/pub_voisins.js`, `pub_bus.js`, `pub_test.js` à écrire) — à reprendre, éventuellement dans le studio.
 
 ## Projets vidéo

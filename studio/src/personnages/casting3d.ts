@@ -17,3 +17,16 @@ export function casting3d(par) {
   C.chats = [{ couleur: 0xf0a04a, ventre: 0xfff1dc, seed: 1 }, { couleur: 0x8a8a92, ventre: 0xd8d8dc, yeux: 0x7ad8ff, seed: 2 }, { couleur: 0x2a2a2e, ventre: 0xf6f6f6, seed: 3 }, { couleur: 0xf6efe0, ventre: 0xffffff, yeux: 0x5ac85a, seed: 4 }].map((o) => chat3d(par, o));
   return C;
 }
+
+// Casting « village ninja » : Kaï reste reconnaissable (cheveux rouges en pointes, yeux ambre, sweat vert sauge) + bandeau à emblème ORIGINAL (lune).
+export function castingNinja(par) {
+  const C: any = {}; const BD = 0x1f2a44;
+  const KAI = { peauHex: 0xf2c39a, irisHex: 0xe8901a, cheveux: 'kai', cheveuxHex: 0xe0302a, sourcilsHex: 0xa01818, haut: 0x6fa58f, sweat: 0x5a8f7a, bas: 0x2f3a4a, chaussures: 0x2a2a2a, bandeau: BD, bandeauR: .035, jambieres: 0xf6efe0 };
+  C.kai = perso(par, KAI); C.clones = [0, 1, 2].map(() => perso(par, KAI));
+  C.ines = perso(par, { peauHex: 0xffd9bd, irisHex: 0x2f8f5a, haut: 0xc8643c, bas: 0x3a2a3a, chaussures: 0x2a2a2a, cheveux: 'carre', cheveuxHex: 0x7a4426, joues: true, bandeau: BD, jambieres: 0xf6efe0 });
+  C.albert = perso(par, { peauHex: 0xecc2a0, irisHex: 0x5a3a1a, haut: 0xa9c8e8, bas: 0x3a3a4a, chaussures: 0x2a2a2a, blouse: true, cheveux: 'chauve', cheveuxHex: 0xd8d8d8, sourcilsHex: 0xb0b0b0, lunettes: true, moustache: 0xd0d0d0, bandeau: BD });
+  const PEAUX = [0xf2c39a, 0xc98b5e, 0x8a5a3a, 0xffd9bd, 0xe0a878], HAUTS = [0x2f3f5a, 0x4a5a3a, 0x3a3a4a, 0x5a3a3a, 0x2f4f6a, 0x4a4a5a, 0x3a5a5a, 0x5a4a3a];
+  const COIF = ['court', 'queue', 'chignon', 'court', 'afro', 'carre', 'court', 'queue'];
+  C.foule = Array.from({ length: 8 }, (_, i) => perso(par, { peauHex: PEAUX[i % 5], irisHex: [0x3a2414, 0x2f6f9a, 0x2f8f5a][i % 3], haut: HAUTS[i], bas: 0x2a2f3a, chaussures: 0x1f1f1f, cheveux: COIF[i], cheveuxHex: [0x2a1a12, 0x1a1a1a, 0xe8c86a, 0x5a3a1a, 0xa0522d][i % 5], joues: i % 3 === 0, taille: .93 + rnd(i) * .12, bandeau: BD, jambieres: 0xe8e0d0 }));
+  return C;
+}

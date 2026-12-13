@@ -109,6 +109,15 @@ export function pose(c, k, t = 0, ph = 0) {
   if (k === 'hanches') { E(BG.e, 0, 0, .7); E(BD.e, 0, 0, -.7); E(BG.c, 0, 0, -1.6); E(BD.c, 0, 0, 1.6); }
   if (k === 'tient') { E(BG.e, -1.0, 0, .1); E(BD.e, -1.0, 0, -.1); E(BG.c, -.6); E(BD.c, -.6); }
   if (k === 'dort_debout') { E(c.tete, .5 + Math.sin(t * 1.5) * .1, 0, .3); E(c.torse, .1); c.g.rotation.z = Math.sin(t * 1.2 + ph) * .04; }
+  // poses ninja
+  if (k === 'signe') { E(c.torse, .08); E(c.tete, .1); E(BG.e, -.55, -.75, .05); E(BD.e, -.55, .75, -.05); E(BG.c, -1.9, 0, 0); E(BD.c, -1.9, 0, 0); c.bassin.position.y = .9; E(JG.h, -.25, 0, .15); E(JD.h, -.25, 0, -.15); E(JG.g, .45); E(JD.g, .45); }
+  if (k === 'garde') { c.bassin.position.y = .8 + s * .01; E(c.torse, .3); E(c.tete, -.25, Math.sin(t * .8 + ph) * .3); E(JG.h, -.7, 0, .3); E(JD.h, -.1, 0, -.35); E(JG.g, 1.2); E(JD.g, .6); E(BD.e, -1.0, 0, -.5); E(BD.c, -1.2); E(BG.e, .4, 0, .3); E(BG.c, -.5); }
+  if (k === 'coursenin') { const v = 15, w = Math.sin(t * v + ph); E(c.torse, .75); E(c.tete, -.65); E(BG.e, 1.4, 0, .25); E(BD.e, 1.4, 0, -.25); E(BG.c, -.2); E(BD.c, -.2);
+    E(JG.h, w * 1.0 - .3); E(JD.h, -w * 1.0 - .3); E(JG.g, Math.max(0, Math.cos(t * v + ph)) * 1.4); E(JD.g, Math.max(0, -Math.cos(t * v + ph)) * 1.4); c.bassin.position.y = .86 - Math.abs(Math.cos(t * v + ph)) * .06; }
+  if (k === 'lance') { E(c.torse, -.15, .4); E(BD.e, -2.9, 0, -.2); E(BD.c, -.4); E(BG.e, -1.2, 0, .3); E(JG.h, -.4); E(JD.h, .3); E(JG.g, .3); }
+  if (k === 'saut') { c.bassin.position.y = 1.0; E(c.torse, .2); E(JG.h, -1.6); E(JD.h, -1.4); E(JG.g, 2.0); E(JD.g, 2.0); E(BG.e, .6, 0, .6); E(BD.e, .6, 0, -.6); }
+  if (k === 'genou') { c.bassin.position.y = .55; E(c.torse, .55 + s * .03); E(c.tete, .5, 0, Math.sin(t * 1.3) * .1); E(JG.h, -1.5); E(JG.g, 1.5); E(JD.h, .2); E(JD.g, 1.9); E(BG.e, -.3, 0, .2); E(BD.e, .1, 0, -.15); E(BG.c, -1.0); }
+  if (k === 'veille') { E(c.tete, -.05, Math.sin(t * .6 + ph) * .6, 0); E(BG.e, 0, 0, .6); E(BD.e, 0, 0, -.6); E(BG.c, 0, 0, -1.6); E(BD.c, 0, 0, 1.6); } // de garde, mains sur les hanches, regarde autour
   if (k === 'allonge') { E(BG.e, 0, 0, .1); E(BD.e, -2.6, 0, -.2); E(BD.c, -1.2); }
 }
 // danse issue de la capture de mouvement (public/danses/*.json) — i = index d'image (30 i/s)

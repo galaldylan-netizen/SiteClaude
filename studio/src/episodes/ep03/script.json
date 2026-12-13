@@ -1,0 +1,288 @@
+{
+ "id": "ep03",
+ "titre": "Le village qui ne dort pas",
+ "fps": 30,
+ "debut": 0.3,
+ "repliques": [
+  {
+   "id": "r0",
+   "qui": "narrateur",
+   "texte": "Dans ce village caché, chaque nuit, les ninjas montent la garde.",
+   "pause": 0
+  },
+  {
+   "id": "r1",
+   "qui": "narrateur",
+   "texte": "Pour que le démon renard à neuf queues ne détruise pas le village.",
+   "pause": 0.15,
+   "sous": "Pour que le *démon renard à neuf queues*…"
+  },
+  {
+   "id": "r2",
+   "qui": "narrateur",
+   "texte": "Mais quand ils ne sont pas de garde… personne n'arrive à dormir.",
+   "pause": 0.3
+  },
+  {
+   "id": "r3",
+   "qui": "ines",
+   "texte": "Et s'il attaque pendant que je dors ?!",
+   "pause": 0.15
+  },
+  {
+   "id": "r4",
+   "qui": "albert",
+   "texte": "Quatre mille douze shurikens… quatre mille treize…",
+   "pause": 0.15
+  },
+  {
+   "id": "r5",
+   "qui": "narrateur",
+   "texte": "Tout le village est épuisé. Sauf un ninja.",
+   "pause": 0.2,
+   "tenue": 0.3
+  },
+  {
+   "id": "r6",
+   "qui": "narrateur",
+   "texte": "Kaï.",
+   "pause": 0.1,
+   "sous": "*Kaï.*",
+   "tenue": 0.6
+  },
+  {
+   "id": "r7",
+   "qui": "narrateur",
+   "texte": "Et cette nuit-là… le démon attaque !",
+   "pause": 0.2,
+   "sous": "Et cette nuit-là… le démon *attaque !*",
+   "tenue": 0.9
+  },
+  {
+   "id": "r8",
+   "qui": "ines",
+   "texte": "Je… je peux plus bouger…",
+   "pause": 0.15
+  },
+  {
+   "id": "r9",
+   "qui": "albert",
+   "texte": "Qui va nous sauver ?!",
+   "pause": 0.1,
+   "tenue": 0.3
+  },
+  {
+   "id": "r10",
+   "qui": "kai",
+   "texte": "Moi. J'ai bien dormi.",
+   "pause": 0.1,
+   "sous": "Moi. J'ai *bien dormi.*",
+   "tenue": 1.4
+  },
+  {
+   "id": "r11",
+   "qui": "kai",
+   "texte": "Toi aussi, t'es grognon parce que tu dors mal ?",
+   "pause": 0.2,
+   "sous": "Toi aussi, t'es *grognon* parce que tu dors mal ?",
+   "tenue": 0.3
+  },
+  {
+   "id": "r12",
+   "qui": "narrateur",
+   "texte": "Le démon… s'est endormi.",
+   "pause": 0.2,
+   "tenue": 0.6
+  },
+  {
+   "id": "r13",
+   "qui": "ines",
+   "texte": "Mais c'est quoi ton secret ?!",
+   "pause": 0.2
+  },
+  {
+   "id": "r14",
+   "qui": "kai",
+   "texte": "Le Nuvely. Forme papillon, dessus matelassé, côtés en maille.",
+   "pause": 0.1,
+   "sous": "Le *Nuvely.* Forme papillon, dessus matelassé, côtés en maille."
+  },
+  {
+   "id": "r15",
+   "qui": "kai",
+   "texte": "Nuvely. Trente-neuf quatre-vingt-dix. Le lien est dans la bio.",
+   "pause": 0.2,
+   "sous": "*Nuvely* 39,90.- Le lien est dans la bio.",
+   "tenue": 1.4
+  }
+ ],
+ "sons": [
+  {
+   "a": "r0-0.2",
+   "son": "taiko",
+   "gain": 0.9
+  },
+  {
+   "a": "r0+1.2",
+   "son": "shuriken",
+   "gain": 0.6
+  },
+  {
+   "a": "r1",
+   "son": "rugit",
+   "gain": 0.9
+  },
+  {
+   "a": "r1>",
+   "son": "taiko",
+   "gain": 0.7
+  },
+  {
+   "a": "r2",
+   "son": "grillon",
+   "gain": 0.6
+  },
+  {
+   "a": "r3-0.05",
+   "son": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "a": "r4",
+   "son": "clic",
+   "gain": 0.6
+  },
+  {
+   "a": "r5",
+   "son": "baille",
+   "gain": 0.6
+  },
+  {
+   "a": "r6",
+   "son": "ding",
+   "gain": 0.8
+  },
+  {
+   "a": "r6>",
+   "son": "ronfle",
+   "gain": 0.6
+  },
+  {
+   "a": "r7-0.1",
+   "son": "boom",
+   "gain": 1
+  },
+  {
+   "a": "r7+0.9",
+   "son": "rugit",
+   "gain": 1
+  },
+  {
+   "a": "r8",
+   "son": "chute",
+   "gain": 0.6
+  },
+  {
+   "a": "r9",
+   "son": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "a": "r10-0.3",
+   "son": "pouf",
+   "gain": 0.9
+  },
+  {
+   "a": "r10>",
+   "son": "shuriken",
+   "gain": 0.7
+  },
+  {
+   "a": "r10>+0.4",
+   "son": "pouf",
+   "gain": 0.8
+  },
+  {
+   "a": "r10>+0.6",
+   "son": "pouf",
+   "gain": 0.8
+  },
+  {
+   "a": "r11",
+   "son": "tilt",
+   "gain": 0.6
+  },
+  {
+   "a": "r12-0.2",
+   "son": "pop",
+   "gain": 0.8
+  },
+  {
+   "a": "r12",
+   "son": "ronfle",
+   "gain": 0.8
+  },
+  {
+   "a": "r13",
+   "son": "tilt",
+   "gain": 0.7
+  },
+  {
+   "a": "r14",
+   "son": "scintille",
+   "gain": 1
+  },
+  {
+   "a": "r14+1.3",
+   "son": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "a": "r14+2.4",
+   "son": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "a": "r15+2.2",
+   "son": "caisse",
+   "gain": 1
+  }
+ ],
+ "musique": [
+  {
+   "de": "r0-0.2",
+   "a": "r2",
+   "style": "ninja",
+   "gain": 0.9
+  },
+  {
+   "de": "r2",
+   "a": "r6>",
+   "style": "lofi",
+   "gain": 0.6
+  },
+  {
+   "de": "r7-0.1",
+   "a": "r10",
+   "style": "tension",
+   "gain": 1
+  },
+  {
+   "de": "r10",
+   "a": "r12",
+   "style": "ninja",
+   "gain": 1
+  },
+  {
+   "de": "r12",
+   "a": "r14",
+   "style": "lofi",
+   "gain": 0.6
+  },
+  {
+   "de": "r14",
+   "style": "ninja",
+   "gain": 0.8
+  }
+ ]
+}

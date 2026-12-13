@@ -140,8 +140,9 @@ export const Ep02: React.FC = () => <Episode id="ep02" propre construire={constr
   plan(mid, deb('r11'), 'fete_proche', (w, lt, t, cam) => { fete(w, t); const a = Math.PI + .4 - lt * .6; camSet(cam, SX + Math.sin(a) * 4.5, 1.1, SZ + Math.cos(a) * 4.5, SX, 1.2, SZ, 42); });
 
   // 12. Prix : le Nuvely flotte au-dessus de la scène, Kaï danse, la ville danse derrière
-  plan(deb('r11'), tl.duree + 1, 'prix', (w, lt, t, cam) => { fete(w, t, 5); w.NH.visible = true; w.NH.scale.setScalar(.6); w.NH.position.set(SX, 3.0 + Math.sin(t * 2.5) * .06, SZ + 1.2); w.NH.rotation.set(.55, lt * .5, 0);
-    camSet(cam, SX, 4.0, SZ + 9.2 - eo(p(lt, 0, 1.2)) * .8, SX, 2.3, SZ, 40); },
+  plan(deb('r11'), tl.duree + 1, 'prix', (w, lt, t, cam) => { fete(w, t, 5); const k = w.C.kai; poser(k, SX, SZ + .6, 0, SY); pose(k, 'pouce', t); parle(k, 'kai', t, 'malin');
+    w.NH.visible = true; w.NH.scale.setScalar(.45); w.NH.position.set(SX + 1.0, 2.35 + Math.sin(t * 2.5) * .05, SZ + 1.0); w.NH.rotation.set(.55, lt * .5, 0);
+    camSet(cam, SX + .3, 2.6, SZ + 6.4 - eo(p(lt, 0, 1.2)) * .6, SX + .3, 1.85, SZ, 40); },
     (lt, t) => <><Hook lignes={['NUVELY']} k={p(lt, 0, .3)} /><CartePrix k={p(lt, .9, 1.4)} t={t} y={1130} /></>);
   P[P.length - 1].sansSousTitres = (lt) => lt > .9;
   return P;

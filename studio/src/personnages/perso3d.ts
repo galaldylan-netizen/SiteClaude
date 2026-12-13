@@ -69,6 +69,10 @@ function texBouche(k) { return BOUCHES[k] || (BOUCHES[k] = canvasTex(256, 192, (
   if (k === 'petit') ouv(24, 18); if (k === 'grand') ouv(36, 32); if (k === 'baille') ouv(40, 56, 10); if (k === 'o') ouv(20, 24);
   if (k === 'malin') { x.beginPath(); x.moveTo(86, 84); x.quadraticCurveTo(140, 104, 176, 66); x.stroke(); } })); }
 
+// emblème ORIGINAL du village caché : croissant de lune + petite étoile, gravé sur la plaque du bandeau
+let EMB; export function texEmbleme() { return EMB || (EMB = canvasTex(256, 100, (x) => { x.clearRect(0, 0, 256, 100); x.strokeStyle = '#2a2f3a'; x.lineWidth = 7; x.lineCap = 'round';
+  x.beginPath(); x.arc(118, 50, 32, Math.PI * .35, Math.PI * 1.65); x.arc(134, 44, 26, Math.PI * 1.5, Math.PI * .5, true); x.closePath(); x.stroke();
+  x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 6 : 15; x.lineTo(160 + Math.cos(a) * r, 38 + Math.sin(a) * r); } x.closePath(); x.stroke(); })); }
 // ---------- personnage ----------
 export function perso(par, o: any) {
   const g = grp(par); const peau = sm(o.peauHex, { roughness: .55 }), haut = sm(o.haut, { roughness: .85 }), bas = sm(o.bas, { roughness: .85 }), ch = sm(o.chaussures ?? 0x2a2a2a, { roughness: .6 }), semelle = sm(0xf4f1ea, { roughness: .7 });
@@ -103,13 +107,18 @@ export function perso(par, o: any) {
   if (o.lunettes) { const lm = sm(0x3a2a1a, { roughness: .4 }); [-1, 1].forEach((s) => { const r = new T.Mesh(new T.TorusGeometry(.07, .009, 8, 28), lm); r.position.set(s * .11, .3, .29); tete.add(r); }); cyl(tete, .008, .008, .07, lm, 0, .31, .29).rotation.z = Math.PI / 2; }
   if (o.moustache) [-1, 1].forEach((s) => { const m = sph(tete, .05, sm(o.moustache, { roughness: .8 }), s * .045, .145, .28, 1.4, .5, .6); m.rotation.z = s * -.35; });
   if (o.cheveux) cheveux(tete, o);
+  if (o.bandeau) { const BR = o.bandeauR ?? 0, bd = grp(tete, 0, .365 + BR * .4, -.03 + BR); bd.rotation.x = -.21; const tissu = sm(o.bandeau, { roughness: .8, side: T.DoubleSide });
+    const anneau = new T.Mesh(new T.CylinderGeometry(1, 1, 1, 56, 1, true), tissu); anneau.scale.set(.315 + BR, .085, .3 + BR); anneau.castShadow = true; bd.add(anneau);
+    const plaque = rbox(bd, .2, .082, .022, .01, sm(0xc9ced6, { roughness: .25, metalness: .85 }), 0, 0, .3 + BR); // plaque de métal
+    const em = new T.Mesh(new T.PlaneGeometry(.19, .075), new T.MeshStandardMaterial({ map: texEmbleme(), transparent: true, roughness: .4, metalness: .6 })); em.position.set(0, 0, .3115 + BR); bd.add(em);
+    [-1, 1].forEach((s) => { const q = caps(bd, .022, .16, tissu, s * .05, -.1, -.31 - BR); q.rotation.set(-.35, 0, s * .35); }); } // nœud + pans à l'arrière
   // bras
   const bras = [1, -1].map((s) => { const e = grp(torse, s * .36, .58, 0); sph(e, .11, haut, 0, 0, 0); caps(e, .085, .2, haut, 0, -.17, 0);
     const c = grp(e, 0, -.34, 0); caps(c, .075, .18, o.manches === 'courtes' ? peau : haut, 0, -.13, 0); if (o.manches !== 'courtes') cyl(c, .08, .08, .04, haut, 0, -.25, 0);
     const main = sph(c, .075, peau, 0, -.32, .005, .9, 1.05, .75); sph(c, .03, peau, s * -.06, -.3, .03, 1, 1.4, 1); return { e, c, main }; });
   // jambes + baskets
   const jambes = [1, -1].map((s) => { const h = grp(bassin, s * .14, -.04, 0); caps(h, .105, .24, bas, 0, -.2, 0);
-    const gn = grp(h, 0, -.44, 0); caps(gn, .09, .22, bas, 0, -.17, 0); rbox(gn, .17, .12, .3, .05, ch, 0, -.39, .05); rbox(gn, .18, .04, .31, .02, semelle, 0, -.45, .05); return { h, g: gn }; });
+    const gn = grp(h, 0, -.44, 0); caps(gn, .09, .22, bas, 0, -.17, 0); rbox(gn, .17, .12, .3, .05, ch, 0, -.39, .05); if (o.jambieres) for (let i = 0; i < 3; i++) { const r = new T.Mesh(new T.TorusGeometry(.088, .016, 8, 28), sm(o.jambieres, { roughness: .9 })); r.position.set(0, -.12 - i * .07, 0); r.rotation.x = Math.PI / 2 + (i % 2 ? .12 : -.12); gn.add(r); } rbox(gn, .18, .04, .31, .02, semelle, 0, -.45, .05); return { h, g: gn }; });
   g.scale.setScalar(o.taille || 1);
   const c: any = { g, bassin, torse, tete, bras, jambes, fesses, yeux, bm, o, S: o.taille || 1, piedY: -.47, ex: 'neutre', bo: 'ferme' };
   c.setExpr = (ex, bo) => exprPerso(c, ex, bo); exprPerso(c, 'neutre'); return c;
