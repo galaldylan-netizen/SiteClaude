@@ -25,10 +25,11 @@ const image = (w: any, t: number, cam: T.PerspectiveCamera) => { const { A, V, L
   const f = t * 30; L.g.position.set(SX, SY, SZ); L.g.rotation.set(0, 0, 0); danse(L, D, f % 590); const v = Math.abs(D.images[Math.floor(f) % 590].pos[0] - D.images[Math.max(0, Math.floor(f) - 3) % 590].pos[0]) * 10;
   vieLion(L, t, Math.min(1, v)); L.bouche(Math.sin(t * 3.1) > .2 ? 'ouvert' : 'sourire');
   for (let i = 0; i < n; i++) { const a = rnd(i) * 6.28, r = 1.5 + rnd(i * 3) * 9; M.makeTranslation(SX + Math.cos(a + t * .05) * r + Math.sin(t * .7 + i) * .3, .3 + rnd(i * 5) * 5 + Math.sin(t * .9 + i * 2) * .25, SZ + Math.sin(a + t * .05) * r); luc.setMatrixAt(i, M); } luc.instanceMatrix.needsUpdate = true;
+  const tv = new T.Vector3(); L.tete.getWorldPosition(tv); const hy = Math.max(.6, tv.y + .1); // la caméra suit la tête (accroupi compris)
   // caméra : 4 plans dynamiques (bougé léger « à l'épaule »)
   const sh = (k) => Math.sin(t * 1.7) * k + Math.sin(t * 2.9 + 1) * k * .6;
   if (t < 1.7) { const k = eo(p(t, 0, 1.7)); camSet(cam, SX + 2.6 - k * 2.2 + sh(.03), .6 + k * .4, SZ + 7.5 - k * 2.6, SX, 1.4, SZ, 48); }
-  else if (t < 3.4) { const a = -1 + (t - 1.7) * .9; camSet(cam, SX + Math.sin(a) * 4.6, 1.7 + sh(.03), SZ + Math.cos(a) * 4.6, SX, 1.45, SZ, 42); }
-  else if (t < 5.2) { const k = eio(p(t, 3.4, 5.2)); camSet(cam, SX - .4 + sh(.02), .5, SZ + 4.4 - k * .5, SX, 1.5, SZ, 48); }
+  else if (t < 3.4) { const a = -1 + (t - 1.7) * .9; camSet(cam, SX + Math.sin(a) * 4.6, 1.7 + sh(.03), SZ + Math.cos(a) * 4.6, SX, hy - .6, SZ, 42); }
+  else if (t < 5.2) { const k = eio(p(t, 3.4, 5.2)); camSet(cam, SX - .4 + sh(.02), Math.min(.5, hy - .6), SZ + 4.4 - k * .5, SX, hy - .3, SZ, 48); }
   else { const k = eio(p(t, 5.2, 7.5)); camSet(cam, SX + 1 - k * 1, 1.6 + k * 5, SZ + 6 + k * 4, SX, 1.3 + k * .3, SZ, 44); } };
 export const TestLion: React.FC = () => <AbsoluteFill style={{ background: '#0e1638' }}><Monde3D propre construire={construire} image={image} /><Audio src={staticFile('tests/lion.wav')} /></AbsoluteFill>;

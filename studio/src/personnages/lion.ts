@@ -9,8 +9,8 @@ const POILS = new Map();
 // carte de poils : cellules de 8 px, chacune un poil conique (valeur = hauteur du poil × (1 − distance au centre)) → mèches nettes, pas de « sable »
 function poils(seed = 1) { if (POILS.has(seed)) return POILS.get(seed);
   const R = 512, C = 8, c = document.createElement('canvas'); c.width = c.height = R; const g = c.getContext('2d'); const im = g.createImageData(R, R);
-  for (let y = 0; y < R; y++) for (let x = 0; x < R; x++) { const cx = Math.floor(x / C), cy = Math.floor(y / C), id = cx * 977 + cy * 131 + seed * 7919;
-    const ox = (rnd(id) - .5) * 3, oy = (rnd(id * 3) - .5) * 3, d = Math.hypot(x % C - C / 2 + .5 - ox, y % C - C / 2 + .5 - oy) / (C * .62);
+  for (let y = 0; y < R; y++) for (let x = 0; x < R; x++) { const cy = Math.floor(y / C), xs = x + (cy % 2) * C / 2, cx = Math.floor(xs / C) % (R / C), id = cx * 977 + cy * 131 + seed * 7919;
+    const ox = (rnd(id) - .5) * 3.5, oy = (rnd(id * 3) - .5) * 3.5, d = Math.hypot(xs % C - C / 2 + .5 - ox, y % C - C / 2 + .5 - oy) / (C * .62);
     const hgt = .35 + .65 * Math.pow(rnd(id * 7), .7); const v = Math.max(0, hgt * (1 - d)) * 255; const i = (y * R + x) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
   g.putImageData(im, 0, 0); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; POILS.set(seed, t); return t; }
 export function fourrure(m, o: any = {}) {
