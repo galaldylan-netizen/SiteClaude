@@ -20,7 +20,7 @@ export function fourrure(m, o: any = {}) {
     const mt = new T.MeshStandardMaterial({ color: base.clone().lerp(pointe, h).multiplyScalar(.55 + .45 * h), roughness: .85, alphaMap: tex, alphaTest: .03 + h * .85, side: T.DoubleSide });
     mt.onBeforeCompile = (s) => { s.uniforms.uOff = { value: L * h }; s.uniforms.uG = { value: grav * L * h * h };
       s.vertexShader = 'uniform float uOff; uniform float uG;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed += normal * uOff; transformed.y -= uG;'); };
-    mt.customProgramCacheKey = () => 'fur' + i + '_' + N;
+    mt.customProgramCacheKey = () => 'fur'; // un seul shader partagé (valeurs par matériau via uniforms)
     const sh = new T.Mesh(m.geometry, mt); sh.castShadow = false; sh.receiveShadow = true; m.add(sh); m.userData.coquilles.push(sh); }
   return m; }
 
@@ -49,12 +49,12 @@ export function lion(par, o: any = {}) {
     m.rotation.z = a - Math.PI / 2; fourrure(m, { col: CRIN, base: 0x6a2408, pointe: 0xffa040, long: .16, couches: 22, rep: [2.2, 2.2], seed: 5 + i % 3, grav: 1.3 }); }
   // museau + menton
   fourrure(sph(tete, .14, creme, 0, .14, .26, 1.35, .82, .9), { col: CREME, base: 0xe8c890, pointe: 0xfff8e8, long: .018, couches: 10, rep: [2.6, 2], seed: 6 });
-  sph(tete, .075, crin, 0, .03, .25, 1.1, .6, .8); // menton (touffe)
+  sph(tete, .075, pm(0xf2dcb0), 0, .05, .27, 1.1, .55, .8); // menton
   const nez = sph(tete, .06, pm(0x5a2a22, { roughness: .35 }), 0, .2, .38, 1.3, .8, .9); nez.rotation.x = .3;
   sph(tete, .018, pm(0xffffff, { roughness: .1 }), -.025, .225, .43); // reflet nez
   // bouche (décalque sous le nez) : sourire / ouverte
   const bm = new T.MeshBasicMaterial({ transparent: true, toneMapped: false, depthWrite: false });
-  const bouche = new T.Mesh(new T.PlaneGeometry(.26, .16), bm); bouche.position.set(0, .09, .375); bouche.rotation.x = -.15; tete.add(bouche);
+  const bouche = new T.Mesh(new T.PlaneGeometry(.26, .16), bm); bouche.position.set(0, .085, .43); bouche.rotation.x = -.3; bouche.renderOrder = 5; bm.depthTest = true; tete.add(bouche);
   const BOU = {}; const tBouche = (k) => BOU[k] || (BOU[k] = canvasTex(256, 160, (x) => { x.lineCap = 'round'; x.strokeStyle = '#4a1a14'; x.lineWidth = 9;
     x.beginPath(); x.moveTo(128, 18); x.lineTo(128, 52); x.stroke();
     if (k === 'ouvert') { x.fillStyle = '#5a1820'; x.beginPath(); x.moveTo(60, 52); x.quadraticCurveTo(128, 175, 196, 52); x.closePath(); x.fill(); x.stroke(); x.fillStyle = '#ff7f8f'; x.beginPath(); x.ellipse(128, 108, 38, 22, 0, 0, 7); x.fill(); x.fillStyle = '#fff'; x.fillRect(78, 52, 100, 12); }
