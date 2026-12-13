@@ -35,6 +35,7 @@ Lu automatiquement au début de chaque session. Garder court et à jour.
 - **PAS de musique de fond** (Dylan, 13/12/2026) : il ajoute la sienne dans TikTok. `preparer.py` ignore `musique` sauf avec `--musique`. Bruitages gardés.
 - **Texte qui ne clignote JAMAIS** (redit le 13/12/2026 : les groupes de 3 mots clignotaient encore) : sous-titres = PHRASE entière (≤ 7 mots, sinon coupée en 2), 1–2 lignes, sans animation, gardés pendant les pauses < 0,7 s ; hook et puces affichés nets dès la 1re image. **Aucun flash blanc / fondu / effet flou** (`Flash` désactivé). Vérifier à chaque vidéo (planche à 10 i/s sur le début).
 - **Oreiller à l'échelle du personnage** (Dylan) : Nuvely = 0,5 × taille du perso (géant taille 13 → Nuvely géant), la tête posée DESSUS (mesurer avec Box3).
+- **Oreiller : toujours utiliser `studio/src/accessoires/dodo.ts`** (Dylan, 13/12/2026) : `tenirNuvely(NH, c, main)` = tenu DANS LA MAIN par le bord (pas contre le bras) ; `dormirSur(NH, c, {x, z, ry, sol})` = oreiller À PLAT et EN TRAVERS du corps, tête posée dessus, rien qui traverse la nuque (mesuré Box3). Ranger les accessoires qui pointent en l'air quand le perso est couché (ex. lames).
 - **Zone sûre TikTok** (`ZS` dans `habillage/Habillage.tsx`) : texte entre y 280 et 1340, x 90–900 ; hook y 300, sous-titres 1180, puces ≤ 1320, carte prix y 900 → cadrer les visages AU-DESSUS de y ≈ 900 dans le plan prix.
 
 ## Studio vidéo `studio/` (Remotion + React + TS + Three.js) — créé le 13/12/2026
