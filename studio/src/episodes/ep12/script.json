@@ -7,17 +7,17 @@
   {
    "id": "r0",
    "qui": "daiki",
-   "texte": "Akiraaaa ! Akiraaa !",
+   "texte": "Sassouké ! Sassoukéééé !",
    "pause": 0,
-   "sous": "AKIRAAA !"
+   "sous": "SASUKE !"
   },
   {
    "id": "r1",
    "qui": "akira",
-   "texte": "Daïkiii !",
+   "texte": "Narutoooo !",
    "pause": 0.12,
    "cri": true,
-   "sous": "DAIKIII !"
+   "sous": "NARUTO !"
   },
   {
    "id": "r2",
@@ -28,9 +28,9 @@
   {
    "id": "r3",
    "qui": "akira",
-   "texte": "Tch. Tu es toujours aussi faible, Daïki.",
+   "texte": "Tch. Tu es toujours aussi faible, Naruto.",
    "pause": 0.12,
-   "sous": "Tch. Tu es toujours aussi faible, Daiki."
+   "sous": "Tch. Tu es toujours aussi faible, Naruto."
   },
   {
    "id": "r4",
@@ -50,15 +50,17 @@
   {
    "id": "r6",
    "qui": "daiki",
-   "texte": "Oh non ! Reviens, Akira ! Nooooon !",
+   "texte": "Oh non ! Reviens, Sassouké ! Nooon !",
    "pause": 0.12,
-   "cri": true
+   "cri": true,
+   "sous": "Oh non ! Reviens, Sasuke ! Nooon !"
   },
   {
    "id": "r7",
    "qui": "narrateur",
-   "texte": "Akira traverse toute la vallée… et atterrit pile sur un Nuvely.",
-   "pause": 0.12
+   "texte": "Sassouké traverse toute la vallée… et atterrit pile sur un Nuvely.",
+   "pause": 0.12,
+   "sous": "Sasuke traverse toute la vallée… et atterrit pile sur un Nuvely."
   },
   {
    "id": "r8",

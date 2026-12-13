@@ -80,7 +80,7 @@ export const Ep12: React.FC = () => <Episode id="ep12" construire={construire} p
     faceSur(w, v.x - 2.5, v.y + 2.2, v.z + 2, 7); camSet(cam, v.x - 4.4, v.y + 1.6, v.z + 2.4, v.x, v.y + 1.75, v.z, 44); }, (lt) => <Ono txt="Tch." x={780} y={560} k={lt / .6} taille={150} />);
   plan(r3b, deb('r4') - .1, 'genou', (w, lt, t, cam) => { raz(w, t); const dk = w.C.daiki; surA(w, dk, Math.PI / 2 - .35, 'garde', t); expr(dk, 'fatigue'); cligne(dk, t); const v = w.V.teteA;
     const ak = w.C.akira; surB(w, ak, -Math.PI / 2, 'hanches', t); parle(ak, 'akira', t, 'malin');
-    faceSur(w, v.x + 2.5, v.y + 2, v.z + 2, 7); camSet(cam, v.x + 4.2, v.y + .9, v.z + 2.2, v.x, v.y + 1.2, v.z, 46); }, (lt) => <Puce txt="Daiki, à bout de forces" y={1300} k={1} />);
+    faceSur(w, v.x + 2.5, v.y + 2, v.z + 2, 7); camSet(cam, v.x + 4.2, v.y + .9, v.z + 2.2, v.x, v.y + 1.2, v.z, 46); }, (lt) => <Puce txt="Naruto, à bout de forces" y={1300} k={1} />);
   // 4. « Je n'abandonne jamais ! Jamais ! » — il se relève, poing serré, contre-plongée
   plan(deb('r4') - .1, deb('r5') - .1, 'jamais', (w, lt, t, cam) => { raz(w, t); const dk = w.C.daiki; surA(w, dk, Math.PI / 2 - .3, lt < .3 ? 'genou' : 'garde', t); parle(dk, 'daiki', t, 'determine'); const v = w.V.teteA;
     faceSur(w, v.x + 2, v.y + 1.5, v.z + 2, 8); camSet(cam, v.x + 3.6 + sh(t, .04), v.y + .9, v.z + 1.9, v.x, v.y + 1.6, v.z, 46); }, (lt) => <><Vitesse k={.5} cy={760} /><Puce txt="Il n'abandonne JAMAIS" y={1300} k={1} /></>);
